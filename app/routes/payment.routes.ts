@@ -77,30 +77,26 @@ router.get("/payments/gateways", asyncHandler(async (_req, res) => {
 
 const checkoutSchema = z.object({
   billingCycle: z.enum(["monthly", "yearly"]).optional(),
-  planId: z.number().int().positive().optional(),
+  planId: z.number().int().positive(),
   paymentMethod: z.enum(PAYMENT_METHODS).default("mada"),
   locale: z.enum(["en", "ar"]).default("en"),
-}).refine((value) => Boolean(value.planId || value.billingCycle), {
-  message: "A subscription plan is required",
 });
 
 router.post("/payments/checkout", authMiddleware, authRateLimit, validate({ body: checkoutSchema }), asyncHandler(async (req, res) => {
   if (!req.userId) throw new HttpError(401, "Unauthorized");
   const body = req.input?.body as z.infer<typeof checkoutSchema>;
-  const namedPlan = body.billingCycle
-    ? body.billingCycle === "yearly" ? "Premium Yearly" : "Premium"
-    : null;
   const plans = await prisma.subscriptionPlan.findMany({
     where: { isActive: true },
     orderBy: { price: "asc" },
   });
-  const plan = body.planId
-    ? plans.find((item) => item.id === body.planId)
-    : plans.find((item) => item.name === namedPlan)
-      ?? plans.find((item) =>
-        body.billingCycle === "yearly" ? item.durationDays >= 300 : item.durationDays > 0 && item.durationDays <= 40,
-      );
-  if (!plan) throw new HttpError(503, "Subscription plan is not configured");
+  const plan = plans.find((item) => item.id === body.planId);
+  if (!plan) {
+    throw new HttpError(404, "Subscription plan not found");
+  }
+  const planPrice = Number(plan.price.toString());
+  if (!Number.isFinite(planPrice) || planPrice <= 0 || plan.durationDays <= 0) {
+    throw new HttpError(400, "Selected plan cannot be purchased");
+  }
   if (plan.currency.toUpperCase() !== "SAR") {
     throw new HttpError(500, "Subscription plan currency must be SAR");
   }

@@ -548,7 +548,7 @@ model SubscriptionPlan {
   durationDays      Int      @map("duration_days")
   isActive          Boolean  @default(true) @map("is_active")
   features          String[] @default([])
-  adLimit           Int      @default(50) @map("ad_limit")
+  adLimit           Int      @default(15) @map("ad_limit")
   featuredPlacement Boolean  @default(false) @map("featured_placement")
   visibilityBoost   Int      @default(0) @map("visibility_boost")
   createdAt         DateTime @default(now()) @map("created_at")

@@ -2,7 +2,8 @@ import type { NextFunction, Request, Response } from "express";
 import { HttpError } from "./http.js";
 import prisma from "./prisma.js";
 
-const FREE_AD_LIMIT = 50;
+/** Matches the Free plan `ad_limit` in the subscription catalog. */
+const FREE_AD_LIMIT = 15;
 
 export const expireEntitlements = async () => {
   const now = new Date();
