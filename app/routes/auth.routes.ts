@@ -27,6 +27,7 @@ import {
   verificationEmailDeliveryConfigured,
 } from "../../lib/mail.js";
 import { oauthHandoffHash } from "../../lib/oauth-login.js";
+import { POLICY_VERSION } from "../../lib/legal.js";
 import authMiddleware from "../middleware/auth.middleware.js";
 import { validate } from "../middleware/validate.middleware.js";
 import { authRateLimit, recoveryRateLimit } from "../middleware/rate-limit.middleware.js";
@@ -58,6 +59,9 @@ const registerSchema = z.object({
   city: z.string().trim().min(1).max(80),
   password: passwordSchema,
   acceptTerms: z.literal(true, { message: "You must accept the terms and conditions" }),
+  privacyNoticeAcknowledged: z.literal(true, { message: "You must acknowledge the privacy notice" }),
+  marketingConsent: z.boolean().optional().default(false),
+  policyVersion: z.literal(POLICY_VERSION),
 });
 
 /** Constant-time login pad when the account does not exist or has no password. */
@@ -151,21 +155,52 @@ router.post("/register", authRateLimit, validate({ body: registerSchema }), asyn
 
   let user;
   try {
-    user = await prisma.users.create({
-      data: {
-        username: body.username,
-        email: body.email.toLowerCase(),
-        firstName: body.firstName,
-        lastName: body.lastName,
-        mobileNumber: body.mobileNumber,
-        region: body.region,
-        city: body.city,
-        passwordHash,
-        role: "USER",
-        evaluation: 0,
-        acceptTerms: true,
-        preference: { create: {} },
-      },
+    user = await prisma.$transaction(async (tx) => {
+      const created = await tx.users.create({
+        data: {
+          username: body.username,
+          email: body.email.toLowerCase(),
+          firstName: body.firstName,
+          lastName: body.lastName,
+          mobileNumber: body.mobileNumber,
+          region: body.region,
+          city: body.city,
+          passwordHash,
+          role: "USER",
+          evaluation: 0,
+          acceptTerms: true,
+          preference: { create: {} },
+        },
+      });
+      await tx.consentRecord.createMany({
+        data: [
+          {
+            userId: created.id,
+            consentType: "TERMS",
+            status: "ACCEPTED",
+            policySlug: "terms",
+            policyVersion: POLICY_VERSION,
+            source: "registration",
+          },
+          {
+            userId: created.id,
+            consentType: "PRIVACY_NOTICE",
+            status: "ACKNOWLEDGED",
+            policySlug: "privacy",
+            policyVersion: POLICY_VERSION,
+            source: "registration",
+          },
+          {
+            userId: created.id,
+            consentType: "MARKETING",
+            status: body.marketingConsent ? "ACCEPTED" : "REJECTED",
+            policySlug: "privacy",
+            policyVersion: POLICY_VERSION,
+            source: "registration",
+          },
+        ],
+      });
+      return created;
     });
   } catch (error) {
     const code = typeof error === "object" && error && "code" in error

@@ -13,7 +13,13 @@ const readAccessToken = (req: Request) => {
   return readCookie(req.headers.cookie, accessCookieName);
 };
 
-const authenticate = async (req: Request, res: Response, next: NextFunction, optional: boolean) => {
+const authenticate = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+  optional: boolean,
+  ignoreInvalid = false,
+) => {
   const token = readAccessToken(req);
   if (!token) {
     if (optional) {
@@ -24,6 +30,14 @@ const authenticate = async (req: Request, res: Response, next: NextFunction, opt
     return;
   }
 
+  const rejectInvalid = () => {
+    if (ignoreInvalid) {
+      next();
+      return;
+    }
+    sendLocalized(req, res, 401, "Invalid token");
+  };
+
   try {
     const decoded = verifyAccessToken(token);
     const revoked = await prisma.revokedAccessToken.findUnique({
@@ -31,7 +45,7 @@ const authenticate = async (req: Request, res: Response, next: NextFunction, opt
       select: { expiresAt: true },
     });
     if (revoked && revoked.expiresAt > new Date()) {
-      sendLocalized(req, res, 401, "Invalid token");
+      rejectInvalid();
       return;
     }
 
@@ -53,11 +67,15 @@ const authenticate = async (req: Request, res: Response, next: NextFunction, opt
       user.username !== decoded.username ||
       user.tokenVersion !== decoded.tokenVersion
     ) {
-      sendLocalized(req, res, 401, "Invalid token");
+      rejectInvalid();
       return;
     }
 
     if (!user.isActive) {
+      if (ignoreInvalid) {
+        next();
+        return;
+      }
       sendLocalized(req, res, 403, "Account is disabled");
       return;
     }
@@ -68,7 +86,7 @@ const authenticate = async (req: Request, res: Response, next: NextFunction, opt
     next();
   } catch (error) {
     if (error instanceof Error && (error.name === "JsonWebTokenError" || error.name === "TokenExpiredError" || error.message === "Invalid token")) {
-      sendLocalized(req, res, 401, "Invalid token");
+      rejectInvalid();
       return;
     }
     next(error);
@@ -81,6 +99,11 @@ const authMiddleware = (req: Request, res: Response, next: NextFunction) => {
 
 export const optionalAuth = (req: Request, res: Response, next: NextFunction) => {
   authenticate(req, res, next, true).catch(next);
+};
+
+/** Public reads: attach a valid session when present, otherwise continue anonymously. */
+export const optionalPublicAuth = (req: Request, res: Response, next: NextFunction) => {
+  authenticate(req, res, next, true, true).catch(next);
 };
 
 export const requireRoles = (...roles: Array<"USER" | "ADMIN" | "OWNER">) =>

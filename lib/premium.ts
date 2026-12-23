@@ -79,7 +79,7 @@ export const adLimit = async (req: Request, _res: Response, next: NextFunction) 
       return;
     }
     const count = await prisma.ads.count({
-      where: { userId: req.userId, isDeleted: false },
+      where: { userId: req.userId, isDeleted: false, isActive: true },
     });
     if (count >= limit) {
       next(new HttpError(403, "You have reached the maximum number of ads."));

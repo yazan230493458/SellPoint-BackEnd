@@ -13,6 +13,7 @@ import { rememberSwitcherAccount } from "../../lib/account-switcher.js";
 import { createNotification } from "../../lib/notify.js";
 import { decryptSecret, encryptSecret, generateTotpSecret, otpauthUrl, verifyTotp } from "../../lib/totp.js";
 import { getActiveSubscription, planSummary } from "../../lib/premium.js";
+import { getUserEntitlements } from "../../lib/entitlements.js";
 import authMiddleware, { optionalAuth, requireAdmin } from "../middleware/auth.middleware.js";
 import { validate } from "../middleware/validate.middleware.js";
 import { authRateLimit } from "../middleware/rate-limit.middleware.js";
@@ -68,9 +69,11 @@ const withPremium = async (userId: number) => {
     throw new HttpError(404, "User not found");
   }
   const subscription = await getActiveSubscription(userId);
+  const entitlements = await getUserEntitlements(userId);
   return {
     ...user,
     premium: Boolean(subscription),
+    entitlements,
     subscription: subscription
       ? {
           id: subscription.id,
@@ -220,10 +223,12 @@ router.get("/users/:username", optionalAuth, asyncHandler(async (req, res) => {
     select: { mobileVisibility: true, emailVisibility: true, cityVisibility: true },
   });
   const subscription = await getActiveSubscription(user.id);
+  const entitlements = await getUserEntitlements(user.id);
   res.status(200).json({
     user: {
       ...toPublicProfile(user, preference, req.userId),
       premium: Boolean(subscription),
+      badge: entitlements.badge,
     },
   });
 }));

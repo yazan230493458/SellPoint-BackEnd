@@ -87,6 +87,41 @@ export const unlinkOwnedAvatar = async (avatarUrl: string | null | undefined, us
   return true;
 };
 
+const requestImageName = /^[0-9a-f-]{36}\.(jpg|png|webp)$/i;
+
+export const isOwnedRequestImage = (imageUrl: string, username: string, requestId: number) => {
+  const prefix = `/uploads/users/${username}/requests/${requestId}/`;
+  if (!imageUrl.startsWith(prefix)) {
+    return false;
+  }
+  const filename = imageUrl.slice(prefix.length);
+  if (!requestImageName.test(filename)) {
+    return false;
+  }
+  return resolveInsideUploads("users", username, "requests", String(requestId), filename) !== null;
+};
+
+export const unlinkOwnedRequestImage = async (imageUrl: string, username: string, requestId: number) => {
+  if (!isOwnedRequestImage(imageUrl, username, requestId)) {
+    return false;
+  }
+  const prefix = `/uploads/users/${username}/requests/${requestId}/`;
+  const filename = imageUrl.slice(prefix.length);
+  const imagePath = resolveInsideUploads("users", username, "requests", String(requestId), filename);
+  if (!imagePath) {
+    return false;
+  }
+  try {
+    await fs.unlink(imagePath);
+  } catch (error) {
+    const fileError = error as NodeJS.ErrnoException;
+    if (fileError.code !== "ENOENT") {
+      throw error;
+    }
+  }
+  return true;
+};
+
 export const unlinkOwnedImages = async (images: string[], username: string | null | undefined, adId: number) => {
   if (!username || !isSafeUploadSegment(username)) return;
   for (const image of images) {

@@ -5,7 +5,7 @@ export const getSubscriptionFeatures = async (userId: number) => {
 
   return {
     isSubscribed: Boolean(subscription),
-    adLimit: subscription?.plan.adLimit ?? 50,
+    adLimit: subscription?.plan.adLimit ?? 15,
     featuredPlacement: subscription?.plan.featuredPlacement ?? false,
     visibilityBoost: subscription?.plan.visibilityBoost ?? 0,
   }

@@ -5,7 +5,7 @@ type MessageCatalog = Record<string, Partial<Record<BackendLocale, string>>>;
 /** Auto-generated API/user-facing message catalog. Prefer running scripts/generate-api-messages.mjs to refresh. */
 export const apiMessages = {
   "Unauthorized": {
-    "ar": "غير مصرّح",
+    "ar": "غير مصرح",
     "es": "No autorizado",
     "fr": "Non autorisé",
     "de": "Nicht autorisiert",
@@ -75,7 +75,7 @@ export const apiMessages = {
     "uz": "Ruxsatsiz"
   },
   "Forbidden": {
-    "ar": "غير مسموح",
+    "ar": "محظور",
     "es": "Prohibido",
     "fr": "Interdit",
     "de": "Verboten",
@@ -425,7 +425,7 @@ export const apiMessages = {
     "uz": "Ichki server xatosi"
   },
   "Record already exists": {
-    "ar": "السجل موجود مسبقًا",
+    "ar": "السجل موجود بالفعل",
     "es": "El registro ya existe",
     "fr": "L’enregistrement existe déjà",
     "de": "Datensatz existiert bereits",
@@ -845,7 +845,7 @@ export const apiMessages = {
     "uz": "Hisobot yangilandi"
   },
   "Invalid token": {
-    "ar": "رمز غير صالح",
+    "ar": "رمز مميز غير صالح",
     "es": "Token no válido",
     "fr": "Jeton invalide",
     "de": "Ungültiges Token",
@@ -915,7 +915,7 @@ export const apiMessages = {
     "uz": "Noto'g'ri token"
   },
   "Invalid credentials": {
-    "ar": "بيانات الدخول غير صحيحة",
+    "ar": "بيانات اعتماد غير صالحة",
     "es": "Credenciales no válidas",
     "fr": "Identifiants invalides",
     "de": "Ungültige Anmeldedaten",
@@ -985,7 +985,7 @@ export const apiMessages = {
     "uz": "Noto'g'ri hisob ma'lumotlari"
   },
   "Account is disabled": {
-    "ar": "الحساب معطّل",
+    "ar": "الحساب معطل",
     "es": "La cuenta está deshabilitada",
     "fr": "Le compte est désactivé",
     "de": "Konto ist deaktiviert",
@@ -1055,7 +1055,7 @@ export const apiMessages = {
     "uz": "Hisob o'chirilgan"
   },
   "User already exists": {
-    "ar": "المستخدم موجود مسبقًا",
+    "ar": "المستخدم موجود بالفعل",
     "es": "El usuario ya existe",
     "fr": "L'utilisateur existe déjà",
     "de": "Benutzer existiert bereits",
@@ -1195,7 +1195,7 @@ export const apiMessages = {
     "uz": "Juda ko'p so'rovlar"
   },
   "Cross-site request blocked": {
-    "ar": "تم حظر الطلب لأسباب أمنية",
+    "ar": "تم حظر الطلب عبر المواقع",
     "es": "Solicitud entre sitios bloqueada",
     "fr": "Requête cross-site bloquée",
     "de": "Site-übergreifende Anfrage blockiert",
@@ -1265,7 +1265,7 @@ export const apiMessages = {
     "uz": "Saytlararo so'rov bloklandi"
   },
   "Invalid data provided": {
-    "ar": "البيانات المقدَّمة غير صالحة",
+    "ar": "تم تقديم بيانات غير صالحة",
     "es": "Datos no válidos proporcionados",
     "fr": "Données non valides fournies",
     "de": "Ungültige Daten angegeben",
@@ -1475,7 +1475,7 @@ export const apiMessages = {
     "uz": "Noto'g'ri shahar"
   },
   "Invalid category": {
-    "ar": "تصنيف غير صالح",
+    "ar": "فئة غير صالحة",
     "es": "Categoría no válida",
     "fr": "Catégorie invalide",
     "de": "Ungültige Kategorie",
@@ -1615,7 +1615,7 @@ export const apiMessages = {
     "uz": "Noto'g'ri e'lon nomi"
   },
   "Invalid ad ID": {
-    "ar": "معرّف الإعلان غير صالح",
+    "ar": "معرف الإعلان غير صالح",
     "es": "ID de anuncio no válido",
     "fr": "Numéro d'annonce invalide",
     "de": "Ungültige Anzeigen-ID",
@@ -1685,7 +1685,7 @@ export const apiMessages = {
     "uz": "Noto'g'ri e'lon ID"
   },
   "Invalid main image index": {
-    "ar": "فهرس الصورة الرئيسية غير صالح",
+    "ar": "فهرس الصورة الرئيسي غير صالح",
     "es": "Índice de imagen principal no válido",
     "fr": "Index de l'image principale invalide",
     "de": "Ungültiger Index des Hauptbildes",
@@ -1825,7 +1825,7 @@ export const apiMessages = {
     "uz": "Noto'g'ri rasm yo'li"
   },
   "Eligible user not found": {
-    "ar": "المستخدم المؤهل غير موجود",
+    "ar": "لم يتم العثور على المستخدم المؤهل",
     "es": "Usuario elegible no encontrado",
     "fr": "Utilisateur éligible introuvable",
     "de": "Berechtigter Benutzer nicht gefunden",
@@ -1965,7 +1965,7 @@ export const apiMessages = {
     "uz": "Administrator topilmadi"
   },
   "You cannot change your own status": {
-    "ar": "لا يمكنك تغيير حالتك بنفسك",
+    "ar": "لا يمكنك تغيير حالتك الخاصة",
     "es": "No puedes cambiar tu propio estado",
     "fr": "Vous ne pouvez pas modifier votre propre statut",
     "de": "Sie können Ihren eigenen Status nicht ändern",
@@ -2175,7 +2175,7 @@ export const apiMessages = {
     "uz": "Noto'g'ri foydalanuvchi"
   },
   "You cannot delete your own account here": {
-    "ar": "لا يمكنك حذف حسابك من هنا",
+    "ar": "لا يمكنك حذف حسابك الخاص هنا",
     "es": "No puedes eliminar tu propia cuenta aquí.",
     "fr": "Vous ne pouvez pas supprimer votre propre compte ici",
     "de": "Sie können Ihr eigenes Konto hier nicht löschen",
@@ -2315,7 +2315,7 @@ export const apiMessages = {
     "uz": "Ega hisoblarini o'chirib bo'lmaydi"
   },
   "Advertisement not found": {
-    "ar": "الإعلان غير موجود",
+    "ar": "لم يتم العثور على الإعلان",
     "es": "Anuncio no encontrado",
     "fr": "Annonce introuvable",
     "de": "Anzeige nicht gefunden",
@@ -2385,7 +2385,7 @@ export const apiMessages = {
     "uz": "E'lon topilmadi"
   },
   "Report not found": {
-    "ar": "البلاغ غير موجود",
+    "ar": "لم يتم العثور على التقرير",
     "es": "Informe no encontrado",
     "fr": "Rapport introuvable",
     "de": "Meldung nicht gefunden",
@@ -2455,7 +2455,7 @@ export const apiMessages = {
     "uz": "Hisobot topilmadi"
   },
   "Setting not found": {
-    "ar": "الإعداد غير موجود",
+    "ar": "لم يتم العثور على الإعداد",
     "es": "Configuración no encontrada",
     "fr": "Paramètre introuvable",
     "de": "Einstellung nicht gefunden",
@@ -2595,7 +2595,7 @@ export const apiMessages = {
     "uz": "Noto'g'ri sozlama qiymati"
   },
   "Two-factor authentication is not enrolled": {
-    "ar": "المصادقة الثنائية غير مفعّلة",
+    "ar": "لم يتم تسجيل المصادقة الثنائية",
     "es": "La autenticación de dos factores no está registrada",
     "fr": "L'authentification à deux facteurs n'est pas inscrite",
     "de": "Zwei-Faktor-Authentifizierung ist nicht eingerichtet",
@@ -2665,7 +2665,7 @@ export const apiMessages = {
     "uz": "Ikki bosqichli autentifikatsiya yo'q"
   },
   "Invalid or expired verification challenge": {
-    "ar": "رمز التحقق غير صالح أو منتهي الصلاحية",
+    "ar": "اختبار التحقق غير صالح أو منتهي الصلاحية",
     "es": "Desafío de verificación no válido o vencido",
     "fr": "Défi de vérification invalide ou expiré",
     "de": "Ungültige oder abgelaufene Verifizierungsaufgabe",
@@ -2735,7 +2735,7 @@ export const apiMessages = {
     "uz": "Noto'g'ri yoki muddati o'tgan tekshiruv"
   },
   "Invalid or expired recovery token": {
-    "ar": "رمز الاستعادة غير صالح أو منتهي الصلاحية",
+    "ar": "رمز الاسترداد غير صالح أو منتهي الصلاحية",
     "es": "Token de recuperación no válido o caducado",
     "fr": "Jeton de récupération invalide ou expiré",
     "de": "Ungültiges oder abgelaufenes Wiederherstellungstoken",
@@ -4205,7 +4205,7 @@ export const apiMessages = {
     "uz": "Administrator kirishi berildi"
   },
   "An owner granted you administrator access.": {
-    "ar": "منحك أحد المالكين صلاحية المسؤول.",
+    "ar": "لقد منحك أحد المالكين حق وصول المسؤول.",
     "es": "Un propietario le otorgó acceso de administrador.",
     "fr": "Un propriétaire vous a accordé un accès administrateur.",
     "de": "Ein Eigentümer hat Ihnen Administratorzugriff gewährt.",
@@ -4765,7 +4765,7 @@ export const apiMessages = {
     "uz": "Sharh o'chirildi"
   },
   "An account identifier is required": {
-    "ar": "معرّف الحساب مطلوب",
+    "ar": "مطلوب معرف الحساب",
     "es": "Se requiere un identificador de cuenta",
     "fr": "Un identifiant de compte est requis",
     "de": "Eine Konto-ID ist erforderlich",
@@ -5815,7 +5815,7 @@ export const apiMessages = {
     "uz": "Tekshiruv yakunlandi"
   },
   "Invalid category ID": {
-    "ar": "معرّف التصنيف غير صالح",
+    "ar": "معرف الفئة غير صالح",
     "es": "ID de categoría no válida",
     "fr": "ID de catégorie invalide",
     "de": "Ungültige Kategorie-ID",
@@ -5955,7 +5955,7 @@ export const apiMessages = {
     "uz": "Toifa topilmadi"
   },
   "Parent category not found": {
-    "ar": "التصنيف الأب غير موجود",
+    "ar": "لم يتم العثور على فئة الأصل",
     "es": "Categoría principal no encontrada",
     "fr": "Catégorie parent introuvable",
     "de": "Übergeordnete Kategorie nicht gefunden",
@@ -6025,7 +6025,7 @@ export const apiMessages = {
     "uz": "Ota toifa topilmadi"
   },
   "Parent category is inactive": {
-    "ar": "التصنيف الأب غير نشط",
+    "ar": "فئة الأصل غير نشطة",
     "es": "La categoría principal está inactiva",
     "fr": "La catégorie parent est inactive",
     "de": "Übergeordnete Kategorie ist inaktiv",
@@ -6095,7 +6095,7 @@ export const apiMessages = {
     "uz": "Ota toifa faol emas"
   },
   "Category name or slug already exists": {
-    "ar": "اسم التصنيف أو المعرّف النصي موجود مسبقًا",
+    "ar": "اسم الفئة أو سبيكة موجودة بالفعل",
     "es": "El nombre de la categoría o el slug ya existe",
     "fr": "Le nom de la catégorie ou le slug existe déjà",
     "de": "Kategoriename oder Slug existiert bereits",
@@ -6933,6 +6933,134 @@ export const apiMessages = {
     "si": "පරිශීලකයා දැනටමත් පරිපාලක",
     "te": "వినియోగదారు ఇప్పటికే నిర్వాహకుడు",
     "uz": "Foydalanuvchi allaqachon administrator"
+  },
+  "Request not found": {
+    "ar": "الطلب غير موجود",
+    "es": "Solicitud no encontrada"
+  },
+  "Offer not found": {
+    "ar": "العرض غير موجود",
+    "es": "Oferta no encontrada"
+  },
+  "You cannot submit an offer on your own request": {
+    "ar": "لا يمكنك تقديم عرض على طلبك",
+    "es": "No puedes enviar una oferta a tu propia solicitud"
+  },
+  "This request is no longer accepting offers": {
+    "ar": "هذا الطلب لم يعد يقبل العروض",
+    "es": "Esta solicitud ya no acepta ofertas"
+  },
+  "You already have an active offer on this request": {
+    "ar": "لديك عرض نشط بالفعل على هذا الطلب",
+    "es": "Ya tienes una oferta activa en esta solicitud"
+  },
+  "This offer can no longer be edited": {
+    "ar": "لم يعد بالإمكان تعديل هذا العرض",
+    "es": "Esta oferta ya no se puede editar"
+  },
+  "This offer is no longer pending": {
+    "ar": "هذا العرض لم يعد قيد الانتظار",
+    "es": "Esta oferta ya no está pendiente"
+  },
+  "This request is no longer open": {
+    "ar": "هذا الطلب لم يعد مفتوحا",
+    "es": "Esta solicitud ya no está abierta"
+  },
+  "An offer has already been accepted for this request": {
+    "ar": "تم قبول عرض بالفعل لهذا الطلب",
+    "es": "Ya se aceptó una oferta para esta solicitud"
+  },
+  "This offer can no longer be withdrawn": {
+    "ar": "لم يعد بالإمكان سحب هذا العرض",
+    "es": "Esta oferta ya no se puede retirar"
+  },
+  "Only open requests can be edited": {
+    "ar": "يمكن تعديل الطلبات المفتوحة فقط",
+    "es": "Solo se pueden editar las solicitudes abiertas"
+  },
+  "Only open requests can be closed": {
+    "ar": "يمكن إغلاق الطلبات المفتوحة فقط",
+    "es": "Solo se pueden cerrar las solicitudes abiertas"
+  },
+  "Request status changed": {
+    "ar": "تغيرت حالة الطلب",
+    "es": "El estado de la solicitud cambió"
+  },
+  "Image limit reached": {
+    "ar": "تم بلوغ حد الصور",
+    "es": "Se alcanzó el límite de imágenes"
+  },
+  "Minimum budget cannot exceed maximum budget": {
+    "ar": "لا يمكن أن يتجاوز الحد الأدنى للميزانية الحد الأعلى",
+    "es": "El presupuesto mínimo no puede superar el máximo"
+  },
+  "No changes provided": {
+    "ar": "لم يتم تقديم أي تغييرات",
+    "es": "No se proporcionaron cambios"
+  },
+  "Request created successfully": {
+    "ar": "تم إنشاء الطلب بنجاح",
+    "es": "Solicitud creada correctamente"
+  },
+  "Request updated successfully": {
+    "ar": "تم تحديث الطلب بنجاح",
+    "es": "Solicitud actualizada correctamente"
+  },
+  "Request deleted successfully": {
+    "ar": "تم حذف الطلب بنجاح",
+    "es": "Solicitud eliminada correctamente"
+  },
+  "Request closed successfully": {
+    "ar": "تم إغلاق الطلب بنجاح",
+    "es": "Solicitud cerrada correctamente"
+  },
+  "Images uploaded successfully": {
+    "ar": "تم رفع الصور بنجاح",
+    "es": "Imágenes subidas correctamente"
+  },
+  "Attachment removed successfully": {
+    "ar": "تمت إزالة المرفق بنجاح",
+    "es": "Adjunto eliminado correctamente"
+  },
+  "Offer submitted successfully": {
+    "ar": "تم إرسال العرض بنجاح",
+    "es": "Oferta enviada correctamente"
+  },
+  "Offer updated successfully": {
+    "ar": "تم تحديث العرض بنجاح",
+    "es": "Oferta actualizada correctamente"
+  },
+  "Offer accepted successfully": {
+    "ar": "تم قبول العرض بنجاح",
+    "es": "Oferta aceptada correctamente"
+  },
+  "Offer rejected successfully": {
+    "ar": "تم رفض العرض بنجاح",
+    "es": "Oferta rechazada correctamente"
+  },
+  "Offer withdrawn successfully": {
+    "ar": "تم سحب العرض بنجاح",
+    "es": "Oferta retirada correctamente"
+  },
+  "New request offer": {
+    "ar": "عرض جديد على طلب",
+    "es": "Nueva oferta de solicitud"
+  },
+  "Request offer accepted": {
+    "ar": "تم قبول عرض الطلب",
+    "es": "Oferta de solicitud aceptada"
+  },
+  "Request offer rejected": {
+    "ar": "تم رفض عرض الطلب",
+    "es": "Oferta de solicitud rechazada"
+  },
+  "Request offer withdrawn": {
+    "ar": "تم سحب عرض الطلب",
+    "es": "Oferta de solicitud retirada"
+  },
+  "Request closed": {
+    "ar": "تم إغلاق الطلب",
+    "es": "Solicitud cerrada"
   }
 } as MessageCatalog;
 

@@ -6928,5 +6928,133 @@
     "si": "පරිශීලකයා දැනටමත් පරිපාලක",
     "te": "వినియోగదారు ఇప్పటికే నిర్వాహకుడు",
     "uz": "Foydalanuvchi allaqachon administrator"
+  },
+  "Request not found": {
+    "ar": "الطلب غير موجود",
+    "es": "Solicitud no encontrada"
+  },
+  "Offer not found": {
+    "ar": "العرض غير موجود",
+    "es": "Oferta no encontrada"
+  },
+  "You cannot submit an offer on your own request": {
+    "ar": "لا يمكنك تقديم عرض على طلبك",
+    "es": "No puedes enviar una oferta a tu propia solicitud"
+  },
+  "This request is no longer accepting offers": {
+    "ar": "هذا الطلب لم يعد يقبل العروض",
+    "es": "Esta solicitud ya no acepta ofertas"
+  },
+  "You already have an active offer on this request": {
+    "ar": "لديك عرض نشط بالفعل على هذا الطلب",
+    "es": "Ya tienes una oferta activa en esta solicitud"
+  },
+  "This offer can no longer be edited": {
+    "ar": "لم يعد بالإمكان تعديل هذا العرض",
+    "es": "Esta oferta ya no se puede editar"
+  },
+  "This offer is no longer pending": {
+    "ar": "هذا العرض لم يعد قيد الانتظار",
+    "es": "Esta oferta ya no está pendiente"
+  },
+  "This request is no longer open": {
+    "ar": "هذا الطلب لم يعد مفتوحا",
+    "es": "Esta solicitud ya no está abierta"
+  },
+  "An offer has already been accepted for this request": {
+    "ar": "تم قبول عرض بالفعل لهذا الطلب",
+    "es": "Ya se aceptó una oferta para esta solicitud"
+  },
+  "This offer can no longer be withdrawn": {
+    "ar": "لم يعد بالإمكان سحب هذا العرض",
+    "es": "Esta oferta ya no se puede retirar"
+  },
+  "Only open requests can be edited": {
+    "ar": "يمكن تعديل الطلبات المفتوحة فقط",
+    "es": "Solo se pueden editar las solicitudes abiertas"
+  },
+  "Only open requests can be closed": {
+    "ar": "يمكن إغلاق الطلبات المفتوحة فقط",
+    "es": "Solo se pueden cerrar las solicitudes abiertas"
+  },
+  "Request status changed": {
+    "ar": "تغيرت حالة الطلب",
+    "es": "El estado de la solicitud cambió"
+  },
+  "Image limit reached": {
+    "ar": "تم بلوغ حد الصور",
+    "es": "Se alcanzó el límite de imágenes"
+  },
+  "Minimum budget cannot exceed maximum budget": {
+    "ar": "لا يمكن أن يتجاوز الحد الأدنى للميزانية الحد الأعلى",
+    "es": "El presupuesto mínimo no puede superar el máximo"
+  },
+  "No changes provided": {
+    "ar": "لم يتم تقديم أي تغييرات",
+    "es": "No se proporcionaron cambios"
+  },
+  "Request created successfully": {
+    "ar": "تم إنشاء الطلب بنجاح",
+    "es": "Solicitud creada correctamente"
+  },
+  "Request updated successfully": {
+    "ar": "تم تحديث الطلب بنجاح",
+    "es": "Solicitud actualizada correctamente"
+  },
+  "Request deleted successfully": {
+    "ar": "تم حذف الطلب بنجاح",
+    "es": "Solicitud eliminada correctamente"
+  },
+  "Request closed successfully": {
+    "ar": "تم إغلاق الطلب بنجاح",
+    "es": "Solicitud cerrada correctamente"
+  },
+  "Images uploaded successfully": {
+    "ar": "تم رفع الصور بنجاح",
+    "es": "Imágenes subidas correctamente"
+  },
+  "Attachment removed successfully": {
+    "ar": "تمت إزالة المرفق بنجاح",
+    "es": "Adjunto eliminado correctamente"
+  },
+  "Offer submitted successfully": {
+    "ar": "تم إرسال العرض بنجاح",
+    "es": "Oferta enviada correctamente"
+  },
+  "Offer updated successfully": {
+    "ar": "تم تحديث العرض بنجاح",
+    "es": "Oferta actualizada correctamente"
+  },
+  "Offer accepted successfully": {
+    "ar": "تم قبول العرض بنجاح",
+    "es": "Oferta aceptada correctamente"
+  },
+  "Offer rejected successfully": {
+    "ar": "تم رفض العرض بنجاح",
+    "es": "Oferta rechazada correctamente"
+  },
+  "Offer withdrawn successfully": {
+    "ar": "تم سحب العرض بنجاح",
+    "es": "Oferta retirada correctamente"
+  },
+  "New request offer": {
+    "ar": "عرض جديد على طلب",
+    "es": "Nueva oferta de solicitud"
+  },
+  "Request offer accepted": {
+    "ar": "تم قبول عرض الطلب",
+    "es": "Oferta de solicitud aceptada"
+  },
+  "Request offer rejected": {
+    "ar": "تم رفض عرض الطلب",
+    "es": "Oferta de solicitud rechazada"
+  },
+  "Request offer withdrawn": {
+    "ar": "تم سحب عرض الطلب",
+    "es": "Oferta de solicitud retirada"
+  },
+  "Request closed": {
+    "ar": "تم إغلاق الطلب",
+    "es": "Solicitud cerrada"
   }
 }

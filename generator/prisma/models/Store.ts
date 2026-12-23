@@ -51,7 +51,7 @@ export type StoreMinAggregateOutputType = {
   supportEmail: string | null
   image: string | null
   mainImageIndex: number | null
-  preferredContactMethod: $Enums.ContactMethod | null
+  preferredContactMethod: string | null
   acceptTerms: boolean | null
   isActive: boolean | null
   isDeleted: boolean | null
@@ -72,7 +72,7 @@ export type StoreMaxAggregateOutputType = {
   supportEmail: string | null
   image: string | null
   mainImageIndex: number | null
-  preferredContactMethod: $Enums.ContactMethod | null
+  preferredContactMethod: string | null
   acceptTerms: boolean | null
   isActive: boolean | null
   isDeleted: boolean | null
@@ -285,7 +285,7 @@ export type StoreGroupByOutputType = {
   supportEmail: string | null
   image: string | null
   mainImageIndex: number | null
-  preferredContactMethod: $Enums.ContactMethod | null
+  preferredContactMethod: string | null
   paymentMethods: string[]
   acceptTerms: boolean
   sections: runtime.JsonValue
@@ -332,7 +332,7 @@ export type StoreWhereInput = {
   supportEmail?: Prisma.StringNullableFilter<"Store"> | string | null
   image?: Prisma.StringNullableFilter<"Store"> | string | null
   mainImageIndex?: Prisma.IntNullableFilter<"Store"> | number | null
-  preferredContactMethod?: Prisma.EnumContactMethodNullableFilter<"Store"> | $Enums.ContactMethod | null
+  preferredContactMethod?: Prisma.StringNullableFilter<"Store"> | string | null
   paymentMethods?: Prisma.StringNullableListFilter<"Store">
   acceptTerms?: Prisma.BoolFilter<"Store"> | boolean
   sections?: Prisma.JsonFilter<"Store">
@@ -342,6 +342,8 @@ export type StoreWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Store"> | Date | string
   user?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
   ads?: Prisma.AdsListRelationFilter
+  products?: Prisma.StoreProductListRelationFilter
+  orders?: Prisma.StoreOrderListRelationFilter
 }
 
 export type StoreOrderByWithRelationInput = {
@@ -368,6 +370,8 @@ export type StoreOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UsersOrderByWithRelationInput
   ads?: Prisma.AdsOrderByRelationAggregateInput
+  products?: Prisma.StoreProductOrderByRelationAggregateInput
+  orders?: Prisma.StoreOrderOrderByRelationAggregateInput
 }
 
 export type StoreWhereUniqueInput = Prisma.AtLeast<{
@@ -387,7 +391,7 @@ export type StoreWhereUniqueInput = Prisma.AtLeast<{
   supportEmail?: Prisma.StringNullableFilter<"Store"> | string | null
   image?: Prisma.StringNullableFilter<"Store"> | string | null
   mainImageIndex?: Prisma.IntNullableFilter<"Store"> | number | null
-  preferredContactMethod?: Prisma.EnumContactMethodNullableFilter<"Store"> | $Enums.ContactMethod | null
+  preferredContactMethod?: Prisma.StringNullableFilter<"Store"> | string | null
   paymentMethods?: Prisma.StringNullableListFilter<"Store">
   acceptTerms?: Prisma.BoolFilter<"Store"> | boolean
   sections?: Prisma.JsonFilter<"Store">
@@ -397,6 +401,8 @@ export type StoreWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Store"> | Date | string
   user?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
   ads?: Prisma.AdsListRelationFilter
+  products?: Prisma.StoreProductListRelationFilter
+  orders?: Prisma.StoreOrderListRelationFilter
 }, "id">
 
 export type StoreOrderByWithAggregationInput = {
@@ -445,7 +451,7 @@ export type StoreScalarWhereWithAggregatesInput = {
   supportEmail?: Prisma.StringNullableWithAggregatesFilter<"Store"> | string | null
   image?: Prisma.StringNullableWithAggregatesFilter<"Store"> | string | null
   mainImageIndex?: Prisma.IntNullableWithAggregatesFilter<"Store"> | number | null
-  preferredContactMethod?: Prisma.EnumContactMethodNullableWithAggregatesFilter<"Store"> | $Enums.ContactMethod | null
+  preferredContactMethod?: Prisma.StringNullableWithAggregatesFilter<"Store"> | string | null
   paymentMethods?: Prisma.StringNullableListFilter<"Store">
   acceptTerms?: Prisma.BoolWithAggregatesFilter<"Store"> | boolean
   sections?: Prisma.JsonWithAggregatesFilter<"Store">
@@ -467,7 +473,7 @@ export type StoreCreateInput = {
   supportEmail?: string | null
   image?: string | null
   mainImageIndex?: number | null
-  preferredContactMethod?: $Enums.ContactMethod | null
+  preferredContactMethod?: string | null
   paymentMethods?: Prisma.StoreCreatepaymentMethodsInput | string[]
   acceptTerms?: boolean
   sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -477,6 +483,8 @@ export type StoreCreateInput = {
   updatedAt?: Date | string
   user: Prisma.UsersCreateNestedOneWithoutStoresInput
   ads?: Prisma.AdsCreateNestedManyWithoutStoreInput
+  products?: Prisma.StoreProductCreateNestedManyWithoutStoreInput
+  orders?: Prisma.StoreOrderCreateNestedManyWithoutStoreInput
 }
 
 export type StoreUncheckedCreateInput = {
@@ -493,7 +501,7 @@ export type StoreUncheckedCreateInput = {
   supportEmail?: string | null
   image?: string | null
   mainImageIndex?: number | null
-  preferredContactMethod?: $Enums.ContactMethod | null
+  preferredContactMethod?: string | null
   paymentMethods?: Prisma.StoreCreatepaymentMethodsInput | string[]
   acceptTerms?: boolean
   sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -502,6 +510,8 @@ export type StoreUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   ads?: Prisma.AdsUncheckedCreateNestedManyWithoutStoreInput
+  products?: Prisma.StoreProductUncheckedCreateNestedManyWithoutStoreInput
+  orders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutStoreInput
 }
 
 export type StoreUpdateInput = {
@@ -516,7 +526,7 @@ export type StoreUpdateInput = {
   supportEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mainImageIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  preferredContactMethod?: Prisma.NullableEnumContactMethodFieldUpdateOperationsInput | $Enums.ContactMethod | null
+  preferredContactMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentMethods?: Prisma.StoreUpdatepaymentMethodsInput | string[]
   acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -526,6 +536,8 @@ export type StoreUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UsersUpdateOneRequiredWithoutStoresNestedInput
   ads?: Prisma.AdsUpdateManyWithoutStoreNestedInput
+  products?: Prisma.StoreProductUpdateManyWithoutStoreNestedInput
+  orders?: Prisma.StoreOrderUpdateManyWithoutStoreNestedInput
 }
 
 export type StoreUncheckedUpdateInput = {
@@ -542,7 +554,7 @@ export type StoreUncheckedUpdateInput = {
   supportEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mainImageIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  preferredContactMethod?: Prisma.NullableEnumContactMethodFieldUpdateOperationsInput | $Enums.ContactMethod | null
+  preferredContactMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentMethods?: Prisma.StoreUpdatepaymentMethodsInput | string[]
   acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -551,6 +563,8 @@ export type StoreUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ads?: Prisma.AdsUncheckedUpdateManyWithoutStoreNestedInput
+  products?: Prisma.StoreProductUncheckedUpdateManyWithoutStoreNestedInput
+  orders?: Prisma.StoreOrderUncheckedUpdateManyWithoutStoreNestedInput
 }
 
 export type StoreCreateManyInput = {
@@ -567,7 +581,7 @@ export type StoreCreateManyInput = {
   supportEmail?: string | null
   image?: string | null
   mainImageIndex?: number | null
-  preferredContactMethod?: $Enums.ContactMethod | null
+  preferredContactMethod?: string | null
   paymentMethods?: Prisma.StoreCreatepaymentMethodsInput | string[]
   acceptTerms?: boolean
   sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -589,7 +603,7 @@ export type StoreUpdateManyMutationInput = {
   supportEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mainImageIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  preferredContactMethod?: Prisma.NullableEnumContactMethodFieldUpdateOperationsInput | $Enums.ContactMethod | null
+  preferredContactMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentMethods?: Prisma.StoreUpdatepaymentMethodsInput | string[]
   acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -613,7 +627,7 @@ export type StoreUncheckedUpdateManyInput = {
   supportEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mainImageIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  preferredContactMethod?: Prisma.NullableEnumContactMethodFieldUpdateOperationsInput | $Enums.ContactMethod | null
+  preferredContactMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentMethods?: Prisma.StoreUpdatepaymentMethodsInput | string[]
   acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -716,6 +730,11 @@ export type StoreNullableScalarRelationFilter = {
   isNot?: Prisma.StoreWhereInput | null
 }
 
+export type StoreScalarRelationFilter = {
+  is?: Prisma.StoreWhereInput
+  isNot?: Prisma.StoreWhereInput
+}
+
 export type StoreCreateNestedManyWithoutUserInput = {
   create?: Prisma.XOR<Prisma.StoreCreateWithoutUserInput, Prisma.StoreUncheckedCreateWithoutUserInput> | Prisma.StoreCreateWithoutUserInput[] | Prisma.StoreUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.StoreCreateOrConnectWithoutUserInput | Prisma.StoreCreateOrConnectWithoutUserInput[]
@@ -771,10 +790,6 @@ export type StoreUpdatecategoriesInput = {
   push?: string | string[]
 }
 
-export type NullableEnumContactMethodFieldUpdateOperationsInput = {
-  set?: $Enums.ContactMethod | null
-}
-
 export type StoreUpdatepaymentMethodsInput = {
   set?: string[]
   push?: string | string[]
@@ -796,6 +811,34 @@ export type StoreUpdateOneWithoutAdsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StoreUpdateToOneWithWhereWithoutAdsInput, Prisma.StoreUpdateWithoutAdsInput>, Prisma.StoreUncheckedUpdateWithoutAdsInput>
 }
 
+export type StoreCreateNestedOneWithoutProductsInput = {
+  create?: Prisma.XOR<Prisma.StoreCreateWithoutProductsInput, Prisma.StoreUncheckedCreateWithoutProductsInput>
+  connectOrCreate?: Prisma.StoreCreateOrConnectWithoutProductsInput
+  connect?: Prisma.StoreWhereUniqueInput
+}
+
+export type StoreUpdateOneRequiredWithoutProductsNestedInput = {
+  create?: Prisma.XOR<Prisma.StoreCreateWithoutProductsInput, Prisma.StoreUncheckedCreateWithoutProductsInput>
+  connectOrCreate?: Prisma.StoreCreateOrConnectWithoutProductsInput
+  upsert?: Prisma.StoreUpsertWithoutProductsInput
+  connect?: Prisma.StoreWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StoreUpdateToOneWithWhereWithoutProductsInput, Prisma.StoreUpdateWithoutProductsInput>, Prisma.StoreUncheckedUpdateWithoutProductsInput>
+}
+
+export type StoreCreateNestedOneWithoutOrdersInput = {
+  create?: Prisma.XOR<Prisma.StoreCreateWithoutOrdersInput, Prisma.StoreUncheckedCreateWithoutOrdersInput>
+  connectOrCreate?: Prisma.StoreCreateOrConnectWithoutOrdersInput
+  connect?: Prisma.StoreWhereUniqueInput
+}
+
+export type StoreUpdateOneRequiredWithoutOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.StoreCreateWithoutOrdersInput, Prisma.StoreUncheckedCreateWithoutOrdersInput>
+  connectOrCreate?: Prisma.StoreCreateOrConnectWithoutOrdersInput
+  upsert?: Prisma.StoreUpsertWithoutOrdersInput
+  connect?: Prisma.StoreWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StoreUpdateToOneWithWhereWithoutOrdersInput, Prisma.StoreUpdateWithoutOrdersInput>, Prisma.StoreUncheckedUpdateWithoutOrdersInput>
+}
+
 export type StoreCreateWithoutUserInput = {
   username: string
   storeName: string
@@ -808,7 +851,7 @@ export type StoreCreateWithoutUserInput = {
   supportEmail?: string | null
   image?: string | null
   mainImageIndex?: number | null
-  preferredContactMethod?: $Enums.ContactMethod | null
+  preferredContactMethod?: string | null
   paymentMethods?: Prisma.StoreCreatepaymentMethodsInput | string[]
   acceptTerms?: boolean
   sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -817,6 +860,8 @@ export type StoreCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   ads?: Prisma.AdsCreateNestedManyWithoutStoreInput
+  products?: Prisma.StoreProductCreateNestedManyWithoutStoreInput
+  orders?: Prisma.StoreOrderCreateNestedManyWithoutStoreInput
 }
 
 export type StoreUncheckedCreateWithoutUserInput = {
@@ -832,7 +877,7 @@ export type StoreUncheckedCreateWithoutUserInput = {
   supportEmail?: string | null
   image?: string | null
   mainImageIndex?: number | null
-  preferredContactMethod?: $Enums.ContactMethod | null
+  preferredContactMethod?: string | null
   paymentMethods?: Prisma.StoreCreatepaymentMethodsInput | string[]
   acceptTerms?: boolean
   sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -841,6 +886,8 @@ export type StoreUncheckedCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   ads?: Prisma.AdsUncheckedCreateNestedManyWithoutStoreInput
+  products?: Prisma.StoreProductUncheckedCreateNestedManyWithoutStoreInput
+  orders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutStoreInput
 }
 
 export type StoreCreateOrConnectWithoutUserInput = {
@@ -886,7 +933,7 @@ export type StoreScalarWhereInput = {
   supportEmail?: Prisma.StringNullableFilter<"Store"> | string | null
   image?: Prisma.StringNullableFilter<"Store"> | string | null
   mainImageIndex?: Prisma.IntNullableFilter<"Store"> | number | null
-  preferredContactMethod?: Prisma.EnumContactMethodNullableFilter<"Store"> | $Enums.ContactMethod | null
+  preferredContactMethod?: Prisma.StringNullableFilter<"Store"> | string | null
   paymentMethods?: Prisma.StringNullableListFilter<"Store">
   acceptTerms?: Prisma.BoolFilter<"Store"> | boolean
   sections?: Prisma.JsonFilter<"Store">
@@ -908,7 +955,7 @@ export type StoreCreateWithoutAdsInput = {
   supportEmail?: string | null
   image?: string | null
   mainImageIndex?: number | null
-  preferredContactMethod?: $Enums.ContactMethod | null
+  preferredContactMethod?: string | null
   paymentMethods?: Prisma.StoreCreatepaymentMethodsInput | string[]
   acceptTerms?: boolean
   sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -917,6 +964,8 @@ export type StoreCreateWithoutAdsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UsersCreateNestedOneWithoutStoresInput
+  products?: Prisma.StoreProductCreateNestedManyWithoutStoreInput
+  orders?: Prisma.StoreOrderCreateNestedManyWithoutStoreInput
 }
 
 export type StoreUncheckedCreateWithoutAdsInput = {
@@ -933,7 +982,7 @@ export type StoreUncheckedCreateWithoutAdsInput = {
   supportEmail?: string | null
   image?: string | null
   mainImageIndex?: number | null
-  preferredContactMethod?: $Enums.ContactMethod | null
+  preferredContactMethod?: string | null
   paymentMethods?: Prisma.StoreCreatepaymentMethodsInput | string[]
   acceptTerms?: boolean
   sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -941,6 +990,8 @@ export type StoreUncheckedCreateWithoutAdsInput = {
   isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  products?: Prisma.StoreProductUncheckedCreateNestedManyWithoutStoreInput
+  orders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutStoreInput
 }
 
 export type StoreCreateOrConnectWithoutAdsInput = {
@@ -971,7 +1022,7 @@ export type StoreUpdateWithoutAdsInput = {
   supportEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mainImageIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  preferredContactMethod?: Prisma.NullableEnumContactMethodFieldUpdateOperationsInput | $Enums.ContactMethod | null
+  preferredContactMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentMethods?: Prisma.StoreUpdatepaymentMethodsInput | string[]
   acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -980,6 +1031,8 @@ export type StoreUpdateWithoutAdsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UsersUpdateOneRequiredWithoutStoresNestedInput
+  products?: Prisma.StoreProductUpdateManyWithoutStoreNestedInput
+  orders?: Prisma.StoreOrderUpdateManyWithoutStoreNestedInput
 }
 
 export type StoreUncheckedUpdateWithoutAdsInput = {
@@ -996,7 +1049,7 @@ export type StoreUncheckedUpdateWithoutAdsInput = {
   supportEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mainImageIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  preferredContactMethod?: Prisma.NullableEnumContactMethodFieldUpdateOperationsInput | $Enums.ContactMethod | null
+  preferredContactMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentMethods?: Prisma.StoreUpdatepaymentMethodsInput | string[]
   acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1004,6 +1057,244 @@ export type StoreUncheckedUpdateWithoutAdsInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  products?: Prisma.StoreProductUncheckedUpdateManyWithoutStoreNestedInput
+  orders?: Prisma.StoreOrderUncheckedUpdateManyWithoutStoreNestedInput
+}
+
+export type StoreCreateWithoutProductsInput = {
+  username: string
+  storeName: string
+  mobileNumber: string
+  selectedCountry: string
+  selectedCity: string
+  description: string
+  categories?: Prisma.StoreCreatecategoriesInput | string[]
+  websiteUrl?: string | null
+  supportEmail?: string | null
+  image?: string | null
+  mainImageIndex?: number | null
+  preferredContactMethod?: string | null
+  paymentMethods?: Prisma.StoreCreatepaymentMethodsInput | string[]
+  acceptTerms?: boolean
+  sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  isActive?: boolean
+  isDeleted?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UsersCreateNestedOneWithoutStoresInput
+  ads?: Prisma.AdsCreateNestedManyWithoutStoreInput
+  orders?: Prisma.StoreOrderCreateNestedManyWithoutStoreInput
+}
+
+export type StoreUncheckedCreateWithoutProductsInput = {
+  id?: number
+  userId: number
+  username: string
+  storeName: string
+  mobileNumber: string
+  selectedCountry: string
+  selectedCity: string
+  description: string
+  categories?: Prisma.StoreCreatecategoriesInput | string[]
+  websiteUrl?: string | null
+  supportEmail?: string | null
+  image?: string | null
+  mainImageIndex?: number | null
+  preferredContactMethod?: string | null
+  paymentMethods?: Prisma.StoreCreatepaymentMethodsInput | string[]
+  acceptTerms?: boolean
+  sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  isActive?: boolean
+  isDeleted?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutStoreInput
+  orders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutStoreInput
+}
+
+export type StoreCreateOrConnectWithoutProductsInput = {
+  where: Prisma.StoreWhereUniqueInput
+  create: Prisma.XOR<Prisma.StoreCreateWithoutProductsInput, Prisma.StoreUncheckedCreateWithoutProductsInput>
+}
+
+export type StoreUpsertWithoutProductsInput = {
+  update: Prisma.XOR<Prisma.StoreUpdateWithoutProductsInput, Prisma.StoreUncheckedUpdateWithoutProductsInput>
+  create: Prisma.XOR<Prisma.StoreCreateWithoutProductsInput, Prisma.StoreUncheckedCreateWithoutProductsInput>
+  where?: Prisma.StoreWhereInput
+}
+
+export type StoreUpdateToOneWithWhereWithoutProductsInput = {
+  where?: Prisma.StoreWhereInput
+  data: Prisma.XOR<Prisma.StoreUpdateWithoutProductsInput, Prisma.StoreUncheckedUpdateWithoutProductsInput>
+}
+
+export type StoreUpdateWithoutProductsInput = {
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  storeName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedCountry?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedCity?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  categories?: Prisma.StoreUpdatecategoriesInput | string[]
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mainImageIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredContactMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMethods?: Prisma.StoreUpdatepaymentMethodsInput | string[]
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UsersUpdateOneRequiredWithoutStoresNestedInput
+  ads?: Prisma.AdsUpdateManyWithoutStoreNestedInput
+  orders?: Prisma.StoreOrderUpdateManyWithoutStoreNestedInput
+}
+
+export type StoreUncheckedUpdateWithoutProductsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  storeName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedCountry?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedCity?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  categories?: Prisma.StoreUpdatecategoriesInput | string[]
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mainImageIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredContactMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMethods?: Prisma.StoreUpdatepaymentMethodsInput | string[]
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutStoreNestedInput
+  orders?: Prisma.StoreOrderUncheckedUpdateManyWithoutStoreNestedInput
+}
+
+export type StoreCreateWithoutOrdersInput = {
+  username: string
+  storeName: string
+  mobileNumber: string
+  selectedCountry: string
+  selectedCity: string
+  description: string
+  categories?: Prisma.StoreCreatecategoriesInput | string[]
+  websiteUrl?: string | null
+  supportEmail?: string | null
+  image?: string | null
+  mainImageIndex?: number | null
+  preferredContactMethod?: string | null
+  paymentMethods?: Prisma.StoreCreatepaymentMethodsInput | string[]
+  acceptTerms?: boolean
+  sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  isActive?: boolean
+  isDeleted?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UsersCreateNestedOneWithoutStoresInput
+  ads?: Prisma.AdsCreateNestedManyWithoutStoreInput
+  products?: Prisma.StoreProductCreateNestedManyWithoutStoreInput
+}
+
+export type StoreUncheckedCreateWithoutOrdersInput = {
+  id?: number
+  userId: number
+  username: string
+  storeName: string
+  mobileNumber: string
+  selectedCountry: string
+  selectedCity: string
+  description: string
+  categories?: Prisma.StoreCreatecategoriesInput | string[]
+  websiteUrl?: string | null
+  supportEmail?: string | null
+  image?: string | null
+  mainImageIndex?: number | null
+  preferredContactMethod?: string | null
+  paymentMethods?: Prisma.StoreCreatepaymentMethodsInput | string[]
+  acceptTerms?: boolean
+  sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  isActive?: boolean
+  isDeleted?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutStoreInput
+  products?: Prisma.StoreProductUncheckedCreateNestedManyWithoutStoreInput
+}
+
+export type StoreCreateOrConnectWithoutOrdersInput = {
+  where: Prisma.StoreWhereUniqueInput
+  create: Prisma.XOR<Prisma.StoreCreateWithoutOrdersInput, Prisma.StoreUncheckedCreateWithoutOrdersInput>
+}
+
+export type StoreUpsertWithoutOrdersInput = {
+  update: Prisma.XOR<Prisma.StoreUpdateWithoutOrdersInput, Prisma.StoreUncheckedUpdateWithoutOrdersInput>
+  create: Prisma.XOR<Prisma.StoreCreateWithoutOrdersInput, Prisma.StoreUncheckedCreateWithoutOrdersInput>
+  where?: Prisma.StoreWhereInput
+}
+
+export type StoreUpdateToOneWithWhereWithoutOrdersInput = {
+  where?: Prisma.StoreWhereInput
+  data: Prisma.XOR<Prisma.StoreUpdateWithoutOrdersInput, Prisma.StoreUncheckedUpdateWithoutOrdersInput>
+}
+
+export type StoreUpdateWithoutOrdersInput = {
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  storeName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedCountry?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedCity?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  categories?: Prisma.StoreUpdatecategoriesInput | string[]
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mainImageIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredContactMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMethods?: Prisma.StoreUpdatepaymentMethodsInput | string[]
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UsersUpdateOneRequiredWithoutStoresNestedInput
+  ads?: Prisma.AdsUpdateManyWithoutStoreNestedInput
+  products?: Prisma.StoreProductUpdateManyWithoutStoreNestedInput
+}
+
+export type StoreUncheckedUpdateWithoutOrdersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  storeName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedCountry?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedCity?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  categories?: Prisma.StoreUpdatecategoriesInput | string[]
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mainImageIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredContactMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMethods?: Prisma.StoreUpdatepaymentMethodsInput | string[]
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutStoreNestedInput
+  products?: Prisma.StoreProductUncheckedUpdateManyWithoutStoreNestedInput
 }
 
 export type StoreCreateManyUserInput = {
@@ -1019,7 +1310,7 @@ export type StoreCreateManyUserInput = {
   supportEmail?: string | null
   image?: string | null
   mainImageIndex?: number | null
-  preferredContactMethod?: $Enums.ContactMethod | null
+  preferredContactMethod?: string | null
   paymentMethods?: Prisma.StoreCreatepaymentMethodsInput | string[]
   acceptTerms?: boolean
   sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1041,7 +1332,7 @@ export type StoreUpdateWithoutUserInput = {
   supportEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mainImageIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  preferredContactMethod?: Prisma.NullableEnumContactMethodFieldUpdateOperationsInput | $Enums.ContactMethod | null
+  preferredContactMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentMethods?: Prisma.StoreUpdatepaymentMethodsInput | string[]
   acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1050,6 +1341,8 @@ export type StoreUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ads?: Prisma.AdsUpdateManyWithoutStoreNestedInput
+  products?: Prisma.StoreProductUpdateManyWithoutStoreNestedInput
+  orders?: Prisma.StoreOrderUpdateManyWithoutStoreNestedInput
 }
 
 export type StoreUncheckedUpdateWithoutUserInput = {
@@ -1065,7 +1358,7 @@ export type StoreUncheckedUpdateWithoutUserInput = {
   supportEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mainImageIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  preferredContactMethod?: Prisma.NullableEnumContactMethodFieldUpdateOperationsInput | $Enums.ContactMethod | null
+  preferredContactMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentMethods?: Prisma.StoreUpdatepaymentMethodsInput | string[]
   acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1074,6 +1367,8 @@ export type StoreUncheckedUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ads?: Prisma.AdsUncheckedUpdateManyWithoutStoreNestedInput
+  products?: Prisma.StoreProductUncheckedUpdateManyWithoutStoreNestedInput
+  orders?: Prisma.StoreOrderUncheckedUpdateManyWithoutStoreNestedInput
 }
 
 export type StoreUncheckedUpdateManyWithoutUserInput = {
@@ -1089,7 +1384,7 @@ export type StoreUncheckedUpdateManyWithoutUserInput = {
   supportEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mainImageIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  preferredContactMethod?: Prisma.NullableEnumContactMethodFieldUpdateOperationsInput | $Enums.ContactMethod | null
+  preferredContactMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentMethods?: Prisma.StoreUpdatepaymentMethodsInput | string[]
   acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sections?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1106,10 +1401,14 @@ export type StoreUncheckedUpdateManyWithoutUserInput = {
 
 export type StoreCountOutputType = {
   ads: number
+  products: number
+  orders: number
 }
 
 export type StoreCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ads?: boolean | StoreCountOutputTypeCountAdsArgs
+  products?: boolean | StoreCountOutputTypeCountProductsArgs
+  orders?: boolean | StoreCountOutputTypeCountOrdersArgs
 }
 
 /**
@@ -1127,6 +1426,20 @@ export type StoreCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
  */
 export type StoreCountOutputTypeCountAdsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AdsWhereInput
+}
+
+/**
+ * StoreCountOutputType without action
+ */
+export type StoreCountOutputTypeCountProductsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StoreProductWhereInput
+}
+
+/**
+ * StoreCountOutputType without action
+ */
+export type StoreCountOutputTypeCountOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StoreOrderWhereInput
 }
 
 
@@ -1154,6 +1467,8 @@ export type StoreSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   updatedAt?: boolean
   user?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   ads?: boolean | Prisma.Store$adsArgs<ExtArgs>
+  products?: boolean | Prisma.Store$productsArgs<ExtArgs>
+  orders?: boolean | Prisma.Store$ordersArgs<ExtArgs>
   _count?: boolean | Prisma.StoreCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["store"]>
 
@@ -1235,6 +1550,8 @@ export type StoreOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
 export type StoreInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   ads?: boolean | Prisma.Store$adsArgs<ExtArgs>
+  products?: boolean | Prisma.Store$productsArgs<ExtArgs>
+  orders?: boolean | Prisma.Store$ordersArgs<ExtArgs>
   _count?: boolean | Prisma.StoreCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StoreIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1249,6 +1566,8 @@ export type $StorePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     user: Prisma.$UsersPayload<ExtArgs>
     ads: Prisma.$AdsPayload<ExtArgs>[]
+    products: Prisma.$StoreProductPayload<ExtArgs>[]
+    orders: Prisma.$StoreOrderPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1264,7 +1583,7 @@ export type $StorePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     supportEmail: string | null
     image: string | null
     mainImageIndex: number | null
-    preferredContactMethod: $Enums.ContactMethod | null
+    preferredContactMethod: string | null
     paymentMethods: string[]
     acceptTerms: boolean
     sections: runtime.JsonValue
@@ -1668,6 +1987,8 @@ export interface Prisma__StoreClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UsersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UsersDefaultArgs<ExtArgs>>): Prisma.Prisma__UsersClient<runtime.Types.Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   ads<T extends Prisma.Store$adsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Store$adsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  products<T extends Prisma.Store$productsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Store$productsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StoreProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  orders<T extends Prisma.Store$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Store$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StoreOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1710,7 +2031,7 @@ export interface StoreFieldRefs {
   readonly supportEmail: Prisma.FieldRef<"Store", 'String'>
   readonly image: Prisma.FieldRef<"Store", 'String'>
   readonly mainImageIndex: Prisma.FieldRef<"Store", 'Int'>
-  readonly preferredContactMethod: Prisma.FieldRef<"Store", 'ContactMethod'>
+  readonly preferredContactMethod: Prisma.FieldRef<"Store", 'String'>
   readonly paymentMethods: Prisma.FieldRef<"Store", 'String[]'>
   readonly acceptTerms: Prisma.FieldRef<"Store", 'Boolean'>
   readonly sections: Prisma.FieldRef<"Store", 'Json'>
@@ -2140,6 +2461,54 @@ export type Store$adsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   take?: number
   skip?: number
   distinct?: Prisma.AdsScalarFieldEnum | Prisma.AdsScalarFieldEnum[]
+}
+
+/**
+ * Store.products
+ */
+export type Store$productsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StoreProduct
+   */
+  select?: Prisma.StoreProductSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StoreProduct
+   */
+  omit?: Prisma.StoreProductOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StoreProductInclude<ExtArgs> | null
+  where?: Prisma.StoreProductWhereInput
+  orderBy?: Prisma.StoreProductOrderByWithRelationInput | Prisma.StoreProductOrderByWithRelationInput[]
+  cursor?: Prisma.StoreProductWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StoreProductScalarFieldEnum | Prisma.StoreProductScalarFieldEnum[]
+}
+
+/**
+ * Store.orders
+ */
+export type Store$ordersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StoreOrder
+   */
+  select?: Prisma.StoreOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StoreOrder
+   */
+  omit?: Prisma.StoreOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StoreOrderInclude<ExtArgs> | null
+  where?: Prisma.StoreOrderWhereInput
+  orderBy?: Prisma.StoreOrderOrderByWithRelationInput | Prisma.StoreOrderOrderByWithRelationInput[]
+  cursor?: Prisma.StoreOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StoreOrderScalarFieldEnum | Prisma.StoreOrderScalarFieldEnum[]
 }
 
 /**

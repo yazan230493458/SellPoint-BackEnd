@@ -131,9 +131,71 @@ export const NotificationType = {
 export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]
 
 
+export const OfferStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  REJECTED: 'REJECTED',
+  WITHDRAWN: 'WITHDRAWN'
+} as const
+
+export type OfferStatus = (typeof OfferStatus)[keyof typeof OfferStatus]
+
+
+export const MarketplaceRequestStatus = {
+  OPEN: 'OPEN',
+  CLOSED: 'CLOSED',
+  FULFILLED: 'FULFILLED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type MarketplaceRequestStatus = (typeof MarketplaceRequestStatus)[keyof typeof MarketplaceRequestStatus]
+
+
+export const RequestOfferStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  REJECTED: 'REJECTED',
+  WITHDRAWN: 'WITHDRAWN'
+} as const
+
+export type RequestOfferStatus = (typeof RequestOfferStatus)[keyof typeof RequestOfferStatus]
+
+
+export const StoreOrderStatus = {
+  PENDING: 'PENDING',
+  CONFIRMED: 'CONFIRMED',
+  FULFILLED: 'FULFILLED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type StoreOrderStatus = (typeof StoreOrderStatus)[keyof typeof StoreOrderStatus]
+
+
 export const VerificationChannel = {
   EMAIL: 'EMAIL',
   MOBILE: 'MOBILE'
 } as const
 
 export type VerificationChannel = (typeof VerificationChannel)[keyof typeof VerificationChannel]
+
+
+export const ConsentType = {
+  TERMS: 'TERMS',
+  PRIVACY_NOTICE: 'PRIVACY_NOTICE',
+  MARKETING: 'MARKETING',
+  COOKIE_ANALYTICS: 'COOKIE_ANALYTICS',
+  COOKIE_MARKETING: 'COOKIE_MARKETING',
+  COOKIE_PREFERENCES: 'COOKIE_PREFERENCES'
+} as const
+
+export type ConsentType = (typeof ConsentType)[keyof typeof ConsentType]
+
+
+export const ConsentStatus = {
+  ACCEPTED: 'ACCEPTED',
+  REJECTED: 'REJECTED',
+  ACKNOWLEDGED: 'ACKNOWLEDGED',
+  WITHDRAWN: 'WITHDRAWN'
+} as const
+
+export type ConsentStatus = (typeof ConsentStatus)[keyof typeof ConsentStatus]

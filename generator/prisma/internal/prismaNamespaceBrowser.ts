@@ -71,6 +71,14 @@ export const ModelName = {
   Chat: 'Chat',
   ChatMessage: 'ChatMessage',
   Review: 'Review',
+  Offer: 'Offer',
+  MarketplaceRequest: 'MarketplaceRequest',
+  RequestOffer: 'RequestOffer',
+  RequestAttachment: 'RequestAttachment',
+  AdBoost: 'AdBoost',
+  StoreProduct: 'StoreProduct',
+  StoreOrder: 'StoreOrder',
+  StoreOrderItem: 'StoreOrderItem',
   SubscriptionPlan: 'SubscriptionPlan',
   UserSubscription: 'UserSubscription',
   Payment: 'Payment',
@@ -80,7 +88,9 @@ export const ModelName = {
   Report: 'Report',
   AuditLog: 'AuditLog',
   PlatformSetting: 'PlatformSetting',
-  ContactMessage: 'ContactMessage'
+  ContactMessage: 'ContactMessage',
+  LegalDocument: 'LegalDocument',
+  ConsentRecord: 'ConsentRecord'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -319,6 +329,8 @@ export const AdsScalarFieldEnum = {
   views: 'views',
   isActive: 'isActive',
   isDeleted: 'isDeleted',
+  boostedUntil: 'boostedUntil',
+  boostPercent: 'boostPercent',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -418,6 +430,127 @@ export const ReviewScalarFieldEnum = {
 } as const
 
 export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum]
+
+
+export const OfferScalarFieldEnum = {
+  id: 'id',
+  adId: 'adId',
+  buyerId: 'buyerId',
+  sellerId: 'sellerId',
+  amount: 'amount',
+  message: 'message',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OfferScalarFieldEnum = (typeof OfferScalarFieldEnum)[keyof typeof OfferScalarFieldEnum]
+
+
+export const MarketplaceRequestScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  description: 'description',
+  requirements: 'requirements',
+  category: 'category',
+  selectedCountry: 'selectedCountry',
+  selectedRegion: 'selectedRegion',
+  selectedCity: 'selectedCity',
+  budgetMin: 'budgetMin',
+  budgetMax: 'budgetMax',
+  currency: 'currency',
+  status: 'status',
+  acceptedOfferId: 'acceptedOfferId',
+  views: 'views',
+  isDeleted: 'isDeleted',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MarketplaceRequestScalarFieldEnum = (typeof MarketplaceRequestScalarFieldEnum)[keyof typeof MarketplaceRequestScalarFieldEnum]
+
+
+export const RequestOfferScalarFieldEnum = {
+  id: 'id',
+  requestId: 'requestId',
+  sellerId: 'sellerId',
+  amount: 'amount',
+  description: 'description',
+  estimatedTime: 'estimatedTime',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RequestOfferScalarFieldEnum = (typeof RequestOfferScalarFieldEnum)[keyof typeof RequestOfferScalarFieldEnum]
+
+
+export const RequestAttachmentScalarFieldEnum = {
+  id: 'id',
+  requestId: 'requestId',
+  url: 'url',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type RequestAttachmentScalarFieldEnum = (typeof RequestAttachmentScalarFieldEnum)[keyof typeof RequestAttachmentScalarFieldEnum]
+
+
+export const AdBoostScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  adId: 'adId',
+  boostPercent: 'boostPercent',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  createdAt: 'createdAt'
+} as const
+
+export type AdBoostScalarFieldEnum = (typeof AdBoostScalarFieldEnum)[keyof typeof AdBoostScalarFieldEnum]
+
+
+export const StoreProductScalarFieldEnum = {
+  id: 'id',
+  storeId: 'storeId',
+  title: 'title',
+  description: 'description',
+  price: 'price',
+  imageUrl: 'imageUrl',
+  quantity: 'quantity',
+  views: 'views',
+  isActive: 'isActive',
+  isDeleted: 'isDeleted',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StoreProductScalarFieldEnum = (typeof StoreProductScalarFieldEnum)[keyof typeof StoreProductScalarFieldEnum]
+
+
+export const StoreOrderScalarFieldEnum = {
+  id: 'id',
+  storeId: 'storeId',
+  buyerId: 'buyerId',
+  status: 'status',
+  total: 'total',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StoreOrderScalarFieldEnum = (typeof StoreOrderScalarFieldEnum)[keyof typeof StoreOrderScalarFieldEnum]
+
+
+export const StoreOrderItemScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  productId: 'productId',
+  title: 'title',
+  unitPrice: 'unitPrice',
+  quantity: 'quantity'
+} as const
+
+export type StoreOrderItemScalarFieldEnum = (typeof StoreOrderItemScalarFieldEnum)[keyof typeof StoreOrderItemScalarFieldEnum]
 
 
 export const SubscriptionPlanScalarFieldEnum = {
@@ -570,6 +703,34 @@ export const ContactMessageScalarFieldEnum = {
 } as const
 
 export type ContactMessageScalarFieldEnum = (typeof ContactMessageScalarFieldEnum)[keyof typeof ContactMessageScalarFieldEnum]
+
+
+export const LegalDocumentScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  version: 'version',
+  requiresReacceptance: 'requiresReacceptance',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type LegalDocumentScalarFieldEnum = (typeof LegalDocumentScalarFieldEnum)[keyof typeof LegalDocumentScalarFieldEnum]
+
+
+export const ConsentRecordScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  visitorKeyHash: 'visitorKeyHash',
+  consentType: 'consentType',
+  status: 'status',
+  policySlug: 'policySlug',
+  policyVersion: 'policyVersion',
+  preferences: 'preferences',
+  source: 'source',
+  createdAt: 'createdAt'
+} as const
+
+export type ConsentRecordScalarFieldEnum = (typeof ConsentRecordScalarFieldEnum)[keyof typeof ConsentRecordScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -6,8 +6,10 @@ import prisma from "../../lib/prisma.js";
 import countriesData from "../../data/locationData.js";
 import categoryOptions from "../../data/categoryOptions.js";
 import { asyncHandler, HttpError } from "../../lib/http.js";
+import { assertCurrentAccountConsent } from "../../lib/legal.js";
 import { sha256 } from "../../lib/crypto.js";
 import { adLimit, usersWithFeaturedPlacement } from "../../lib/premium.js";
+import { isAdBoostActive } from "../../lib/entitlements.js";
 import { createNotification } from "../../lib/notify.js";
 import { isOwnedAdImage, unlinkOwnedImage, unlinkOwnedImages } from "../../lib/uploads.js";
 import authMiddleware, { optionalAuth } from "../middleware/auth.middleware.js";
@@ -66,14 +68,21 @@ type AdRecord = {
   mobileNumber: string;
   userId: number;
   preferredContactMethod?: string | null;
+  boostedUntil?: Date | null;
+  boostPercent?: number;
 };
 
 const shapeAd = <T extends AdRecord>(ad: T, includeContact: boolean, featuredActive: boolean) => {
   const { mobileNumber, price, ...rest } = ad;
+  const boostedActive = isAdBoostActive({
+    boostedUntil: ad.boostedUntil ?? null,
+    boostPercent: ad.boostPercent ?? 0,
+  });
   return {
     ...rest,
     price: price.toString(),
-    featuredActive,
+    featuredActive: featuredActive || boostedActive,
+    boostedActive,
     ...(includeContact ? { mobileNumber } : {}),
   };
 };
@@ -124,6 +133,7 @@ const requireUser = (req: { userId?: number; username?: string }) => {
 
 router.post("/create-ad", authMiddleware, adLimit, validate({ body: createAdSchema }), asyncHandler(async (req, res) => {
   const actor = requireUser(req);
+  await assertCurrentAccountConsent(actor.userId);
   const body = req.input?.body as z.infer<typeof createAdSchema>;
   const region = assertLocation(body.selectedCountry, body.selectedCity);
   await assertCategory(body.category);
@@ -180,6 +190,7 @@ router.post("/remove-ad", authMiddleware, validate({ body: removeSchema }), asyn
 
 router.post("/edit-ad", authMiddleware, validate({ body: editAdSchema }), asyncHandler(async (req, res) => {
   const actor = requireUser(req);
+  await assertCurrentAccountConsent(actor.userId);
   const body = req.input?.body as z.infer<typeof editAdSchema>;
   const region = assertLocation(body.selectedCountry, body.selectedCity);
   await assertCategory(body.category);

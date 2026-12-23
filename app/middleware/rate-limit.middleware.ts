@@ -20,6 +20,8 @@ export const uploadRateLimit = limited(40, 15);
 export const viewRateLimit = limited(60, 1);
 export const searchRateLimit = limited(120, 1);
 export const contactRateLimit = limited(5, 15);
+export const legalRateLimit = limited(30, 15);
+export const requestWriteRateLimit = limited(40, 15);
 
 
 

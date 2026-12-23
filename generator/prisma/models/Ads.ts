@@ -35,6 +35,7 @@ export type AdsAvgAggregateOutputType = {
   likes: number | null
   dislikes: number | null
   views: number | null
+  boostPercent: number | null
 }
 
 export type AdsSumAggregateOutputType = {
@@ -46,6 +47,7 @@ export type AdsSumAggregateOutputType = {
   likes: number | null
   dislikes: number | null
   views: number | null
+  boostPercent: number | null
 }
 
 export type AdsMinAggregateOutputType = {
@@ -70,6 +72,8 @@ export type AdsMinAggregateOutputType = {
   views: number | null
   isActive: boolean | null
   isDeleted: boolean | null
+  boostedUntil: Date | null
+  boostPercent: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -96,6 +100,8 @@ export type AdsMaxAggregateOutputType = {
   views: number | null
   isActive: boolean | null
   isDeleted: boolean | null
+  boostedUntil: Date | null
+  boostPercent: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -123,6 +129,8 @@ export type AdsCountAggregateOutputType = {
   views: number
   isActive: number
   isDeleted: number
+  boostedUntil: number
+  boostPercent: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -138,6 +146,7 @@ export type AdsAvgAggregateInputType = {
   likes?: true
   dislikes?: true
   views?: true
+  boostPercent?: true
 }
 
 export type AdsSumAggregateInputType = {
@@ -149,6 +158,7 @@ export type AdsSumAggregateInputType = {
   likes?: true
   dislikes?: true
   views?: true
+  boostPercent?: true
 }
 
 export type AdsMinAggregateInputType = {
@@ -173,6 +183,8 @@ export type AdsMinAggregateInputType = {
   views?: true
   isActive?: true
   isDeleted?: true
+  boostedUntil?: true
+  boostPercent?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -199,6 +211,8 @@ export type AdsMaxAggregateInputType = {
   views?: true
   isActive?: true
   isDeleted?: true
+  boostedUntil?: true
+  boostPercent?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -226,6 +240,8 @@ export type AdsCountAggregateInputType = {
   views?: true
   isActive?: true
   isDeleted?: true
+  boostedUntil?: true
+  boostPercent?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -340,6 +356,8 @@ export type AdsGroupByOutputType = {
   views: number
   isActive: boolean
   isDeleted: boolean
+  boostedUntil: Date | null
+  boostPercent: number
   createdAt: Date
   updatedAt: Date
   _count: AdsCountAggregateOutputType | null
@@ -390,6 +408,8 @@ export type AdsWhereInput = {
   views?: Prisma.IntFilter<"Ads"> | number
   isActive?: Prisma.BoolFilter<"Ads"> | boolean
   isDeleted?: Prisma.BoolFilter<"Ads"> | boolean
+  boostedUntil?: Prisma.DateTimeNullableFilter<"Ads"> | Date | string | null
+  boostPercent?: Prisma.IntFilter<"Ads"> | number
   createdAt?: Prisma.DateTimeFilter<"Ads"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Ads"> | Date | string
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
@@ -400,6 +420,8 @@ export type AdsWhereInput = {
   comments?: Prisma.CommentListRelationFilter
   impressions?: Prisma.AdImpressionListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
+  offers?: Prisma.OfferListRelationFilter
+  boosts?: Prisma.AdBoostListRelationFilter
 }
 
 export type AdsOrderByWithRelationInput = {
@@ -425,6 +447,8 @@ export type AdsOrderByWithRelationInput = {
   views?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  boostedUntil?: Prisma.SortOrderInput | Prisma.SortOrder
+  boostPercent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   users?: Prisma.UsersOrderByWithRelationInput
@@ -435,6 +459,8 @@ export type AdsOrderByWithRelationInput = {
   comments?: Prisma.CommentOrderByRelationAggregateInput
   impressions?: Prisma.AdImpressionOrderByRelationAggregateInput
   reviews?: Prisma.ReviewOrderByRelationAggregateInput
+  offers?: Prisma.OfferOrderByRelationAggregateInput
+  boosts?: Prisma.AdBoostOrderByRelationAggregateInput
 }
 
 export type AdsWhereUniqueInput = Prisma.AtLeast<{
@@ -463,6 +489,8 @@ export type AdsWhereUniqueInput = Prisma.AtLeast<{
   views?: Prisma.IntFilter<"Ads"> | number
   isActive?: Prisma.BoolFilter<"Ads"> | boolean
   isDeleted?: Prisma.BoolFilter<"Ads"> | boolean
+  boostedUntil?: Prisma.DateTimeNullableFilter<"Ads"> | Date | string | null
+  boostPercent?: Prisma.IntFilter<"Ads"> | number
   createdAt?: Prisma.DateTimeFilter<"Ads"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Ads"> | Date | string
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
@@ -473,6 +501,8 @@ export type AdsWhereUniqueInput = Prisma.AtLeast<{
   comments?: Prisma.CommentListRelationFilter
   impressions?: Prisma.AdImpressionListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
+  offers?: Prisma.OfferListRelationFilter
+  boosts?: Prisma.AdBoostListRelationFilter
 }, "id">
 
 export type AdsOrderByWithAggregationInput = {
@@ -498,6 +528,8 @@ export type AdsOrderByWithAggregationInput = {
   views?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  boostedUntil?: Prisma.SortOrderInput | Prisma.SortOrder
+  boostPercent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.AdsCountOrderByAggregateInput
@@ -533,6 +565,8 @@ export type AdsScalarWhereWithAggregatesInput = {
   views?: Prisma.IntWithAggregatesFilter<"Ads"> | number
   isActive?: Prisma.BoolWithAggregatesFilter<"Ads"> | boolean
   isDeleted?: Prisma.BoolWithAggregatesFilter<"Ads"> | boolean
+  boostedUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"Ads"> | Date | string | null
+  boostPercent?: Prisma.IntWithAggregatesFilter<"Ads"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Ads"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Ads"> | Date | string
 }
@@ -557,6 +591,8 @@ export type AdsCreateInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   users: Prisma.UsersCreateNestedOneWithoutAdsInput
@@ -567,6 +603,8 @@ export type AdsCreateInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutAdInput
   impressions?: Prisma.AdImpressionCreateNestedManyWithoutAdInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostCreateNestedManyWithoutAdInput
 }
 
 export type AdsUncheckedCreateInput = {
@@ -592,6 +630,8 @@ export type AdsUncheckedCreateInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   reactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutAdsInput
@@ -600,6 +640,8 @@ export type AdsUncheckedCreateInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAdInput
   impressions?: Prisma.AdImpressionUncheckedCreateNestedManyWithoutAdInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutAdInput
 }
 
 export type AdsUpdateInput = {
@@ -622,6 +664,8 @@ export type AdsUpdateInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UsersUpdateOneRequiredWithoutAdsNestedInput
@@ -632,6 +676,8 @@ export type AdsUpdateInput = {
   comments?: Prisma.CommentUpdateManyWithoutAdNestedInput
   impressions?: Prisma.AdImpressionUpdateManyWithoutAdNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUpdateManyWithoutAdNestedInput
 }
 
 export type AdsUncheckedUpdateInput = {
@@ -657,6 +703,8 @@ export type AdsUncheckedUpdateInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutAdsNestedInput
@@ -665,6 +713,8 @@ export type AdsUncheckedUpdateInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutAdNestedInput
   impressions?: Prisma.AdImpressionUncheckedUpdateManyWithoutAdNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUncheckedUpdateManyWithoutAdNestedInput
 }
 
 export type AdsCreateManyInput = {
@@ -690,6 +740,8 @@ export type AdsCreateManyInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -714,6 +766,8 @@ export type AdsUpdateManyMutationInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -741,6 +795,8 @@ export type AdsUncheckedUpdateManyInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -778,6 +834,8 @@ export type AdsCountOrderByAggregateInput = {
   views?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  boostedUntil?: Prisma.SortOrder
+  boostPercent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -791,6 +849,7 @@ export type AdsAvgOrderByAggregateInput = {
   likes?: Prisma.SortOrder
   dislikes?: Prisma.SortOrder
   views?: Prisma.SortOrder
+  boostPercent?: Prisma.SortOrder
 }
 
 export type AdsMaxOrderByAggregateInput = {
@@ -815,6 +874,8 @@ export type AdsMaxOrderByAggregateInput = {
   views?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  boostedUntil?: Prisma.SortOrder
+  boostPercent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -841,6 +902,8 @@ export type AdsMinOrderByAggregateInput = {
   views?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  boostedUntil?: Prisma.SortOrder
+  boostPercent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -854,6 +917,7 @@ export type AdsSumOrderByAggregateInput = {
   likes?: Prisma.SortOrder
   dislikes?: Prisma.SortOrder
   views?: Prisma.SortOrder
+  boostPercent?: Prisma.SortOrder
 }
 
 export type AdsScalarRelationFilter = {
@@ -1059,6 +1123,34 @@ export type AdsUpdateOneWithoutReviewsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AdsUpdateToOneWithWhereWithoutReviewsInput, Prisma.AdsUpdateWithoutReviewsInput>, Prisma.AdsUncheckedUpdateWithoutReviewsInput>
 }
 
+export type AdsCreateNestedOneWithoutOffersInput = {
+  create?: Prisma.XOR<Prisma.AdsCreateWithoutOffersInput, Prisma.AdsUncheckedCreateWithoutOffersInput>
+  connectOrCreate?: Prisma.AdsCreateOrConnectWithoutOffersInput
+  connect?: Prisma.AdsWhereUniqueInput
+}
+
+export type AdsUpdateOneRequiredWithoutOffersNestedInput = {
+  create?: Prisma.XOR<Prisma.AdsCreateWithoutOffersInput, Prisma.AdsUncheckedCreateWithoutOffersInput>
+  connectOrCreate?: Prisma.AdsCreateOrConnectWithoutOffersInput
+  upsert?: Prisma.AdsUpsertWithoutOffersInput
+  connect?: Prisma.AdsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AdsUpdateToOneWithWhereWithoutOffersInput, Prisma.AdsUpdateWithoutOffersInput>, Prisma.AdsUncheckedUpdateWithoutOffersInput>
+}
+
+export type AdsCreateNestedOneWithoutBoostsInput = {
+  create?: Prisma.XOR<Prisma.AdsCreateWithoutBoostsInput, Prisma.AdsUncheckedCreateWithoutBoostsInput>
+  connectOrCreate?: Prisma.AdsCreateOrConnectWithoutBoostsInput
+  connect?: Prisma.AdsWhereUniqueInput
+}
+
+export type AdsUpdateOneRequiredWithoutBoostsNestedInput = {
+  create?: Prisma.XOR<Prisma.AdsCreateWithoutBoostsInput, Prisma.AdsUncheckedCreateWithoutBoostsInput>
+  connectOrCreate?: Prisma.AdsCreateOrConnectWithoutBoostsInput
+  upsert?: Prisma.AdsUpsertWithoutBoostsInput
+  connect?: Prisma.AdsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AdsUpdateToOneWithWhereWithoutBoostsInput, Prisma.AdsUpdateWithoutBoostsInput>, Prisma.AdsUncheckedUpdateWithoutBoostsInput>
+}
+
 export type AdsCreateWithoutUsersInput = {
   username: string
   adName: string
@@ -1079,6 +1171,8 @@ export type AdsCreateWithoutUsersInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   store?: Prisma.StoreCreateNestedOneWithoutAdsInput
@@ -1088,6 +1182,8 @@ export type AdsCreateWithoutUsersInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutAdInput
   impressions?: Prisma.AdImpressionCreateNestedManyWithoutAdInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostCreateNestedManyWithoutAdInput
 }
 
 export type AdsUncheckedCreateWithoutUsersInput = {
@@ -1112,6 +1208,8 @@ export type AdsUncheckedCreateWithoutUsersInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   reactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutAdsInput
@@ -1120,6 +1218,8 @@ export type AdsUncheckedCreateWithoutUsersInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAdInput
   impressions?: Prisma.AdImpressionUncheckedCreateNestedManyWithoutAdInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutAdInput
 }
 
 export type AdsCreateOrConnectWithoutUsersInput = {
@@ -1174,6 +1274,8 @@ export type AdsScalarWhereInput = {
   views?: Prisma.IntFilter<"Ads"> | number
   isActive?: Prisma.BoolFilter<"Ads"> | boolean
   isDeleted?: Prisma.BoolFilter<"Ads"> | boolean
+  boostedUntil?: Prisma.DateTimeNullableFilter<"Ads"> | Date | string | null
+  boostPercent?: Prisma.IntFilter<"Ads"> | number
   createdAt?: Prisma.DateTimeFilter<"Ads"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Ads"> | Date | string
 }
@@ -1198,6 +1300,8 @@ export type AdsCreateWithoutStoreInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   users: Prisma.UsersCreateNestedOneWithoutAdsInput
@@ -1207,6 +1311,8 @@ export type AdsCreateWithoutStoreInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutAdInput
   impressions?: Prisma.AdImpressionCreateNestedManyWithoutAdInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostCreateNestedManyWithoutAdInput
 }
 
 export type AdsUncheckedCreateWithoutStoreInput = {
@@ -1231,6 +1337,8 @@ export type AdsUncheckedCreateWithoutStoreInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   reactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutAdsInput
@@ -1239,6 +1347,8 @@ export type AdsUncheckedCreateWithoutStoreInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAdInput
   impressions?: Prisma.AdImpressionUncheckedCreateNestedManyWithoutAdInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutAdInput
 }
 
 export type AdsCreateOrConnectWithoutStoreInput = {
@@ -1287,6 +1397,8 @@ export type AdsCreateWithoutImpressionsInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   users: Prisma.UsersCreateNestedOneWithoutAdsInput
@@ -1296,6 +1408,8 @@ export type AdsCreateWithoutImpressionsInput = {
   chats?: Prisma.ChatCreateNestedManyWithoutAdInput
   comments?: Prisma.CommentCreateNestedManyWithoutAdInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostCreateNestedManyWithoutAdInput
 }
 
 export type AdsUncheckedCreateWithoutImpressionsInput = {
@@ -1321,6 +1435,8 @@ export type AdsUncheckedCreateWithoutImpressionsInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   reactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutAdsInput
@@ -1328,6 +1444,8 @@ export type AdsUncheckedCreateWithoutImpressionsInput = {
   chats?: Prisma.ChatUncheckedCreateNestedManyWithoutAdInput
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAdInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutAdInput
 }
 
 export type AdsCreateOrConnectWithoutImpressionsInput = {
@@ -1366,6 +1484,8 @@ export type AdsUpdateWithoutImpressionsInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UsersUpdateOneRequiredWithoutAdsNestedInput
@@ -1375,6 +1495,8 @@ export type AdsUpdateWithoutImpressionsInput = {
   chats?: Prisma.ChatUpdateManyWithoutAdNestedInput
   comments?: Prisma.CommentUpdateManyWithoutAdNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUpdateManyWithoutAdNestedInput
 }
 
 export type AdsUncheckedUpdateWithoutImpressionsInput = {
@@ -1400,6 +1522,8 @@ export type AdsUncheckedUpdateWithoutImpressionsInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutAdsNestedInput
@@ -1407,6 +1531,8 @@ export type AdsUncheckedUpdateWithoutImpressionsInput = {
   chats?: Prisma.ChatUncheckedUpdateManyWithoutAdNestedInput
   comments?: Prisma.CommentUncheckedUpdateManyWithoutAdNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUncheckedUpdateManyWithoutAdNestedInput
 }
 
 export type AdsCreateWithoutReactionsInput = {
@@ -1429,6 +1555,8 @@ export type AdsCreateWithoutReactionsInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   users: Prisma.UsersCreateNestedOneWithoutAdsInput
@@ -1438,6 +1566,8 @@ export type AdsCreateWithoutReactionsInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutAdInput
   impressions?: Prisma.AdImpressionCreateNestedManyWithoutAdInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostCreateNestedManyWithoutAdInput
 }
 
 export type AdsUncheckedCreateWithoutReactionsInput = {
@@ -1463,6 +1593,8 @@ export type AdsUncheckedCreateWithoutReactionsInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutAdInput
@@ -1470,6 +1602,8 @@ export type AdsUncheckedCreateWithoutReactionsInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAdInput
   impressions?: Prisma.AdImpressionUncheckedCreateNestedManyWithoutAdInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutAdInput
 }
 
 export type AdsCreateOrConnectWithoutReactionsInput = {
@@ -1508,6 +1642,8 @@ export type AdsUpdateWithoutReactionsInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UsersUpdateOneRequiredWithoutAdsNestedInput
@@ -1517,6 +1653,8 @@ export type AdsUpdateWithoutReactionsInput = {
   comments?: Prisma.CommentUpdateManyWithoutAdNestedInput
   impressions?: Prisma.AdImpressionUpdateManyWithoutAdNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUpdateManyWithoutAdNestedInput
 }
 
 export type AdsUncheckedUpdateWithoutReactionsInput = {
@@ -1542,6 +1680,8 @@ export type AdsUncheckedUpdateWithoutReactionsInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutAdNestedInput
@@ -1549,6 +1689,8 @@ export type AdsUncheckedUpdateWithoutReactionsInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutAdNestedInput
   impressions?: Prisma.AdImpressionUncheckedUpdateManyWithoutAdNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUncheckedUpdateManyWithoutAdNestedInput
 }
 
 export type AdsCreateWithoutCommentsInput = {
@@ -1571,6 +1713,8 @@ export type AdsCreateWithoutCommentsInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   users: Prisma.UsersCreateNestedOneWithoutAdsInput
@@ -1580,6 +1724,8 @@ export type AdsCreateWithoutCommentsInput = {
   chats?: Prisma.ChatCreateNestedManyWithoutAdInput
   impressions?: Prisma.AdImpressionCreateNestedManyWithoutAdInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostCreateNestedManyWithoutAdInput
 }
 
 export type AdsUncheckedCreateWithoutCommentsInput = {
@@ -1605,6 +1751,8 @@ export type AdsUncheckedCreateWithoutCommentsInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   reactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutAdsInput
@@ -1612,6 +1760,8 @@ export type AdsUncheckedCreateWithoutCommentsInput = {
   chats?: Prisma.ChatUncheckedCreateNestedManyWithoutAdInput
   impressions?: Prisma.AdImpressionUncheckedCreateNestedManyWithoutAdInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutAdInput
 }
 
 export type AdsCreateOrConnectWithoutCommentsInput = {
@@ -1650,6 +1800,8 @@ export type AdsUpdateWithoutCommentsInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UsersUpdateOneRequiredWithoutAdsNestedInput
@@ -1659,6 +1811,8 @@ export type AdsUpdateWithoutCommentsInput = {
   chats?: Prisma.ChatUpdateManyWithoutAdNestedInput
   impressions?: Prisma.AdImpressionUpdateManyWithoutAdNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUpdateManyWithoutAdNestedInput
 }
 
 export type AdsUncheckedUpdateWithoutCommentsInput = {
@@ -1684,6 +1838,8 @@ export type AdsUncheckedUpdateWithoutCommentsInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutAdsNestedInput
@@ -1691,6 +1847,8 @@ export type AdsUncheckedUpdateWithoutCommentsInput = {
   chats?: Prisma.ChatUncheckedUpdateManyWithoutAdNestedInput
   impressions?: Prisma.AdImpressionUncheckedUpdateManyWithoutAdNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUncheckedUpdateManyWithoutAdNestedInput
 }
 
 export type AdsCreateWithoutFavoritesInput = {
@@ -1713,6 +1871,8 @@ export type AdsCreateWithoutFavoritesInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   users: Prisma.UsersCreateNestedOneWithoutAdsInput
@@ -1722,6 +1882,8 @@ export type AdsCreateWithoutFavoritesInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutAdInput
   impressions?: Prisma.AdImpressionCreateNestedManyWithoutAdInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostCreateNestedManyWithoutAdInput
 }
 
 export type AdsUncheckedCreateWithoutFavoritesInput = {
@@ -1747,6 +1909,8 @@ export type AdsUncheckedCreateWithoutFavoritesInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   reactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutAdsInput
@@ -1754,6 +1918,8 @@ export type AdsUncheckedCreateWithoutFavoritesInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAdInput
   impressions?: Prisma.AdImpressionUncheckedCreateNestedManyWithoutAdInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutAdInput
 }
 
 export type AdsCreateOrConnectWithoutFavoritesInput = {
@@ -1792,6 +1958,8 @@ export type AdsUpdateWithoutFavoritesInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UsersUpdateOneRequiredWithoutAdsNestedInput
@@ -1801,6 +1969,8 @@ export type AdsUpdateWithoutFavoritesInput = {
   comments?: Prisma.CommentUpdateManyWithoutAdNestedInput
   impressions?: Prisma.AdImpressionUpdateManyWithoutAdNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUpdateManyWithoutAdNestedInput
 }
 
 export type AdsUncheckedUpdateWithoutFavoritesInput = {
@@ -1826,6 +1996,8 @@ export type AdsUncheckedUpdateWithoutFavoritesInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutAdsNestedInput
@@ -1833,6 +2005,8 @@ export type AdsUncheckedUpdateWithoutFavoritesInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutAdNestedInput
   impressions?: Prisma.AdImpressionUncheckedUpdateManyWithoutAdNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUncheckedUpdateManyWithoutAdNestedInput
 }
 
 export type AdsCreateWithoutChatsInput = {
@@ -1855,6 +2029,8 @@ export type AdsCreateWithoutChatsInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   users: Prisma.UsersCreateNestedOneWithoutAdsInput
@@ -1864,6 +2040,8 @@ export type AdsCreateWithoutChatsInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutAdInput
   impressions?: Prisma.AdImpressionCreateNestedManyWithoutAdInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostCreateNestedManyWithoutAdInput
 }
 
 export type AdsUncheckedCreateWithoutChatsInput = {
@@ -1889,6 +2067,8 @@ export type AdsUncheckedCreateWithoutChatsInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   reactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutAdsInput
@@ -1896,6 +2076,8 @@ export type AdsUncheckedCreateWithoutChatsInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAdInput
   impressions?: Prisma.AdImpressionUncheckedCreateNestedManyWithoutAdInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutAdInput
 }
 
 export type AdsCreateOrConnectWithoutChatsInput = {
@@ -1934,6 +2116,8 @@ export type AdsUpdateWithoutChatsInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UsersUpdateOneRequiredWithoutAdsNestedInput
@@ -1943,6 +2127,8 @@ export type AdsUpdateWithoutChatsInput = {
   comments?: Prisma.CommentUpdateManyWithoutAdNestedInput
   impressions?: Prisma.AdImpressionUpdateManyWithoutAdNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUpdateManyWithoutAdNestedInput
 }
 
 export type AdsUncheckedUpdateWithoutChatsInput = {
@@ -1968,6 +2154,8 @@ export type AdsUncheckedUpdateWithoutChatsInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutAdsNestedInput
@@ -1975,6 +2163,8 @@ export type AdsUncheckedUpdateWithoutChatsInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutAdNestedInput
   impressions?: Prisma.AdImpressionUncheckedUpdateManyWithoutAdNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUncheckedUpdateManyWithoutAdNestedInput
 }
 
 export type AdsCreateWithoutReviewsInput = {
@@ -1997,6 +2187,8 @@ export type AdsCreateWithoutReviewsInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   users: Prisma.UsersCreateNestedOneWithoutAdsInput
@@ -2006,6 +2198,8 @@ export type AdsCreateWithoutReviewsInput = {
   chats?: Prisma.ChatCreateNestedManyWithoutAdInput
   comments?: Prisma.CommentCreateNestedManyWithoutAdInput
   impressions?: Prisma.AdImpressionCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostCreateNestedManyWithoutAdInput
 }
 
 export type AdsUncheckedCreateWithoutReviewsInput = {
@@ -2031,6 +2225,8 @@ export type AdsUncheckedCreateWithoutReviewsInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   reactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutAdsInput
@@ -2038,6 +2234,8 @@ export type AdsUncheckedCreateWithoutReviewsInput = {
   chats?: Prisma.ChatUncheckedCreateNestedManyWithoutAdInput
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAdInput
   impressions?: Prisma.AdImpressionUncheckedCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutAdInput
 }
 
 export type AdsCreateOrConnectWithoutReviewsInput = {
@@ -2076,6 +2274,8 @@ export type AdsUpdateWithoutReviewsInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UsersUpdateOneRequiredWithoutAdsNestedInput
@@ -2085,6 +2285,8 @@ export type AdsUpdateWithoutReviewsInput = {
   chats?: Prisma.ChatUpdateManyWithoutAdNestedInput
   comments?: Prisma.CommentUpdateManyWithoutAdNestedInput
   impressions?: Prisma.AdImpressionUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUpdateManyWithoutAdNestedInput
 }
 
 export type AdsUncheckedUpdateWithoutReviewsInput = {
@@ -2110,6 +2312,8 @@ export type AdsUncheckedUpdateWithoutReviewsInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutAdsNestedInput
@@ -2117,6 +2321,324 @@ export type AdsUncheckedUpdateWithoutReviewsInput = {
   chats?: Prisma.ChatUncheckedUpdateManyWithoutAdNestedInput
   comments?: Prisma.CommentUncheckedUpdateManyWithoutAdNestedInput
   impressions?: Prisma.AdImpressionUncheckedUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUncheckedUpdateManyWithoutAdNestedInput
+}
+
+export type AdsCreateWithoutOffersInput = {
+  username: string
+  adName: string
+  mobileNumber: string
+  selectedCountry: string
+  selectedRegion?: string
+  selectedCity: string
+  description: string
+  category: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  showPrice?: boolean
+  images?: Prisma.AdsCreateimagesInput | string[]
+  mainImageIndex?: number
+  preferredContactMethod: $Enums.ContactMethod
+  acceptTerms?: boolean
+  likes?: number
+  dislikes?: number
+  views?: number
+  isActive?: boolean
+  isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users: Prisma.UsersCreateNestedOneWithoutAdsInput
+  store?: Prisma.StoreCreateNestedOneWithoutAdsInput
+  reactions?: Prisma.AdReactionsCreateNestedManyWithoutAdsInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutAdInput
+  chats?: Prisma.ChatCreateNestedManyWithoutAdInput
+  comments?: Prisma.CommentCreateNestedManyWithoutAdInput
+  impressions?: Prisma.AdImpressionCreateNestedManyWithoutAdInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostCreateNestedManyWithoutAdInput
+}
+
+export type AdsUncheckedCreateWithoutOffersInput = {
+  id?: number
+  userId: number
+  storeId?: number | null
+  username: string
+  adName: string
+  mobileNumber: string
+  selectedCountry: string
+  selectedRegion?: string
+  selectedCity: string
+  description: string
+  category: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  showPrice?: boolean
+  images?: Prisma.AdsCreateimagesInput | string[]
+  mainImageIndex?: number
+  preferredContactMethod: $Enums.ContactMethod
+  acceptTerms?: boolean
+  likes?: number
+  dislikes?: number
+  views?: number
+  isActive?: boolean
+  isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  reactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutAdsInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutAdInput
+  chats?: Prisma.ChatUncheckedCreateNestedManyWithoutAdInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAdInput
+  impressions?: Prisma.AdImpressionUncheckedCreateNestedManyWithoutAdInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutAdInput
+  boosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutAdInput
+}
+
+export type AdsCreateOrConnectWithoutOffersInput = {
+  where: Prisma.AdsWhereUniqueInput
+  create: Prisma.XOR<Prisma.AdsCreateWithoutOffersInput, Prisma.AdsUncheckedCreateWithoutOffersInput>
+}
+
+export type AdsUpsertWithoutOffersInput = {
+  update: Prisma.XOR<Prisma.AdsUpdateWithoutOffersInput, Prisma.AdsUncheckedUpdateWithoutOffersInput>
+  create: Prisma.XOR<Prisma.AdsCreateWithoutOffersInput, Prisma.AdsUncheckedCreateWithoutOffersInput>
+  where?: Prisma.AdsWhereInput
+}
+
+export type AdsUpdateToOneWithWhereWithoutOffersInput = {
+  where?: Prisma.AdsWhereInput
+  data: Prisma.XOR<Prisma.AdsUpdateWithoutOffersInput, Prisma.AdsUncheckedUpdateWithoutOffersInput>
+}
+
+export type AdsUpdateWithoutOffersInput = {
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  adName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedCountry?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedRegion?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedCity?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  showPrice?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  images?: Prisma.AdsUpdateimagesInput | string[]
+  mainImageIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  preferredContactMethod?: Prisma.EnumContactMethodFieldUpdateOperationsInput | $Enums.ContactMethod
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  likes?: Prisma.IntFieldUpdateOperationsInput | number
+  dislikes?: Prisma.IntFieldUpdateOperationsInput | number
+  views?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.UsersUpdateOneRequiredWithoutAdsNestedInput
+  store?: Prisma.StoreUpdateOneWithoutAdsNestedInput
+  reactions?: Prisma.AdReactionsUpdateManyWithoutAdsNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutAdNestedInput
+  chats?: Prisma.ChatUpdateManyWithoutAdNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutAdNestedInput
+  impressions?: Prisma.AdImpressionUpdateManyWithoutAdNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUpdateManyWithoutAdNestedInput
+}
+
+export type AdsUncheckedUpdateWithoutOffersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  storeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  adName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedCountry?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedRegion?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedCity?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  showPrice?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  images?: Prisma.AdsUpdateimagesInput | string[]
+  mainImageIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  preferredContactMethod?: Prisma.EnumContactMethodFieldUpdateOperationsInput | $Enums.ContactMethod
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  likes?: Prisma.IntFieldUpdateOperationsInput | number
+  dislikes?: Prisma.IntFieldUpdateOperationsInput | number
+  views?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutAdsNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutAdNestedInput
+  chats?: Prisma.ChatUncheckedUpdateManyWithoutAdNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutAdNestedInput
+  impressions?: Prisma.AdImpressionUncheckedUpdateManyWithoutAdNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUncheckedUpdateManyWithoutAdNestedInput
+}
+
+export type AdsCreateWithoutBoostsInput = {
+  username: string
+  adName: string
+  mobileNumber: string
+  selectedCountry: string
+  selectedRegion?: string
+  selectedCity: string
+  description: string
+  category: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  showPrice?: boolean
+  images?: Prisma.AdsCreateimagesInput | string[]
+  mainImageIndex?: number
+  preferredContactMethod: $Enums.ContactMethod
+  acceptTerms?: boolean
+  likes?: number
+  dislikes?: number
+  views?: number
+  isActive?: boolean
+  isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users: Prisma.UsersCreateNestedOneWithoutAdsInput
+  store?: Prisma.StoreCreateNestedOneWithoutAdsInput
+  reactions?: Prisma.AdReactionsCreateNestedManyWithoutAdsInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutAdInput
+  chats?: Prisma.ChatCreateNestedManyWithoutAdInput
+  comments?: Prisma.CommentCreateNestedManyWithoutAdInput
+  impressions?: Prisma.AdImpressionCreateNestedManyWithoutAdInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferCreateNestedManyWithoutAdInput
+}
+
+export type AdsUncheckedCreateWithoutBoostsInput = {
+  id?: number
+  userId: number
+  storeId?: number | null
+  username: string
+  adName: string
+  mobileNumber: string
+  selectedCountry: string
+  selectedRegion?: string
+  selectedCity: string
+  description: string
+  category: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  showPrice?: boolean
+  images?: Prisma.AdsCreateimagesInput | string[]
+  mainImageIndex?: number
+  preferredContactMethod: $Enums.ContactMethod
+  acceptTerms?: boolean
+  likes?: number
+  dislikes?: number
+  views?: number
+  isActive?: boolean
+  isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  reactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutAdsInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutAdInput
+  chats?: Prisma.ChatUncheckedCreateNestedManyWithoutAdInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAdInput
+  impressions?: Prisma.AdImpressionUncheckedCreateNestedManyWithoutAdInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutAdInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutAdInput
+}
+
+export type AdsCreateOrConnectWithoutBoostsInput = {
+  where: Prisma.AdsWhereUniqueInput
+  create: Prisma.XOR<Prisma.AdsCreateWithoutBoostsInput, Prisma.AdsUncheckedCreateWithoutBoostsInput>
+}
+
+export type AdsUpsertWithoutBoostsInput = {
+  update: Prisma.XOR<Prisma.AdsUpdateWithoutBoostsInput, Prisma.AdsUncheckedUpdateWithoutBoostsInput>
+  create: Prisma.XOR<Prisma.AdsCreateWithoutBoostsInput, Prisma.AdsUncheckedCreateWithoutBoostsInput>
+  where?: Prisma.AdsWhereInput
+}
+
+export type AdsUpdateToOneWithWhereWithoutBoostsInput = {
+  where?: Prisma.AdsWhereInput
+  data: Prisma.XOR<Prisma.AdsUpdateWithoutBoostsInput, Prisma.AdsUncheckedUpdateWithoutBoostsInput>
+}
+
+export type AdsUpdateWithoutBoostsInput = {
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  adName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedCountry?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedRegion?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedCity?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  showPrice?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  images?: Prisma.AdsUpdateimagesInput | string[]
+  mainImageIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  preferredContactMethod?: Prisma.EnumContactMethodFieldUpdateOperationsInput | $Enums.ContactMethod
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  likes?: Prisma.IntFieldUpdateOperationsInput | number
+  dislikes?: Prisma.IntFieldUpdateOperationsInput | number
+  views?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.UsersUpdateOneRequiredWithoutAdsNestedInput
+  store?: Prisma.StoreUpdateOneWithoutAdsNestedInput
+  reactions?: Prisma.AdReactionsUpdateManyWithoutAdsNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutAdNestedInput
+  chats?: Prisma.ChatUpdateManyWithoutAdNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutAdNestedInput
+  impressions?: Prisma.AdImpressionUpdateManyWithoutAdNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutAdNestedInput
+}
+
+export type AdsUncheckedUpdateWithoutBoostsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  storeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  adName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedCountry?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedRegion?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedCity?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  showPrice?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  images?: Prisma.AdsUpdateimagesInput | string[]
+  mainImageIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  preferredContactMethod?: Prisma.EnumContactMethodFieldUpdateOperationsInput | $Enums.ContactMethod
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  likes?: Prisma.IntFieldUpdateOperationsInput | number
+  dislikes?: Prisma.IntFieldUpdateOperationsInput | number
+  views?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutAdsNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutAdNestedInput
+  chats?: Prisma.ChatUncheckedUpdateManyWithoutAdNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutAdNestedInput
+  impressions?: Prisma.AdImpressionUncheckedUpdateManyWithoutAdNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutAdNestedInput
 }
 
 export type AdsCreateManyUsersInput = {
@@ -2141,6 +2663,8 @@ export type AdsCreateManyUsersInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -2165,6 +2689,8 @@ export type AdsUpdateWithoutUsersInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   store?: Prisma.StoreUpdateOneWithoutAdsNestedInput
@@ -2174,6 +2700,8 @@ export type AdsUpdateWithoutUsersInput = {
   comments?: Prisma.CommentUpdateManyWithoutAdNestedInput
   impressions?: Prisma.AdImpressionUpdateManyWithoutAdNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUpdateManyWithoutAdNestedInput
 }
 
 export type AdsUncheckedUpdateWithoutUsersInput = {
@@ -2198,6 +2726,8 @@ export type AdsUncheckedUpdateWithoutUsersInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutAdsNestedInput
@@ -2206,6 +2736,8 @@ export type AdsUncheckedUpdateWithoutUsersInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutAdNestedInput
   impressions?: Prisma.AdImpressionUncheckedUpdateManyWithoutAdNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUncheckedUpdateManyWithoutAdNestedInput
 }
 
 export type AdsUncheckedUpdateManyWithoutUsersInput = {
@@ -2230,6 +2762,8 @@ export type AdsUncheckedUpdateManyWithoutUsersInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2256,6 +2790,8 @@ export type AdsCreateManyStoreInput = {
   views?: number
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: Date | string | null
+  boostPercent?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -2280,6 +2816,8 @@ export type AdsUpdateWithoutStoreInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UsersUpdateOneRequiredWithoutAdsNestedInput
@@ -2289,6 +2827,8 @@ export type AdsUpdateWithoutStoreInput = {
   comments?: Prisma.CommentUpdateManyWithoutAdNestedInput
   impressions?: Prisma.AdImpressionUpdateManyWithoutAdNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUpdateManyWithoutAdNestedInput
 }
 
 export type AdsUncheckedUpdateWithoutStoreInput = {
@@ -2313,6 +2853,8 @@ export type AdsUncheckedUpdateWithoutStoreInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutAdsNestedInput
@@ -2321,6 +2863,8 @@ export type AdsUncheckedUpdateWithoutStoreInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutAdNestedInput
   impressions?: Prisma.AdImpressionUncheckedUpdateManyWithoutAdNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutAdNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutAdNestedInput
+  boosts?: Prisma.AdBoostUncheckedUpdateManyWithoutAdNestedInput
 }
 
 export type AdsUncheckedUpdateManyWithoutStoreInput = {
@@ -2345,6 +2889,8 @@ export type AdsUncheckedUpdateManyWithoutStoreInput = {
   views?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  boostedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  boostPercent?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2361,6 +2907,8 @@ export type AdsCountOutputType = {
   comments: number
   impressions: number
   reviews: number
+  offers: number
+  boosts: number
 }
 
 export type AdsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2370,6 +2918,8 @@ export type AdsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.In
   comments?: boolean | AdsCountOutputTypeCountCommentsArgs
   impressions?: boolean | AdsCountOutputTypeCountImpressionsArgs
   reviews?: boolean | AdsCountOutputTypeCountReviewsArgs
+  offers?: boolean | AdsCountOutputTypeCountOffersArgs
+  boosts?: boolean | AdsCountOutputTypeCountBoostsArgs
 }
 
 /**
@@ -2424,6 +2974,20 @@ export type AdsCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Types.Ext
   where?: Prisma.ReviewWhereInput
 }
 
+/**
+ * AdsCountOutputType without action
+ */
+export type AdsCountOutputTypeCountOffersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfferWhereInput
+}
+
+/**
+ * AdsCountOutputType without action
+ */
+export type AdsCountOutputTypeCountBoostsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AdBoostWhereInput
+}
+
 
 export type AdsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2448,6 +3012,8 @@ export type AdsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   views?: boolean
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: boolean
+  boostPercent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   users?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
@@ -2458,6 +3024,8 @@ export type AdsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   comments?: boolean | Prisma.Ads$commentsArgs<ExtArgs>
   impressions?: boolean | Prisma.Ads$impressionsArgs<ExtArgs>
   reviews?: boolean | Prisma.Ads$reviewsArgs<ExtArgs>
+  offers?: boolean | Prisma.Ads$offersArgs<ExtArgs>
+  boosts?: boolean | Prisma.Ads$boostsArgs<ExtArgs>
   _count?: boolean | Prisma.AdsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ads"]>
 
@@ -2484,6 +3052,8 @@ export type AdsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extension
   views?: boolean
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: boolean
+  boostPercent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   users?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
@@ -2513,6 +3083,8 @@ export type AdsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extension
   views?: boolean
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: boolean
+  boostPercent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   users?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
@@ -2542,11 +3114,13 @@ export type AdsSelectScalar = {
   views?: boolean
   isActive?: boolean
   isDeleted?: boolean
+  boostedUntil?: boolean
+  boostPercent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AdsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "storeId" | "username" | "adName" | "mobileNumber" | "selectedCountry" | "selectedRegion" | "selectedCity" | "description" | "category" | "price" | "showPrice" | "images" | "mainImageIndex" | "preferredContactMethod" | "acceptTerms" | "likes" | "dislikes" | "views" | "isActive" | "isDeleted" | "createdAt" | "updatedAt", ExtArgs["result"]["ads"]>
+export type AdsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "storeId" | "username" | "adName" | "mobileNumber" | "selectedCountry" | "selectedRegion" | "selectedCity" | "description" | "category" | "price" | "showPrice" | "images" | "mainImageIndex" | "preferredContactMethod" | "acceptTerms" | "likes" | "dislikes" | "views" | "isActive" | "isDeleted" | "boostedUntil" | "boostPercent" | "createdAt" | "updatedAt", ExtArgs["result"]["ads"]>
 export type AdsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   store?: boolean | Prisma.Ads$storeArgs<ExtArgs>
@@ -2556,6 +3130,8 @@ export type AdsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   comments?: boolean | Prisma.Ads$commentsArgs<ExtArgs>
   impressions?: boolean | Prisma.Ads$impressionsArgs<ExtArgs>
   reviews?: boolean | Prisma.Ads$reviewsArgs<ExtArgs>
+  offers?: boolean | Prisma.Ads$offersArgs<ExtArgs>
+  boosts?: boolean | Prisma.Ads$boostsArgs<ExtArgs>
   _count?: boolean | Prisma.AdsCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AdsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2578,6 +3154,8 @@ export type $AdsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     comments: Prisma.$CommentPayload<ExtArgs>[]
     impressions: Prisma.$AdImpressionPayload<ExtArgs>[]
     reviews: Prisma.$ReviewPayload<ExtArgs>[]
+    offers: Prisma.$OfferPayload<ExtArgs>[]
+    boosts: Prisma.$AdBoostPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -2602,6 +3180,8 @@ export type $AdsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     views: number
     isActive: boolean
     isDeleted: boolean
+    boostedUntil: Date | null
+    boostPercent: number
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["ads"]>
@@ -3006,6 +3586,8 @@ export interface Prisma__AdsClient<T, Null = never, ExtArgs extends runtime.Type
   comments<T extends Prisma.Ads$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ads$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   impressions<T extends Prisma.Ads$impressionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ads$impressionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdImpressionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviews<T extends Prisma.Ads$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ads$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  offers<T extends Prisma.Ads$offersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ads$offersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  boosts<T extends Prisma.Ads$boostsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ads$boostsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdBoostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3057,6 +3639,8 @@ export interface AdsFieldRefs {
   readonly views: Prisma.FieldRef<"Ads", 'Int'>
   readonly isActive: Prisma.FieldRef<"Ads", 'Boolean'>
   readonly isDeleted: Prisma.FieldRef<"Ads", 'Boolean'>
+  readonly boostedUntil: Prisma.FieldRef<"Ads", 'DateTime'>
+  readonly boostPercent: Prisma.FieldRef<"Ads", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Ads", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Ads", 'DateTime'>
 }
@@ -3620,6 +4204,54 @@ export type Ads$reviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   distinct?: Prisma.ReviewScalarFieldEnum | Prisma.ReviewScalarFieldEnum[]
+}
+
+/**
+ * Ads.offers
+ */
+export type Ads$offersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Offer
+   */
+  select?: Prisma.OfferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Offer
+   */
+  omit?: Prisma.OfferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferInclude<ExtArgs> | null
+  where?: Prisma.OfferWhereInput
+  orderBy?: Prisma.OfferOrderByWithRelationInput | Prisma.OfferOrderByWithRelationInput[]
+  cursor?: Prisma.OfferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfferScalarFieldEnum | Prisma.OfferScalarFieldEnum[]
+}
+
+/**
+ * Ads.boosts
+ */
+export type Ads$boostsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AdBoost
+   */
+  select?: Prisma.AdBoostSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AdBoost
+   */
+  omit?: Prisma.AdBoostOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AdBoostInclude<ExtArgs> | null
+  where?: Prisma.AdBoostWhereInput
+  orderBy?: Prisma.AdBoostOrderByWithRelationInput | Prisma.AdBoostOrderByWithRelationInput[]
+  cursor?: Prisma.AdBoostWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AdBoostScalarFieldEnum | Prisma.AdBoostScalarFieldEnum[]
 }
 
 /**

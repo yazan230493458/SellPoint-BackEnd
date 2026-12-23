@@ -142,6 +142,46 @@ export type ChatMessage = Prisma.ChatMessageModel
  */
 export type Review = Prisma.ReviewModel
 /**
+ * Model Offer
+ * 
+ */
+export type Offer = Prisma.OfferModel
+/**
+ * Model MarketplaceRequest
+ * 
+ */
+export type MarketplaceRequest = Prisma.MarketplaceRequestModel
+/**
+ * Model RequestOffer
+ * 
+ */
+export type RequestOffer = Prisma.RequestOfferModel
+/**
+ * Model RequestAttachment
+ * 
+ */
+export type RequestAttachment = Prisma.RequestAttachmentModel
+/**
+ * Model AdBoost
+ * 
+ */
+export type AdBoost = Prisma.AdBoostModel
+/**
+ * Model StoreProduct
+ * 
+ */
+export type StoreProduct = Prisma.StoreProductModel
+/**
+ * Model StoreOrder
+ * 
+ */
+export type StoreOrder = Prisma.StoreOrderModel
+/**
+ * Model StoreOrderItem
+ * 
+ */
+export type StoreOrderItem = Prisma.StoreOrderItemModel
+/**
  * Model SubscriptionPlan
  * 
  */
@@ -191,3 +231,13 @@ export type PlatformSetting = Prisma.PlatformSettingModel
  * 
  */
 export type ContactMessage = Prisma.ContactMessageModel
+/**
+ * Model LegalDocument
+ * 
+ */
+export type LegalDocument = Prisma.LegalDocumentModel
+/**
+ * Model ConsentRecord
+ * 
+ */
+export type ConsentRecord = Prisma.ConsentRecordModel

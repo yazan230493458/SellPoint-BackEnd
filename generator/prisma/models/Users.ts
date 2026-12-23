@@ -408,6 +408,12 @@ export type UsersWhereInput = {
   stores?: Prisma.StoreListRelationFilter
   reviewsGiven?: Prisma.ReviewListRelationFilter
   reviewsReceived?: Prisma.ReviewListRelationFilter
+  offersMade?: Prisma.OfferListRelationFilter
+  offersReceived?: Prisma.OfferListRelationFilter
+  marketplaceRequests?: Prisma.MarketplaceRequestListRelationFilter
+  requestOffers?: Prisma.RequestOfferListRelationFilter
+  adBoosts?: Prisma.AdBoostListRelationFilter
+  storeOrders?: Prisma.StoreOrderListRelationFilter
   chatsAsBuyer?: Prisma.ChatListRelationFilter
   chatsAsSeller?: Prisma.ChatListRelationFilter
   sentMessages?: Prisma.ChatMessageListRelationFilter
@@ -420,6 +426,7 @@ export type UsersWhereInput = {
   reportsResolved?: Prisma.ReportListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
   contactMessages?: Prisma.ContactMessageListRelationFilter
+  consentRecords?: Prisma.ConsentRecordListRelationFilter
   refreshTokens?: Prisma.RefreshTokenListRelationFilter
   revokedAccessTokens?: Prisma.RevokedAccessTokenListRelationFilter
   passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
@@ -464,6 +471,12 @@ export type UsersOrderByWithRelationInput = {
   stores?: Prisma.StoreOrderByRelationAggregateInput
   reviewsGiven?: Prisma.ReviewOrderByRelationAggregateInput
   reviewsReceived?: Prisma.ReviewOrderByRelationAggregateInput
+  offersMade?: Prisma.OfferOrderByRelationAggregateInput
+  offersReceived?: Prisma.OfferOrderByRelationAggregateInput
+  marketplaceRequests?: Prisma.MarketplaceRequestOrderByRelationAggregateInput
+  requestOffers?: Prisma.RequestOfferOrderByRelationAggregateInput
+  adBoosts?: Prisma.AdBoostOrderByRelationAggregateInput
+  storeOrders?: Prisma.StoreOrderOrderByRelationAggregateInput
   chatsAsBuyer?: Prisma.ChatOrderByRelationAggregateInput
   chatsAsSeller?: Prisma.ChatOrderByRelationAggregateInput
   sentMessages?: Prisma.ChatMessageOrderByRelationAggregateInput
@@ -476,6 +489,7 @@ export type UsersOrderByWithRelationInput = {
   reportsResolved?: Prisma.ReportOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
   contactMessages?: Prisma.ContactMessageOrderByRelationAggregateInput
+  consentRecords?: Prisma.ConsentRecordOrderByRelationAggregateInput
   refreshTokens?: Prisma.RefreshTokenOrderByRelationAggregateInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenOrderByRelationAggregateInput
   passwordResetTokens?: Prisma.PasswordResetTokenOrderByRelationAggregateInput
@@ -523,6 +537,12 @@ export type UsersWhereUniqueInput = Prisma.AtLeast<{
   stores?: Prisma.StoreListRelationFilter
   reviewsGiven?: Prisma.ReviewListRelationFilter
   reviewsReceived?: Prisma.ReviewListRelationFilter
+  offersMade?: Prisma.OfferListRelationFilter
+  offersReceived?: Prisma.OfferListRelationFilter
+  marketplaceRequests?: Prisma.MarketplaceRequestListRelationFilter
+  requestOffers?: Prisma.RequestOfferListRelationFilter
+  adBoosts?: Prisma.AdBoostListRelationFilter
+  storeOrders?: Prisma.StoreOrderListRelationFilter
   chatsAsBuyer?: Prisma.ChatListRelationFilter
   chatsAsSeller?: Prisma.ChatListRelationFilter
   sentMessages?: Prisma.ChatMessageListRelationFilter
@@ -535,6 +555,7 @@ export type UsersWhereUniqueInput = Prisma.AtLeast<{
   reportsResolved?: Prisma.ReportListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
   contactMessages?: Prisma.ContactMessageListRelationFilter
+  consentRecords?: Prisma.ConsentRecordListRelationFilter
   refreshTokens?: Prisma.RefreshTokenListRelationFilter
   revokedAccessTokens?: Prisma.RevokedAccessTokenListRelationFilter
   passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
@@ -646,6 +667,12 @@ export type UsersCreateInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -658,6 +685,7 @@ export type UsersCreateInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -702,6 +730,12 @@ export type UsersUncheckedCreateInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -714,6 +748,7 @@ export type UsersUncheckedCreateInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -757,6 +792,12 @@ export type UsersUpdateInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -769,6 +810,7 @@ export type UsersUpdateInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -813,6 +855,12 @@ export type UsersUncheckedUpdateInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -825,6 +873,7 @@ export type UsersUncheckedUpdateInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -1326,6 +1375,90 @@ export type UsersUpdateOneRequiredWithoutReviewsReceivedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutReviewsReceivedInput, Prisma.UsersUpdateWithoutReviewsReceivedInput>, Prisma.UsersUncheckedUpdateWithoutReviewsReceivedInput>
 }
 
+export type UsersCreateNestedOneWithoutOffersMadeInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutOffersMadeInput, Prisma.UsersUncheckedCreateWithoutOffersMadeInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutOffersMadeInput
+  connect?: Prisma.UsersWhereUniqueInput
+}
+
+export type UsersCreateNestedOneWithoutOffersReceivedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutOffersReceivedInput, Prisma.UsersUncheckedCreateWithoutOffersReceivedInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutOffersReceivedInput
+  connect?: Prisma.UsersWhereUniqueInput
+}
+
+export type UsersUpdateOneRequiredWithoutOffersMadeNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutOffersMadeInput, Prisma.UsersUncheckedCreateWithoutOffersMadeInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutOffersMadeInput
+  upsert?: Prisma.UsersUpsertWithoutOffersMadeInput
+  connect?: Prisma.UsersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutOffersMadeInput, Prisma.UsersUpdateWithoutOffersMadeInput>, Prisma.UsersUncheckedUpdateWithoutOffersMadeInput>
+}
+
+export type UsersUpdateOneRequiredWithoutOffersReceivedNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutOffersReceivedInput, Prisma.UsersUncheckedCreateWithoutOffersReceivedInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutOffersReceivedInput
+  upsert?: Prisma.UsersUpsertWithoutOffersReceivedInput
+  connect?: Prisma.UsersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutOffersReceivedInput, Prisma.UsersUpdateWithoutOffersReceivedInput>, Prisma.UsersUncheckedUpdateWithoutOffersReceivedInput>
+}
+
+export type UsersCreateNestedOneWithoutMarketplaceRequestsInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutMarketplaceRequestsInput, Prisma.UsersUncheckedCreateWithoutMarketplaceRequestsInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutMarketplaceRequestsInput
+  connect?: Prisma.UsersWhereUniqueInput
+}
+
+export type UsersUpdateOneRequiredWithoutMarketplaceRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutMarketplaceRequestsInput, Prisma.UsersUncheckedCreateWithoutMarketplaceRequestsInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutMarketplaceRequestsInput
+  upsert?: Prisma.UsersUpsertWithoutMarketplaceRequestsInput
+  connect?: Prisma.UsersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutMarketplaceRequestsInput, Prisma.UsersUpdateWithoutMarketplaceRequestsInput>, Prisma.UsersUncheckedUpdateWithoutMarketplaceRequestsInput>
+}
+
+export type UsersCreateNestedOneWithoutRequestOffersInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutRequestOffersInput, Prisma.UsersUncheckedCreateWithoutRequestOffersInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutRequestOffersInput
+  connect?: Prisma.UsersWhereUniqueInput
+}
+
+export type UsersUpdateOneRequiredWithoutRequestOffersNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutRequestOffersInput, Prisma.UsersUncheckedCreateWithoutRequestOffersInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutRequestOffersInput
+  upsert?: Prisma.UsersUpsertWithoutRequestOffersInput
+  connect?: Prisma.UsersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutRequestOffersInput, Prisma.UsersUpdateWithoutRequestOffersInput>, Prisma.UsersUncheckedUpdateWithoutRequestOffersInput>
+}
+
+export type UsersCreateNestedOneWithoutAdBoostsInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutAdBoostsInput, Prisma.UsersUncheckedCreateWithoutAdBoostsInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutAdBoostsInput
+  connect?: Prisma.UsersWhereUniqueInput
+}
+
+export type UsersUpdateOneRequiredWithoutAdBoostsNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutAdBoostsInput, Prisma.UsersUncheckedCreateWithoutAdBoostsInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutAdBoostsInput
+  upsert?: Prisma.UsersUpsertWithoutAdBoostsInput
+  connect?: Prisma.UsersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutAdBoostsInput, Prisma.UsersUpdateWithoutAdBoostsInput>, Prisma.UsersUncheckedUpdateWithoutAdBoostsInput>
+}
+
+export type UsersCreateNestedOneWithoutStoreOrdersInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutStoreOrdersInput, Prisma.UsersUncheckedCreateWithoutStoreOrdersInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutStoreOrdersInput
+  connect?: Prisma.UsersWhereUniqueInput
+}
+
+export type UsersUpdateOneRequiredWithoutStoreOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutStoreOrdersInput, Prisma.UsersUncheckedCreateWithoutStoreOrdersInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutStoreOrdersInput
+  upsert?: Prisma.UsersUpsertWithoutStoreOrdersInput
+  connect?: Prisma.UsersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutStoreOrdersInput, Prisma.UsersUpdateWithoutStoreOrdersInput>, Prisma.UsersUncheckedUpdateWithoutStoreOrdersInput>
+}
+
 export type UsersCreateNestedOneWithoutSubscriptionsInput = {
   create?: Prisma.XOR<Prisma.UsersCreateWithoutSubscriptionsInput, Prisma.UsersUncheckedCreateWithoutSubscriptionsInput>
   connectOrCreate?: Prisma.UsersCreateOrConnectWithoutSubscriptionsInput
@@ -1444,6 +1577,22 @@ export type UsersUpdateOneWithoutContactMessagesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutContactMessagesInput, Prisma.UsersUpdateWithoutContactMessagesInput>, Prisma.UsersUncheckedUpdateWithoutContactMessagesInput>
 }
 
+export type UsersCreateNestedOneWithoutConsentRecordsInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutConsentRecordsInput, Prisma.UsersUncheckedCreateWithoutConsentRecordsInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutConsentRecordsInput
+  connect?: Prisma.UsersWhereUniqueInput
+}
+
+export type UsersUpdateOneWithoutConsentRecordsNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutConsentRecordsInput, Prisma.UsersUncheckedCreateWithoutConsentRecordsInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutConsentRecordsInput
+  upsert?: Prisma.UsersUpsertWithoutConsentRecordsInput
+  disconnect?: Prisma.UsersWhereInput | boolean
+  delete?: Prisma.UsersWhereInput | boolean
+  connect?: Prisma.UsersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutConsentRecordsInput, Prisma.UsersUpdateWithoutConsentRecordsInput>, Prisma.UsersUncheckedUpdateWithoutConsentRecordsInput>
+}
+
 export type UsersCreateWithoutAdminInput = {
   username?: string | null
   email: string
@@ -1479,6 +1628,12 @@ export type UsersCreateWithoutAdminInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -1490,6 +1645,7 @@ export type UsersCreateWithoutAdminInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -1534,6 +1690,12 @@ export type UsersUncheckedCreateWithoutAdminInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -1545,6 +1707,7 @@ export type UsersUncheckedCreateWithoutAdminInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -1604,6 +1767,12 @@ export type UsersUpdateWithoutAdminInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -1615,6 +1784,7 @@ export type UsersUpdateWithoutAdminInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -1659,6 +1829,12 @@ export type UsersUncheckedUpdateWithoutAdminInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -1670,6 +1846,7 @@ export type UsersUncheckedUpdateWithoutAdminInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -1713,6 +1890,12 @@ export type UsersCreateWithoutPreferenceInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -1724,6 +1907,7 @@ export type UsersCreateWithoutPreferenceInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -1768,6 +1952,12 @@ export type UsersUncheckedCreateWithoutPreferenceInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -1779,6 +1969,7 @@ export type UsersUncheckedCreateWithoutPreferenceInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -1838,6 +2029,12 @@ export type UsersUpdateWithoutPreferenceInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -1849,6 +2046,7 @@ export type UsersUpdateWithoutPreferenceInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -1893,6 +2091,12 @@ export type UsersUncheckedUpdateWithoutPreferenceInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -1904,6 +2108,7 @@ export type UsersUncheckedUpdateWithoutPreferenceInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -1947,6 +2152,12 @@ export type UsersCreateWithoutRefreshTokensInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -1959,6 +2170,7 @@ export type UsersCreateWithoutRefreshTokensInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
@@ -2002,6 +2214,12 @@ export type UsersUncheckedCreateWithoutRefreshTokensInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2014,6 +2232,7 @@ export type UsersUncheckedCreateWithoutRefreshTokensInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
@@ -2072,6 +2291,12 @@ export type UsersUpdateWithoutRefreshTokensInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -2084,6 +2309,7 @@ export type UsersUpdateWithoutRefreshTokensInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
@@ -2127,6 +2353,12 @@ export type UsersUncheckedUpdateWithoutRefreshTokensInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2139,6 +2371,7 @@ export type UsersUncheckedUpdateWithoutRefreshTokensInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
@@ -2181,6 +2414,12 @@ export type UsersCreateWithoutDeviceAccountsInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -2193,6 +2432,7 @@ export type UsersCreateWithoutDeviceAccountsInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -2236,6 +2476,12 @@ export type UsersUncheckedCreateWithoutDeviceAccountsInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2248,6 +2494,7 @@ export type UsersUncheckedCreateWithoutDeviceAccountsInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -2306,6 +2553,12 @@ export type UsersUpdateWithoutDeviceAccountsInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -2318,6 +2571,7 @@ export type UsersUpdateWithoutDeviceAccountsInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -2361,6 +2615,12 @@ export type UsersUncheckedUpdateWithoutDeviceAccountsInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2373,6 +2633,7 @@ export type UsersUncheckedUpdateWithoutDeviceAccountsInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -2415,6 +2676,12 @@ export type UsersCreateWithoutRevokedAccessTokensInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -2427,6 +2694,7 @@ export type UsersCreateWithoutRevokedAccessTokensInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
@@ -2470,6 +2738,12 @@ export type UsersUncheckedCreateWithoutRevokedAccessTokensInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2482,6 +2756,7 @@ export type UsersUncheckedCreateWithoutRevokedAccessTokensInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
@@ -2540,6 +2815,12 @@ export type UsersUpdateWithoutRevokedAccessTokensInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -2552,6 +2833,7 @@ export type UsersUpdateWithoutRevokedAccessTokensInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
@@ -2595,6 +2877,12 @@ export type UsersUncheckedUpdateWithoutRevokedAccessTokensInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2607,6 +2895,7 @@ export type UsersUncheckedUpdateWithoutRevokedAccessTokensInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
@@ -2649,6 +2938,12 @@ export type UsersCreateWithoutPasswordResetTokensInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -2661,6 +2956,7 @@ export type UsersCreateWithoutPasswordResetTokensInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
@@ -2704,6 +3000,12 @@ export type UsersUncheckedCreateWithoutPasswordResetTokensInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2716,6 +3018,7 @@ export type UsersUncheckedCreateWithoutPasswordResetTokensInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
@@ -2774,6 +3077,12 @@ export type UsersUpdateWithoutPasswordResetTokensInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -2786,6 +3095,7 @@ export type UsersUpdateWithoutPasswordResetTokensInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
@@ -2829,6 +3139,12 @@ export type UsersUncheckedUpdateWithoutPasswordResetTokensInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2841,6 +3157,7 @@ export type UsersUncheckedUpdateWithoutPasswordResetTokensInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
@@ -2883,6 +3200,12 @@ export type UsersCreateWithoutLoginChallengesInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -2895,6 +3218,7 @@ export type UsersCreateWithoutLoginChallengesInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -2938,6 +3262,12 @@ export type UsersUncheckedCreateWithoutLoginChallengesInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2950,6 +3280,7 @@ export type UsersUncheckedCreateWithoutLoginChallengesInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -3008,6 +3339,12 @@ export type UsersUpdateWithoutLoginChallengesInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -3020,6 +3357,7 @@ export type UsersUpdateWithoutLoginChallengesInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -3063,6 +3401,12 @@ export type UsersUncheckedUpdateWithoutLoginChallengesInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -3075,6 +3419,7 @@ export type UsersUncheckedUpdateWithoutLoginChallengesInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -3117,6 +3462,12 @@ export type UsersCreateWithoutVerificationChallengesInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -3129,6 +3480,7 @@ export type UsersCreateWithoutVerificationChallengesInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -3172,6 +3524,12 @@ export type UsersUncheckedCreateWithoutVerificationChallengesInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -3184,6 +3542,7 @@ export type UsersUncheckedCreateWithoutVerificationChallengesInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -3242,6 +3601,12 @@ export type UsersUpdateWithoutVerificationChallengesInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -3254,6 +3619,7 @@ export type UsersUpdateWithoutVerificationChallengesInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -3297,6 +3663,12 @@ export type UsersUncheckedUpdateWithoutVerificationChallengesInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -3309,6 +3681,7 @@ export type UsersUncheckedUpdateWithoutVerificationChallengesInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -3350,6 +3723,12 @@ export type UsersCreateWithoutStoresInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -3362,6 +3741,7 @@ export type UsersCreateWithoutStoresInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -3405,6 +3785,12 @@ export type UsersUncheckedCreateWithoutStoresInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -3417,6 +3803,7 @@ export type UsersUncheckedCreateWithoutStoresInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -3475,6 +3862,12 @@ export type UsersUpdateWithoutStoresInput = {
   comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -3487,6 +3880,7 @@ export type UsersUpdateWithoutStoresInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -3530,6 +3924,12 @@ export type UsersUncheckedUpdateWithoutStoresInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -3542,6 +3942,7 @@ export type UsersUncheckedUpdateWithoutStoresInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -3584,6 +3985,12 @@ export type UsersCreateWithoutAdsInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -3596,6 +4003,7 @@ export type UsersCreateWithoutAdsInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -3639,6 +4047,12 @@ export type UsersUncheckedCreateWithoutAdsInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -3651,6 +4065,7 @@ export type UsersUncheckedCreateWithoutAdsInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -3709,6 +4124,12 @@ export type UsersUpdateWithoutAdsInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -3721,6 +4142,7 @@ export type UsersUpdateWithoutAdsInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -3764,6 +4186,12 @@ export type UsersUncheckedUpdateWithoutAdsInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -3776,6 +4204,7 @@ export type UsersUncheckedUpdateWithoutAdsInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -3818,6 +4247,12 @@ export type UsersCreateWithoutAdReactionsInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -3830,6 +4265,7 @@ export type UsersCreateWithoutAdReactionsInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -3873,6 +4309,12 @@ export type UsersUncheckedCreateWithoutAdReactionsInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -3885,6 +4327,7 @@ export type UsersUncheckedCreateWithoutAdReactionsInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -3943,6 +4386,12 @@ export type UsersUpdateWithoutAdReactionsInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -3955,6 +4404,7 @@ export type UsersUpdateWithoutAdReactionsInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -3998,6 +4448,12 @@ export type UsersUncheckedUpdateWithoutAdReactionsInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -4010,6 +4466,7 @@ export type UsersUncheckedUpdateWithoutAdReactionsInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -4052,6 +4509,12 @@ export type UsersCreateWithoutCommentsInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -4064,6 +4527,7 @@ export type UsersCreateWithoutCommentsInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -4107,6 +4571,12 @@ export type UsersUncheckedCreateWithoutCommentsInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -4119,6 +4589,7 @@ export type UsersUncheckedCreateWithoutCommentsInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -4177,6 +4648,12 @@ export type UsersUpdateWithoutCommentsInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -4189,6 +4666,7 @@ export type UsersUpdateWithoutCommentsInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -4232,6 +4710,12 @@ export type UsersUncheckedUpdateWithoutCommentsInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -4244,6 +4728,7 @@ export type UsersUncheckedUpdateWithoutCommentsInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -4286,6 +4771,12 @@ export type UsersCreateWithoutFavoritesInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -4298,6 +4789,7 @@ export type UsersCreateWithoutFavoritesInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -4341,6 +4833,12 @@ export type UsersUncheckedCreateWithoutFavoritesInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -4353,6 +4851,7 @@ export type UsersUncheckedCreateWithoutFavoritesInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -4411,6 +4910,12 @@ export type UsersUpdateWithoutFavoritesInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -4423,6 +4928,7 @@ export type UsersUpdateWithoutFavoritesInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -4466,6 +4972,12 @@ export type UsersUncheckedUpdateWithoutFavoritesInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -4478,6 +4990,7 @@ export type UsersUncheckedUpdateWithoutFavoritesInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -4521,6 +5034,12 @@ export type UsersCreateWithoutChatsAsBuyerInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   admin?: Prisma.AdminCreateNestedOneWithoutUserInput
@@ -4532,6 +5051,7 @@ export type UsersCreateWithoutChatsAsBuyerInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -4576,6 +5096,12 @@ export type UsersUncheckedCreateWithoutChatsAsBuyerInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
@@ -4587,6 +5113,7 @@ export type UsersUncheckedCreateWithoutChatsAsBuyerInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -4635,6 +5162,12 @@ export type UsersCreateWithoutChatsAsSellerInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   admin?: Prisma.AdminCreateNestedOneWithoutUserInput
@@ -4646,6 +5179,7 @@ export type UsersCreateWithoutChatsAsSellerInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -4690,6 +5224,12 @@ export type UsersUncheckedCreateWithoutChatsAsSellerInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
@@ -4701,6 +5241,7 @@ export type UsersUncheckedCreateWithoutChatsAsSellerInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -4760,6 +5301,12 @@ export type UsersUpdateWithoutChatsAsBuyerInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
@@ -4771,6 +5318,7 @@ export type UsersUpdateWithoutChatsAsBuyerInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -4815,6 +5363,12 @@ export type UsersUncheckedUpdateWithoutChatsAsBuyerInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
@@ -4826,6 +5380,7 @@ export type UsersUncheckedUpdateWithoutChatsAsBuyerInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -4880,6 +5435,12 @@ export type UsersUpdateWithoutChatsAsSellerInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
@@ -4891,6 +5452,7 @@ export type UsersUpdateWithoutChatsAsSellerInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -4935,6 +5497,12 @@ export type UsersUncheckedUpdateWithoutChatsAsSellerInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
@@ -4946,6 +5514,7 @@ export type UsersUncheckedUpdateWithoutChatsAsSellerInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -4989,6 +5558,12 @@ export type UsersCreateWithoutSentMessagesInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   admin?: Prisma.AdminCreateNestedOneWithoutUserInput
@@ -5000,6 +5575,7 @@ export type UsersCreateWithoutSentMessagesInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -5044,6 +5620,12 @@ export type UsersUncheckedCreateWithoutSentMessagesInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
@@ -5055,6 +5637,7 @@ export type UsersUncheckedCreateWithoutSentMessagesInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -5114,6 +5697,12 @@ export type UsersUpdateWithoutSentMessagesInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
@@ -5125,6 +5714,7 @@ export type UsersUpdateWithoutSentMessagesInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -5169,6 +5759,12 @@ export type UsersUncheckedUpdateWithoutSentMessagesInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
@@ -5180,6 +5776,7 @@ export type UsersUncheckedUpdateWithoutSentMessagesInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -5222,6 +5819,12 @@ export type UsersCreateWithoutReviewsGivenInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutUserInput
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -5234,6 +5837,7 @@ export type UsersCreateWithoutReviewsGivenInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -5277,6 +5881,12 @@ export type UsersUncheckedCreateWithoutReviewsGivenInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -5289,6 +5899,7 @@ export type UsersUncheckedCreateWithoutReviewsGivenInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -5336,6 +5947,12 @@ export type UsersCreateWithoutReviewsReceivedInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutUserInput
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -5348,6 +5965,7 @@ export type UsersCreateWithoutReviewsReceivedInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -5391,6 +6009,12 @@ export type UsersUncheckedCreateWithoutReviewsReceivedInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -5403,6 +6027,7 @@ export type UsersUncheckedCreateWithoutReviewsReceivedInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -5461,6 +6086,12 @@ export type UsersUpdateWithoutReviewsGivenInput = {
   comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -5473,6 +6104,7 @@ export type UsersUpdateWithoutReviewsGivenInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -5516,6 +6148,12 @@ export type UsersUncheckedUpdateWithoutReviewsGivenInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -5528,6 +6166,7 @@ export type UsersUncheckedUpdateWithoutReviewsGivenInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -5581,6 +6220,12 @@ export type UsersUpdateWithoutReviewsReceivedInput = {
   comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -5593,6 +6238,7 @@ export type UsersUpdateWithoutReviewsReceivedInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -5636,6 +6282,12 @@ export type UsersUncheckedUpdateWithoutReviewsReceivedInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -5648,6 +6300,1579 @@ export type UsersUncheckedUpdateWithoutReviewsReceivedInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UsersCreateWithoutOffersMadeInput = {
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountCreateNestedManyWithoutUserInput
+}
+
+export type UsersUncheckedCreateWithoutOffersMadeInput = {
+  id?: number
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UsersCreateOrConnectWithoutOffersMadeInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutOffersMadeInput, Prisma.UsersUncheckedCreateWithoutOffersMadeInput>
+}
+
+export type UsersCreateWithoutOffersReceivedInput = {
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountCreateNestedManyWithoutUserInput
+}
+
+export type UsersUncheckedCreateWithoutOffersReceivedInput = {
+  id?: number
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UsersCreateOrConnectWithoutOffersReceivedInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutOffersReceivedInput, Prisma.UsersUncheckedCreateWithoutOffersReceivedInput>
+}
+
+export type UsersUpsertWithoutOffersMadeInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutOffersMadeInput, Prisma.UsersUncheckedUpdateWithoutOffersMadeInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutOffersMadeInput, Prisma.UsersUncheckedCreateWithoutOffersMadeInput>
+  where?: Prisma.UsersWhereInput
+}
+
+export type UsersUpdateToOneWithWhereWithoutOffersMadeInput = {
+  where?: Prisma.UsersWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutOffersMadeInput, Prisma.UsersUncheckedUpdateWithoutOffersMadeInput>
+}
+
+export type UsersUpdateWithoutOffersMadeInput = {
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutOffersMadeInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUpsertWithoutOffersReceivedInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutOffersReceivedInput, Prisma.UsersUncheckedUpdateWithoutOffersReceivedInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutOffersReceivedInput, Prisma.UsersUncheckedCreateWithoutOffersReceivedInput>
+  where?: Prisma.UsersWhereInput
+}
+
+export type UsersUpdateToOneWithWhereWithoutOffersReceivedInput = {
+  where?: Prisma.UsersWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutOffersReceivedInput, Prisma.UsersUncheckedUpdateWithoutOffersReceivedInput>
+}
+
+export type UsersUpdateWithoutOffersReceivedInput = {
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutOffersReceivedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UsersCreateWithoutMarketplaceRequestsInput = {
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountCreateNestedManyWithoutUserInput
+}
+
+export type UsersUncheckedCreateWithoutMarketplaceRequestsInput = {
+  id?: number
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UsersCreateOrConnectWithoutMarketplaceRequestsInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutMarketplaceRequestsInput, Prisma.UsersUncheckedCreateWithoutMarketplaceRequestsInput>
+}
+
+export type UsersUpsertWithoutMarketplaceRequestsInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutMarketplaceRequestsInput, Prisma.UsersUncheckedUpdateWithoutMarketplaceRequestsInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutMarketplaceRequestsInput, Prisma.UsersUncheckedCreateWithoutMarketplaceRequestsInput>
+  where?: Prisma.UsersWhereInput
+}
+
+export type UsersUpdateToOneWithWhereWithoutMarketplaceRequestsInput = {
+  where?: Prisma.UsersWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutMarketplaceRequestsInput, Prisma.UsersUncheckedUpdateWithoutMarketplaceRequestsInput>
+}
+
+export type UsersUpdateWithoutMarketplaceRequestsInput = {
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutMarketplaceRequestsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UsersCreateWithoutRequestOffersInput = {
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountCreateNestedManyWithoutUserInput
+}
+
+export type UsersUncheckedCreateWithoutRequestOffersInput = {
+  id?: number
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UsersCreateOrConnectWithoutRequestOffersInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutRequestOffersInput, Prisma.UsersUncheckedCreateWithoutRequestOffersInput>
+}
+
+export type UsersUpsertWithoutRequestOffersInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutRequestOffersInput, Prisma.UsersUncheckedUpdateWithoutRequestOffersInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutRequestOffersInput, Prisma.UsersUncheckedCreateWithoutRequestOffersInput>
+  where?: Prisma.UsersWhereInput
+}
+
+export type UsersUpdateToOneWithWhereWithoutRequestOffersInput = {
+  where?: Prisma.UsersWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutRequestOffersInput, Prisma.UsersUncheckedUpdateWithoutRequestOffersInput>
+}
+
+export type UsersUpdateWithoutRequestOffersInput = {
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutRequestOffersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UsersCreateWithoutAdBoostsInput = {
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountCreateNestedManyWithoutUserInput
+}
+
+export type UsersUncheckedCreateWithoutAdBoostsInput = {
+  id?: number
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UsersCreateOrConnectWithoutAdBoostsInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutAdBoostsInput, Prisma.UsersUncheckedCreateWithoutAdBoostsInput>
+}
+
+export type UsersUpsertWithoutAdBoostsInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutAdBoostsInput, Prisma.UsersUncheckedUpdateWithoutAdBoostsInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutAdBoostsInput, Prisma.UsersUncheckedCreateWithoutAdBoostsInput>
+  where?: Prisma.UsersWhereInput
+}
+
+export type UsersUpdateToOneWithWhereWithoutAdBoostsInput = {
+  where?: Prisma.UsersWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutAdBoostsInput, Prisma.UsersUncheckedUpdateWithoutAdBoostsInput>
+}
+
+export type UsersUpdateWithoutAdBoostsInput = {
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutAdBoostsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UsersCreateWithoutStoreOrdersInput = {
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountCreateNestedManyWithoutUserInput
+}
+
+export type UsersUncheckedCreateWithoutStoreOrdersInput = {
+  id?: number
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UsersCreateOrConnectWithoutStoreOrdersInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutStoreOrdersInput, Prisma.UsersUncheckedCreateWithoutStoreOrdersInput>
+}
+
+export type UsersUpsertWithoutStoreOrdersInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutStoreOrdersInput, Prisma.UsersUncheckedUpdateWithoutStoreOrdersInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutStoreOrdersInput, Prisma.UsersUncheckedCreateWithoutStoreOrdersInput>
+  where?: Prisma.UsersWhereInput
+}
+
+export type UsersUpdateToOneWithWhereWithoutStoreOrdersInput = {
+  where?: Prisma.UsersWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutStoreOrdersInput, Prisma.UsersUncheckedUpdateWithoutStoreOrdersInput>
+}
+
+export type UsersUpdateWithoutStoreOrdersInput = {
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutStoreOrdersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -5691,6 +7916,12 @@ export type UsersCreateWithoutSubscriptionsInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -5702,6 +7933,7 @@ export type UsersCreateWithoutSubscriptionsInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -5746,6 +7978,12 @@ export type UsersUncheckedCreateWithoutSubscriptionsInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -5757,6 +7995,7 @@ export type UsersUncheckedCreateWithoutSubscriptionsInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -5816,6 +8055,12 @@ export type UsersUpdateWithoutSubscriptionsInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -5827,6 +8072,7 @@ export type UsersUpdateWithoutSubscriptionsInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -5871,6 +8117,12 @@ export type UsersUncheckedUpdateWithoutSubscriptionsInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -5882,6 +8134,7 @@ export type UsersUncheckedUpdateWithoutSubscriptionsInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -5924,6 +8177,12 @@ export type UsersCreateWithoutActivitiesInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -5936,6 +8195,7 @@ export type UsersCreateWithoutActivitiesInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -5979,6 +8239,12 @@ export type UsersUncheckedCreateWithoutActivitiesInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -5991,6 +8257,7 @@ export type UsersUncheckedCreateWithoutActivitiesInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -6049,6 +8316,12 @@ export type UsersUpdateWithoutActivitiesInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -6061,6 +8334,7 @@ export type UsersUpdateWithoutActivitiesInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -6104,6 +8378,12 @@ export type UsersUncheckedUpdateWithoutActivitiesInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -6116,6 +8396,7 @@ export type UsersUncheckedUpdateWithoutActivitiesInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -6159,6 +8440,12 @@ export type UsersCreateWithoutNotificationsInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -6170,6 +8457,7 @@ export type UsersCreateWithoutNotificationsInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -6214,6 +8502,12 @@ export type UsersUncheckedCreateWithoutNotificationsInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -6225,6 +8519,7 @@ export type UsersUncheckedCreateWithoutNotificationsInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -6284,6 +8579,12 @@ export type UsersUpdateWithoutNotificationsInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -6295,6 +8596,7 @@ export type UsersUpdateWithoutNotificationsInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -6339,6 +8641,12 @@ export type UsersUncheckedUpdateWithoutNotificationsInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -6350,6 +8658,7 @@ export type UsersUncheckedUpdateWithoutNotificationsInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -6393,6 +8702,12 @@ export type UsersCreateWithoutReportsFiledInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -6404,6 +8719,7 @@ export type UsersCreateWithoutReportsFiledInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -6448,6 +8764,12 @@ export type UsersUncheckedCreateWithoutReportsFiledInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -6459,6 +8781,7 @@ export type UsersUncheckedCreateWithoutReportsFiledInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -6507,6 +8830,12 @@ export type UsersCreateWithoutReportsResolvedInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -6518,6 +8847,7 @@ export type UsersCreateWithoutReportsResolvedInput = {
   reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -6562,6 +8892,12 @@ export type UsersUncheckedCreateWithoutReportsResolvedInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -6573,6 +8909,7 @@ export type UsersUncheckedCreateWithoutReportsResolvedInput = {
   reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -6632,6 +8969,12 @@ export type UsersUpdateWithoutReportsFiledInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -6643,6 +8986,7 @@ export type UsersUpdateWithoutReportsFiledInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -6687,6 +9031,12 @@ export type UsersUncheckedUpdateWithoutReportsFiledInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -6698,6 +9048,7 @@ export type UsersUncheckedUpdateWithoutReportsFiledInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -6752,6 +9103,12 @@ export type UsersUpdateWithoutReportsResolvedInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -6763,6 +9120,7 @@ export type UsersUpdateWithoutReportsResolvedInput = {
   reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -6807,6 +9165,12 @@ export type UsersUncheckedUpdateWithoutReportsResolvedInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -6818,6 +9182,7 @@ export type UsersUncheckedUpdateWithoutReportsResolvedInput = {
   reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -6861,6 +9226,12 @@ export type UsersCreateWithoutAuditLogsInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -6872,6 +9243,7 @@ export type UsersCreateWithoutAuditLogsInput = {
   reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -6916,6 +9288,12 @@ export type UsersUncheckedCreateWithoutAuditLogsInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -6927,6 +9305,7 @@ export type UsersUncheckedCreateWithoutAuditLogsInput = {
   reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -6986,6 +9365,12 @@ export type UsersUpdateWithoutAuditLogsInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -6997,6 +9382,7 @@ export type UsersUpdateWithoutAuditLogsInput = {
   reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -7041,6 +9427,12 @@ export type UsersUncheckedUpdateWithoutAuditLogsInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -7052,6 +9444,7 @@ export type UsersUncheckedUpdateWithoutAuditLogsInput = {
   reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -7095,6 +9488,12 @@ export type UsersCreateWithoutPlatformSettingsInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -7106,6 +9505,7 @@ export type UsersCreateWithoutPlatformSettingsInput = {
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -7150,6 +9550,12 @@ export type UsersUncheckedCreateWithoutPlatformSettingsInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -7161,6 +9567,7 @@ export type UsersUncheckedCreateWithoutPlatformSettingsInput = {
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -7220,6 +9627,12 @@ export type UsersUpdateWithoutPlatformSettingsInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -7231,6 +9644,7 @@ export type UsersUpdateWithoutPlatformSettingsInput = {
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -7275,6 +9689,12 @@ export type UsersUncheckedUpdateWithoutPlatformSettingsInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -7286,6 +9706,7 @@ export type UsersUncheckedUpdateWithoutPlatformSettingsInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -7329,6 +9750,12 @@ export type UsersCreateWithoutContactMessagesInput = {
   stores?: Prisma.StoreCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -7340,6 +9767,7 @@ export type UsersCreateWithoutContactMessagesInput = {
   reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
   reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -7384,6 +9812,12 @@ export type UsersUncheckedCreateWithoutContactMessagesInput = {
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -7395,6 +9829,7 @@ export type UsersUncheckedCreateWithoutContactMessagesInput = {
   reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -7454,6 +9889,12 @@ export type UsersUpdateWithoutContactMessagesInput = {
   stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -7465,6 +9906,7 @@ export type UsersUpdateWithoutContactMessagesInput = {
   reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -7509,6 +9951,12 @@ export type UsersUncheckedUpdateWithoutContactMessagesInput = {
   stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -7520,6 +9968,269 @@ export type UsersUncheckedUpdateWithoutContactMessagesInput = {
   reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UsersCreateWithoutConsentRecordsInput = {
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountCreateNestedManyWithoutUserInput
+}
+
+export type UsersUncheckedCreateWithoutConsentRecordsInput = {
+  id?: number
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UsersCreateOrConnectWithoutConsentRecordsInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutConsentRecordsInput, Prisma.UsersUncheckedCreateWithoutConsentRecordsInput>
+}
+
+export type UsersUpsertWithoutConsentRecordsInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutConsentRecordsInput, Prisma.UsersUncheckedUpdateWithoutConsentRecordsInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutConsentRecordsInput, Prisma.UsersUncheckedCreateWithoutConsentRecordsInput>
+  where?: Prisma.UsersWhereInput
+}
+
+export type UsersUpdateToOneWithWhereWithoutConsentRecordsInput = {
+  where?: Prisma.UsersWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutConsentRecordsInput, Prisma.UsersUncheckedUpdateWithoutConsentRecordsInput>
+}
+
+export type UsersUpdateWithoutConsentRecordsInput = {
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutConsentRecordsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -7542,6 +10253,12 @@ export type UsersCountOutputType = {
   stores: number
   reviewsGiven: number
   reviewsReceived: number
+  offersMade: number
+  offersReceived: number
+  marketplaceRequests: number
+  requestOffers: number
+  adBoosts: number
+  storeOrders: number
   chatsAsBuyer: number
   chatsAsSeller: number
   sentMessages: number
@@ -7552,6 +10269,7 @@ export type UsersCountOutputType = {
   reportsResolved: number
   auditLogs: number
   contactMessages: number
+  consentRecords: number
   refreshTokens: number
   revokedAccessTokens: number
   passwordResetTokens: number
@@ -7569,6 +10287,12 @@ export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   stores?: boolean | UsersCountOutputTypeCountStoresArgs
   reviewsGiven?: boolean | UsersCountOutputTypeCountReviewsGivenArgs
   reviewsReceived?: boolean | UsersCountOutputTypeCountReviewsReceivedArgs
+  offersMade?: boolean | UsersCountOutputTypeCountOffersMadeArgs
+  offersReceived?: boolean | UsersCountOutputTypeCountOffersReceivedArgs
+  marketplaceRequests?: boolean | UsersCountOutputTypeCountMarketplaceRequestsArgs
+  requestOffers?: boolean | UsersCountOutputTypeCountRequestOffersArgs
+  adBoosts?: boolean | UsersCountOutputTypeCountAdBoostsArgs
+  storeOrders?: boolean | UsersCountOutputTypeCountStoreOrdersArgs
   chatsAsBuyer?: boolean | UsersCountOutputTypeCountChatsAsBuyerArgs
   chatsAsSeller?: boolean | UsersCountOutputTypeCountChatsAsSellerArgs
   sentMessages?: boolean | UsersCountOutputTypeCountSentMessagesArgs
@@ -7579,6 +10303,7 @@ export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   reportsResolved?: boolean | UsersCountOutputTypeCountReportsResolvedArgs
   auditLogs?: boolean | UsersCountOutputTypeCountAuditLogsArgs
   contactMessages?: boolean | UsersCountOutputTypeCountContactMessagesArgs
+  consentRecords?: boolean | UsersCountOutputTypeCountConsentRecordsArgs
   refreshTokens?: boolean | UsersCountOutputTypeCountRefreshTokensArgs
   revokedAccessTokens?: boolean | UsersCountOutputTypeCountRevokedAccessTokensArgs
   passwordResetTokens?: boolean | UsersCountOutputTypeCountPasswordResetTokensArgs
@@ -7656,6 +10381,48 @@ export type UsersCountOutputTypeCountReviewsReceivedArgs<ExtArgs extends runtime
 /**
  * UsersCountOutputType without action
  */
+export type UsersCountOutputTypeCountOffersMadeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfferWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountOffersReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfferWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountMarketplaceRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MarketplaceRequestWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountRequestOffersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RequestOfferWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountAdBoostsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AdBoostWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountStoreOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StoreOrderWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
 export type UsersCountOutputTypeCountChatsAsBuyerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ChatWhereInput
 }
@@ -7721,6 +10488,13 @@ export type UsersCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types
  */
 export type UsersCountOutputTypeCountContactMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ContactMessageWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountConsentRecordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ConsentRecordWhereInput
 }
 
 /**
@@ -7802,6 +10576,12 @@ export type UsersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   stores?: boolean | Prisma.Users$storesArgs<ExtArgs>
   reviewsGiven?: boolean | Prisma.Users$reviewsGivenArgs<ExtArgs>
   reviewsReceived?: boolean | Prisma.Users$reviewsReceivedArgs<ExtArgs>
+  offersMade?: boolean | Prisma.Users$offersMadeArgs<ExtArgs>
+  offersReceived?: boolean | Prisma.Users$offersReceivedArgs<ExtArgs>
+  marketplaceRequests?: boolean | Prisma.Users$marketplaceRequestsArgs<ExtArgs>
+  requestOffers?: boolean | Prisma.Users$requestOffersArgs<ExtArgs>
+  adBoosts?: boolean | Prisma.Users$adBoostsArgs<ExtArgs>
+  storeOrders?: boolean | Prisma.Users$storeOrdersArgs<ExtArgs>
   chatsAsBuyer?: boolean | Prisma.Users$chatsAsBuyerArgs<ExtArgs>
   chatsAsSeller?: boolean | Prisma.Users$chatsAsSellerArgs<ExtArgs>
   sentMessages?: boolean | Prisma.Users$sentMessagesArgs<ExtArgs>
@@ -7814,6 +10594,7 @@ export type UsersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   reportsResolved?: boolean | Prisma.Users$reportsResolvedArgs<ExtArgs>
   auditLogs?: boolean | Prisma.Users$auditLogsArgs<ExtArgs>
   contactMessages?: boolean | Prisma.Users$contactMessagesArgs<ExtArgs>
+  consentRecords?: boolean | Prisma.Users$consentRecordsArgs<ExtArgs>
   refreshTokens?: boolean | Prisma.Users$refreshTokensArgs<ExtArgs>
   revokedAccessTokens?: boolean | Prisma.Users$revokedAccessTokensArgs<ExtArgs>
   passwordResetTokens?: boolean | Prisma.Users$passwordResetTokensArgs<ExtArgs>
@@ -7923,6 +10704,12 @@ export type UsersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   stores?: boolean | Prisma.Users$storesArgs<ExtArgs>
   reviewsGiven?: boolean | Prisma.Users$reviewsGivenArgs<ExtArgs>
   reviewsReceived?: boolean | Prisma.Users$reviewsReceivedArgs<ExtArgs>
+  offersMade?: boolean | Prisma.Users$offersMadeArgs<ExtArgs>
+  offersReceived?: boolean | Prisma.Users$offersReceivedArgs<ExtArgs>
+  marketplaceRequests?: boolean | Prisma.Users$marketplaceRequestsArgs<ExtArgs>
+  requestOffers?: boolean | Prisma.Users$requestOffersArgs<ExtArgs>
+  adBoosts?: boolean | Prisma.Users$adBoostsArgs<ExtArgs>
+  storeOrders?: boolean | Prisma.Users$storeOrdersArgs<ExtArgs>
   chatsAsBuyer?: boolean | Prisma.Users$chatsAsBuyerArgs<ExtArgs>
   chatsAsSeller?: boolean | Prisma.Users$chatsAsSellerArgs<ExtArgs>
   sentMessages?: boolean | Prisma.Users$sentMessagesArgs<ExtArgs>
@@ -7935,6 +10722,7 @@ export type UsersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   reportsResolved?: boolean | Prisma.Users$reportsResolvedArgs<ExtArgs>
   auditLogs?: boolean | Prisma.Users$auditLogsArgs<ExtArgs>
   contactMessages?: boolean | Prisma.Users$contactMessagesArgs<ExtArgs>
+  consentRecords?: boolean | Prisma.Users$consentRecordsArgs<ExtArgs>
   refreshTokens?: boolean | Prisma.Users$refreshTokensArgs<ExtArgs>
   revokedAccessTokens?: boolean | Prisma.Users$revokedAccessTokensArgs<ExtArgs>
   passwordResetTokens?: boolean | Prisma.Users$passwordResetTokensArgs<ExtArgs>
@@ -7957,6 +10745,12 @@ export type $UsersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     stores: Prisma.$StorePayload<ExtArgs>[]
     reviewsGiven: Prisma.$ReviewPayload<ExtArgs>[]
     reviewsReceived: Prisma.$ReviewPayload<ExtArgs>[]
+    offersMade: Prisma.$OfferPayload<ExtArgs>[]
+    offersReceived: Prisma.$OfferPayload<ExtArgs>[]
+    marketplaceRequests: Prisma.$MarketplaceRequestPayload<ExtArgs>[]
+    requestOffers: Prisma.$RequestOfferPayload<ExtArgs>[]
+    adBoosts: Prisma.$AdBoostPayload<ExtArgs>[]
+    storeOrders: Prisma.$StoreOrderPayload<ExtArgs>[]
     chatsAsBuyer: Prisma.$ChatPayload<ExtArgs>[]
     chatsAsSeller: Prisma.$ChatPayload<ExtArgs>[]
     sentMessages: Prisma.$ChatMessagePayload<ExtArgs>[]
@@ -7969,6 +10763,7 @@ export type $UsersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     reportsResolved: Prisma.$ReportPayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
     contactMessages: Prisma.$ContactMessagePayload<ExtArgs>[]
+    consentRecords: Prisma.$ConsentRecordPayload<ExtArgs>[]
     refreshTokens: Prisma.$RefreshTokenPayload<ExtArgs>[]
     revokedAccessTokens: Prisma.$RevokedAccessTokenPayload<ExtArgs>[]
     passwordResetTokens: Prisma.$PasswordResetTokenPayload<ExtArgs>[]
@@ -8406,6 +11201,12 @@ export interface Prisma__UsersClient<T, Null = never, ExtArgs extends runtime.Ty
   stores<T extends Prisma.Users$storesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$storesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StorePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewsGiven<T extends Prisma.Users$reviewsGivenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$reviewsGivenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewsReceived<T extends Prisma.Users$reviewsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$reviewsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  offersMade<T extends Prisma.Users$offersMadeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$offersMadeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  offersReceived<T extends Prisma.Users$offersReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$offersReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  marketplaceRequests<T extends Prisma.Users$marketplaceRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$marketplaceRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MarketplaceRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  requestOffers<T extends Prisma.Users$requestOffersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$requestOffersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequestOfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  adBoosts<T extends Prisma.Users$adBoostsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$adBoostsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdBoostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  storeOrders<T extends Prisma.Users$storeOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$storeOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StoreOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   chatsAsBuyer<T extends Prisma.Users$chatsAsBuyerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$chatsAsBuyerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   chatsAsSeller<T extends Prisma.Users$chatsAsSellerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$chatsAsSellerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sentMessages<T extends Prisma.Users$sentMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$sentMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -8418,6 +11219,7 @@ export interface Prisma__UsersClient<T, Null = never, ExtArgs extends runtime.Ty
   reportsResolved<T extends Prisma.Users$reportsResolvedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$reportsResolvedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.Users$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   contactMessages<T extends Prisma.Users$contactMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$contactMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContactMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  consentRecords<T extends Prisma.Users$consentRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$consentRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConsentRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   refreshTokens<T extends Prisma.Users$refreshTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$refreshTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   revokedAccessTokens<T extends Prisma.Users$revokedAccessTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$revokedAccessTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RevokedAccessTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   passwordResetTokens<T extends Prisma.Users$passwordResetTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$passwordResetTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PasswordResetTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -9065,6 +11867,150 @@ export type Users$reviewsReceivedArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * Users.offersMade
+ */
+export type Users$offersMadeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Offer
+   */
+  select?: Prisma.OfferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Offer
+   */
+  omit?: Prisma.OfferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferInclude<ExtArgs> | null
+  where?: Prisma.OfferWhereInput
+  orderBy?: Prisma.OfferOrderByWithRelationInput | Prisma.OfferOrderByWithRelationInput[]
+  cursor?: Prisma.OfferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfferScalarFieldEnum | Prisma.OfferScalarFieldEnum[]
+}
+
+/**
+ * Users.offersReceived
+ */
+export type Users$offersReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Offer
+   */
+  select?: Prisma.OfferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Offer
+   */
+  omit?: Prisma.OfferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferInclude<ExtArgs> | null
+  where?: Prisma.OfferWhereInput
+  orderBy?: Prisma.OfferOrderByWithRelationInput | Prisma.OfferOrderByWithRelationInput[]
+  cursor?: Prisma.OfferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfferScalarFieldEnum | Prisma.OfferScalarFieldEnum[]
+}
+
+/**
+ * Users.marketplaceRequests
+ */
+export type Users$marketplaceRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MarketplaceRequest
+   */
+  select?: Prisma.MarketplaceRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MarketplaceRequest
+   */
+  omit?: Prisma.MarketplaceRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MarketplaceRequestInclude<ExtArgs> | null
+  where?: Prisma.MarketplaceRequestWhereInput
+  orderBy?: Prisma.MarketplaceRequestOrderByWithRelationInput | Prisma.MarketplaceRequestOrderByWithRelationInput[]
+  cursor?: Prisma.MarketplaceRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MarketplaceRequestScalarFieldEnum | Prisma.MarketplaceRequestScalarFieldEnum[]
+}
+
+/**
+ * Users.requestOffers
+ */
+export type Users$requestOffersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RequestOffer
+   */
+  select?: Prisma.RequestOfferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RequestOffer
+   */
+  omit?: Prisma.RequestOfferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RequestOfferInclude<ExtArgs> | null
+  where?: Prisma.RequestOfferWhereInput
+  orderBy?: Prisma.RequestOfferOrderByWithRelationInput | Prisma.RequestOfferOrderByWithRelationInput[]
+  cursor?: Prisma.RequestOfferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RequestOfferScalarFieldEnum | Prisma.RequestOfferScalarFieldEnum[]
+}
+
+/**
+ * Users.adBoosts
+ */
+export type Users$adBoostsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AdBoost
+   */
+  select?: Prisma.AdBoostSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AdBoost
+   */
+  omit?: Prisma.AdBoostOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AdBoostInclude<ExtArgs> | null
+  where?: Prisma.AdBoostWhereInput
+  orderBy?: Prisma.AdBoostOrderByWithRelationInput | Prisma.AdBoostOrderByWithRelationInput[]
+  cursor?: Prisma.AdBoostWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AdBoostScalarFieldEnum | Prisma.AdBoostScalarFieldEnum[]
+}
+
+/**
+ * Users.storeOrders
+ */
+export type Users$storeOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StoreOrder
+   */
+  select?: Prisma.StoreOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StoreOrder
+   */
+  omit?: Prisma.StoreOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StoreOrderInclude<ExtArgs> | null
+  where?: Prisma.StoreOrderWhereInput
+  orderBy?: Prisma.StoreOrderOrderByWithRelationInput | Prisma.StoreOrderOrderByWithRelationInput[]
+  cursor?: Prisma.StoreOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StoreOrderScalarFieldEnum | Prisma.StoreOrderScalarFieldEnum[]
+}
+
+/**
  * Users.chatsAsBuyer
  */
 export type Users$chatsAsBuyerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -9340,6 +12286,30 @@ export type Users$contactMessagesArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.ContactMessageScalarFieldEnum | Prisma.ContactMessageScalarFieldEnum[]
+}
+
+/**
+ * Users.consentRecords
+ */
+export type Users$consentRecordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ConsentRecord
+   */
+  select?: Prisma.ConsentRecordSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ConsentRecord
+   */
+  omit?: Prisma.ConsentRecordOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConsentRecordInclude<ExtArgs> | null
+  where?: Prisma.ConsentRecordWhereInput
+  orderBy?: Prisma.ConsentRecordOrderByWithRelationInput | Prisma.ConsentRecordOrderByWithRelationInput[]
+  cursor?: Prisma.ConsentRecordWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ConsentRecordScalarFieldEnum | Prisma.ConsentRecordScalarFieldEnum[]
 }
 
 /**
