@@ -241,3 +241,118 @@ export type LegalDocument = Prisma.LegalDocumentModel
  * 
  */
 export type ConsentRecord = Prisma.ConsentRecordModel
+/**
+ * Model FreelanceCategory
+ * 
+ */
+export type FreelanceCategory = Prisma.FreelanceCategoryModel
+/**
+ * Model FreelancerProfile
+ * 
+ */
+export type FreelancerProfile = Prisma.FreelancerProfileModel
+/**
+ * Model FreelancerSkill
+ * 
+ */
+export type FreelancerSkill = Prisma.FreelancerSkillModel
+/**
+ * Model FreelancerExperience
+ * 
+ */
+export type FreelancerExperience = Prisma.FreelancerExperienceModel
+/**
+ * Model FreelancerPortfolioItem
+ * 
+ */
+export type FreelancerPortfolioItem = Prisma.FreelancerPortfolioItemModel
+/**
+ * Model FreelanceService
+ * 
+ */
+export type FreelanceService = Prisma.FreelanceServiceModel
+/**
+ * Model FreelanceServiceImage
+ * 
+ */
+export type FreelanceServiceImage = Prisma.FreelanceServiceImageModel
+/**
+ * Model ServicePackage
+ * 
+ */
+export type ServicePackage = Prisma.ServicePackageModel
+/**
+ * Model ServiceFavorite
+ * 
+ */
+export type ServiceFavorite = Prisma.ServiceFavoriteModel
+/**
+ * Model ServiceOrder
+ * 
+ */
+export type ServiceOrder = Prisma.ServiceOrderModel
+/**
+ * Model ServiceOrderFile
+ * 
+ */
+export type ServiceOrderFile = Prisma.ServiceOrderFileModel
+/**
+ * Model ServiceOrderDelivery
+ * 
+ */
+export type ServiceOrderDelivery = Prisma.ServiceOrderDeliveryModel
+/**
+ * Model ServiceOrderRevision
+ * 
+ */
+export type ServiceOrderRevision = Prisma.ServiceOrderRevisionModel
+/**
+ * Model FreelanceProject
+ * 
+ */
+export type FreelanceProject = Prisma.FreelanceProjectModel
+/**
+ * Model ProjectSkill
+ * 
+ */
+export type ProjectSkill = Prisma.ProjectSkillModel
+/**
+ * Model ProjectAttachment
+ * 
+ */
+export type ProjectAttachment = Prisma.ProjectAttachmentModel
+/**
+ * Model ProjectFavorite
+ * 
+ */
+export type ProjectFavorite = Prisma.ProjectFavoriteModel
+/**
+ * Model ProjectProposal
+ * 
+ */
+export type ProjectProposal = Prisma.ProjectProposalModel
+/**
+ * Model ProjectMilestone
+ * 
+ */
+export type ProjectMilestone = Prisma.ProjectMilestoneModel
+/**
+ * Model ProjectDelivery
+ * 
+ */
+export type ProjectDelivery = Prisma.ProjectDeliveryModel
+/**
+ * Model ProjectRevision
+ * 
+ */
+export type ProjectRevision = Prisma.ProjectRevisionModel
+/**
+ * Model FreelanceReview
+ * 
+ */
+export type FreelanceReview = Prisma.FreelanceReviewModel
+/**
+ * Model FreelancePayment
+ * 
+ */
+export type FreelancePayment = Prisma.FreelancePaymentModel

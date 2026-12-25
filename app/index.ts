@@ -28,6 +28,7 @@ import requestRoutes from "./routes/request.routes.js";
 import requestOfferRoutes from "./routes/request-offer.routes.js";
 import boostRoutes from "./routes/boost.routes.js";
 import commerceRoutes from "./routes/commerce.routes.js";
+import freelanceRoutes from "./routes/freelance.routes.js";
 import csrfMiddleware from "./middleware/csrf.middleware.js";
 import { localeMiddleware } from "./middleware/locale.middleware.js";
 import { errorMiddleware } from "./middleware/error.middleware.js";
@@ -180,6 +181,7 @@ app.use("/api", requestRoutes);
 app.use("/api", requestOfferRoutes);
 app.use("/api", boostRoutes);
 app.use("/api", commerceRoutes);
+app.use("/api", freelanceRoutes);
 app.use("/api", googleRoutes);
 app.use("/api", githubRoutes);
 

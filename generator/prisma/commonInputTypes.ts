@@ -664,6 +664,159 @@ export type EnumConsentStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumConsentStatusFilter<$PrismaModel>
 }
 
+export type EnumFreelanceAvailabilityFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelanceAvailability | Prisma.EnumFreelanceAvailabilityFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelanceAvailability[] | Prisma.ListEnumFreelanceAvailabilityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelanceAvailability[] | Prisma.ListEnumFreelanceAvailabilityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelanceAvailabilityFilter<$PrismaModel> | $Enums.FreelanceAvailability
+}
+
+export type EnumFreelanceAvailabilityWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelanceAvailability | Prisma.EnumFreelanceAvailabilityFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelanceAvailability[] | Prisma.ListEnumFreelanceAvailabilityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelanceAvailability[] | Prisma.ListEnumFreelanceAvailabilityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelanceAvailabilityWithAggregatesFilter<$PrismaModel> | $Enums.FreelanceAvailability
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFreelanceAvailabilityFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFreelanceAvailabilityFilter<$PrismaModel>
+}
+
+export type EnumFreelanceServiceStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelanceServiceStatus | Prisma.EnumFreelanceServiceStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelanceServiceStatus[] | Prisma.ListEnumFreelanceServiceStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelanceServiceStatus[] | Prisma.ListEnumFreelanceServiceStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelanceServiceStatusFilter<$PrismaModel> | $Enums.FreelanceServiceStatus
+}
+
+export type EnumFreelanceServiceStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelanceServiceStatus | Prisma.EnumFreelanceServiceStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelanceServiceStatus[] | Prisma.ListEnumFreelanceServiceStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelanceServiceStatus[] | Prisma.ListEnumFreelanceServiceStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelanceServiceStatusWithAggregatesFilter<$PrismaModel> | $Enums.FreelanceServiceStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFreelanceServiceStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFreelanceServiceStatusFilter<$PrismaModel>
+}
+
+export type EnumServiceOrderStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ServiceOrderStatus | Prisma.EnumServiceOrderStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ServiceOrderStatus[] | Prisma.ListEnumServiceOrderStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ServiceOrderStatus[] | Prisma.ListEnumServiceOrderStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumServiceOrderStatusFilter<$PrismaModel> | $Enums.ServiceOrderStatus
+}
+
+export type EnumServiceOrderStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ServiceOrderStatus | Prisma.EnumServiceOrderStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ServiceOrderStatus[] | Prisma.ListEnumServiceOrderStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ServiceOrderStatus[] | Prisma.ListEnumServiceOrderStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumServiceOrderStatusWithAggregatesFilter<$PrismaModel> | $Enums.ServiceOrderStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumServiceOrderStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumServiceOrderStatusFilter<$PrismaModel>
+}
+
+export type EnumProjectVisibilityFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProjectVisibility | Prisma.EnumProjectVisibilityFieldRefInput<$PrismaModel>
+  in?: $Enums.ProjectVisibility[] | Prisma.ListEnumProjectVisibilityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProjectVisibility[] | Prisma.ListEnumProjectVisibilityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProjectVisibilityFilter<$PrismaModel> | $Enums.ProjectVisibility
+}
+
+export type EnumFreelanceProjectStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelanceProjectStatus | Prisma.EnumFreelanceProjectStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelanceProjectStatus[] | Prisma.ListEnumFreelanceProjectStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelanceProjectStatus[] | Prisma.ListEnumFreelanceProjectStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelanceProjectStatusFilter<$PrismaModel> | $Enums.FreelanceProjectStatus
+}
+
+export type EnumProjectVisibilityWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProjectVisibility | Prisma.EnumProjectVisibilityFieldRefInput<$PrismaModel>
+  in?: $Enums.ProjectVisibility[] | Prisma.ListEnumProjectVisibilityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProjectVisibility[] | Prisma.ListEnumProjectVisibilityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProjectVisibilityWithAggregatesFilter<$PrismaModel> | $Enums.ProjectVisibility
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProjectVisibilityFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProjectVisibilityFilter<$PrismaModel>
+}
+
+export type EnumFreelanceProjectStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelanceProjectStatus | Prisma.EnumFreelanceProjectStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelanceProjectStatus[] | Prisma.ListEnumFreelanceProjectStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelanceProjectStatus[] | Prisma.ListEnumFreelanceProjectStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelanceProjectStatusWithAggregatesFilter<$PrismaModel> | $Enums.FreelanceProjectStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFreelanceProjectStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFreelanceProjectStatusFilter<$PrismaModel>
+}
+
+export type EnumProjectProposalStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProjectProposalStatus | Prisma.EnumProjectProposalStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProjectProposalStatus[] | Prisma.ListEnumProjectProposalStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProjectProposalStatus[] | Prisma.ListEnumProjectProposalStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProjectProposalStatusFilter<$PrismaModel> | $Enums.ProjectProposalStatus
+}
+
+export type EnumProjectProposalStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProjectProposalStatus | Prisma.EnumProjectProposalStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProjectProposalStatus[] | Prisma.ListEnumProjectProposalStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProjectProposalStatus[] | Prisma.ListEnumProjectProposalStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProjectProposalStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProjectProposalStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProjectProposalStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProjectProposalStatusFilter<$PrismaModel>
+}
+
+export type EnumProjectMilestoneStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProjectMilestoneStatus | Prisma.EnumProjectMilestoneStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProjectMilestoneStatus[] | Prisma.ListEnumProjectMilestoneStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProjectMilestoneStatus[] | Prisma.ListEnumProjectMilestoneStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProjectMilestoneStatusFilter<$PrismaModel> | $Enums.ProjectMilestoneStatus
+}
+
+export type EnumProjectMilestoneStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProjectMilestoneStatus | Prisma.EnumProjectMilestoneStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProjectMilestoneStatus[] | Prisma.ListEnumProjectMilestoneStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProjectMilestoneStatus[] | Prisma.ListEnumProjectMilestoneStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProjectMilestoneStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProjectMilestoneStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProjectMilestoneStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProjectMilestoneStatusFilter<$PrismaModel>
+}
+
+export type EnumFreelancePaymentPurposeFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelancePaymentPurpose | Prisma.EnumFreelancePaymentPurposeFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelancePaymentPurpose[] | Prisma.ListEnumFreelancePaymentPurposeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelancePaymentPurpose[] | Prisma.ListEnumFreelancePaymentPurposeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelancePaymentPurposeFilter<$PrismaModel> | $Enums.FreelancePaymentPurpose
+}
+
+export type EnumFreelancePaymentStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelancePaymentStatus | Prisma.EnumFreelancePaymentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelancePaymentStatus[] | Prisma.ListEnumFreelancePaymentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelancePaymentStatus[] | Prisma.ListEnumFreelancePaymentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelancePaymentStatusFilter<$PrismaModel> | $Enums.FreelancePaymentStatus
+}
+
+export type EnumFreelancePaymentPurposeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelancePaymentPurpose | Prisma.EnumFreelancePaymentPurposeFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelancePaymentPurpose[] | Prisma.ListEnumFreelancePaymentPurposeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelancePaymentPurpose[] | Prisma.ListEnumFreelancePaymentPurposeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelancePaymentPurposeWithAggregatesFilter<$PrismaModel> | $Enums.FreelancePaymentPurpose
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFreelancePaymentPurposeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFreelancePaymentPurposeFilter<$PrismaModel>
+}
+
+export type EnumFreelancePaymentStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelancePaymentStatus | Prisma.EnumFreelancePaymentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelancePaymentStatus[] | Prisma.ListEnumFreelancePaymentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelancePaymentStatus[] | Prisma.ListEnumFreelancePaymentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelancePaymentStatusWithAggregatesFilter<$PrismaModel> | $Enums.FreelancePaymentStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFreelancePaymentStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFreelancePaymentStatusFilter<$PrismaModel>
+}
+
 export type NestedIntFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
@@ -1260,6 +1413,159 @@ export type NestedEnumConsentStatusWithAggregatesFilter<$PrismaModel = never> = 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumConsentStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumConsentStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumFreelanceAvailabilityFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelanceAvailability | Prisma.EnumFreelanceAvailabilityFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelanceAvailability[] | Prisma.ListEnumFreelanceAvailabilityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelanceAvailability[] | Prisma.ListEnumFreelanceAvailabilityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelanceAvailabilityFilter<$PrismaModel> | $Enums.FreelanceAvailability
+}
+
+export type NestedEnumFreelanceAvailabilityWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelanceAvailability | Prisma.EnumFreelanceAvailabilityFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelanceAvailability[] | Prisma.ListEnumFreelanceAvailabilityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelanceAvailability[] | Prisma.ListEnumFreelanceAvailabilityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelanceAvailabilityWithAggregatesFilter<$PrismaModel> | $Enums.FreelanceAvailability
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFreelanceAvailabilityFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFreelanceAvailabilityFilter<$PrismaModel>
+}
+
+export type NestedEnumFreelanceServiceStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelanceServiceStatus | Prisma.EnumFreelanceServiceStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelanceServiceStatus[] | Prisma.ListEnumFreelanceServiceStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelanceServiceStatus[] | Prisma.ListEnumFreelanceServiceStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelanceServiceStatusFilter<$PrismaModel> | $Enums.FreelanceServiceStatus
+}
+
+export type NestedEnumFreelanceServiceStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelanceServiceStatus | Prisma.EnumFreelanceServiceStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelanceServiceStatus[] | Prisma.ListEnumFreelanceServiceStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelanceServiceStatus[] | Prisma.ListEnumFreelanceServiceStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelanceServiceStatusWithAggregatesFilter<$PrismaModel> | $Enums.FreelanceServiceStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFreelanceServiceStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFreelanceServiceStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumServiceOrderStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ServiceOrderStatus | Prisma.EnumServiceOrderStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ServiceOrderStatus[] | Prisma.ListEnumServiceOrderStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ServiceOrderStatus[] | Prisma.ListEnumServiceOrderStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumServiceOrderStatusFilter<$PrismaModel> | $Enums.ServiceOrderStatus
+}
+
+export type NestedEnumServiceOrderStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ServiceOrderStatus | Prisma.EnumServiceOrderStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ServiceOrderStatus[] | Prisma.ListEnumServiceOrderStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ServiceOrderStatus[] | Prisma.ListEnumServiceOrderStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumServiceOrderStatusWithAggregatesFilter<$PrismaModel> | $Enums.ServiceOrderStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumServiceOrderStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumServiceOrderStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumProjectVisibilityFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProjectVisibility | Prisma.EnumProjectVisibilityFieldRefInput<$PrismaModel>
+  in?: $Enums.ProjectVisibility[] | Prisma.ListEnumProjectVisibilityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProjectVisibility[] | Prisma.ListEnumProjectVisibilityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProjectVisibilityFilter<$PrismaModel> | $Enums.ProjectVisibility
+}
+
+export type NestedEnumFreelanceProjectStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelanceProjectStatus | Prisma.EnumFreelanceProjectStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelanceProjectStatus[] | Prisma.ListEnumFreelanceProjectStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelanceProjectStatus[] | Prisma.ListEnumFreelanceProjectStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelanceProjectStatusFilter<$PrismaModel> | $Enums.FreelanceProjectStatus
+}
+
+export type NestedEnumProjectVisibilityWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProjectVisibility | Prisma.EnumProjectVisibilityFieldRefInput<$PrismaModel>
+  in?: $Enums.ProjectVisibility[] | Prisma.ListEnumProjectVisibilityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProjectVisibility[] | Prisma.ListEnumProjectVisibilityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProjectVisibilityWithAggregatesFilter<$PrismaModel> | $Enums.ProjectVisibility
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProjectVisibilityFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProjectVisibilityFilter<$PrismaModel>
+}
+
+export type NestedEnumFreelanceProjectStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelanceProjectStatus | Prisma.EnumFreelanceProjectStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelanceProjectStatus[] | Prisma.ListEnumFreelanceProjectStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelanceProjectStatus[] | Prisma.ListEnumFreelanceProjectStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelanceProjectStatusWithAggregatesFilter<$PrismaModel> | $Enums.FreelanceProjectStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFreelanceProjectStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFreelanceProjectStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumProjectProposalStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProjectProposalStatus | Prisma.EnumProjectProposalStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProjectProposalStatus[] | Prisma.ListEnumProjectProposalStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProjectProposalStatus[] | Prisma.ListEnumProjectProposalStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProjectProposalStatusFilter<$PrismaModel> | $Enums.ProjectProposalStatus
+}
+
+export type NestedEnumProjectProposalStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProjectProposalStatus | Prisma.EnumProjectProposalStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProjectProposalStatus[] | Prisma.ListEnumProjectProposalStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProjectProposalStatus[] | Prisma.ListEnumProjectProposalStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProjectProposalStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProjectProposalStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProjectProposalStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProjectProposalStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumProjectMilestoneStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProjectMilestoneStatus | Prisma.EnumProjectMilestoneStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProjectMilestoneStatus[] | Prisma.ListEnumProjectMilestoneStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProjectMilestoneStatus[] | Prisma.ListEnumProjectMilestoneStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProjectMilestoneStatusFilter<$PrismaModel> | $Enums.ProjectMilestoneStatus
+}
+
+export type NestedEnumProjectMilestoneStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProjectMilestoneStatus | Prisma.EnumProjectMilestoneStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProjectMilestoneStatus[] | Prisma.ListEnumProjectMilestoneStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProjectMilestoneStatus[] | Prisma.ListEnumProjectMilestoneStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProjectMilestoneStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProjectMilestoneStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProjectMilestoneStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProjectMilestoneStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumFreelancePaymentPurposeFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelancePaymentPurpose | Prisma.EnumFreelancePaymentPurposeFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelancePaymentPurpose[] | Prisma.ListEnumFreelancePaymentPurposeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelancePaymentPurpose[] | Prisma.ListEnumFreelancePaymentPurposeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelancePaymentPurposeFilter<$PrismaModel> | $Enums.FreelancePaymentPurpose
+}
+
+export type NestedEnumFreelancePaymentStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelancePaymentStatus | Prisma.EnumFreelancePaymentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelancePaymentStatus[] | Prisma.ListEnumFreelancePaymentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelancePaymentStatus[] | Prisma.ListEnumFreelancePaymentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelancePaymentStatusFilter<$PrismaModel> | $Enums.FreelancePaymentStatus
+}
+
+export type NestedEnumFreelancePaymentPurposeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelancePaymentPurpose | Prisma.EnumFreelancePaymentPurposeFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelancePaymentPurpose[] | Prisma.ListEnumFreelancePaymentPurposeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelancePaymentPurpose[] | Prisma.ListEnumFreelancePaymentPurposeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelancePaymentPurposeWithAggregatesFilter<$PrismaModel> | $Enums.FreelancePaymentPurpose
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFreelancePaymentPurposeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFreelancePaymentPurposeFilter<$PrismaModel>
+}
+
+export type NestedEnumFreelancePaymentStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FreelancePaymentStatus | Prisma.EnumFreelancePaymentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FreelancePaymentStatus[] | Prisma.ListEnumFreelancePaymentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FreelancePaymentStatus[] | Prisma.ListEnumFreelancePaymentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFreelancePaymentStatusWithAggregatesFilter<$PrismaModel> | $Enums.FreelancePaymentStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFreelancePaymentStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFreelancePaymentStatusFilter<$PrismaModel>
 }
 
 

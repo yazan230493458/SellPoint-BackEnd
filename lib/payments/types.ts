@@ -36,7 +36,8 @@ export type GatewayCatalogEntry = {
 
 export type CreateCheckoutInput = {
   paymentId: number;
-  subscriptionId: number;
+  subscriptionId?: number;
+  freelancePaymentId?: number;
   userId: number;
   amount: string;
   currency: string;

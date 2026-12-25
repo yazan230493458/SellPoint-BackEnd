@@ -161,6 +161,101 @@ export const RequestOfferStatus = {
 export type RequestOfferStatus = (typeof RequestOfferStatus)[keyof typeof RequestOfferStatus]
 
 
+export const FreelanceAvailability = {
+  AVAILABLE: 'AVAILABLE',
+  BUSY: 'BUSY',
+  UNAVAILABLE: 'UNAVAILABLE'
+} as const
+
+export type FreelanceAvailability = (typeof FreelanceAvailability)[keyof typeof FreelanceAvailability]
+
+
+export const FreelanceServiceStatus = {
+  DRAFT: 'DRAFT',
+  ACTIVE: 'ACTIVE',
+  PAUSED: 'PAUSED'
+} as const
+
+export type FreelanceServiceStatus = (typeof FreelanceServiceStatus)[keyof typeof FreelanceServiceStatus]
+
+
+export const ServiceOrderStatus = {
+  PENDING_PAYMENT: 'PENDING_PAYMENT',
+  PAID: 'PAID',
+  IN_PROGRESS: 'IN_PROGRESS',
+  DELIVERED: 'DELIVERED',
+  REVISION_REQUESTED: 'REVISION_REQUESTED',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED',
+  REFUNDED: 'REFUNDED',
+  DISPUTED: 'DISPUTED'
+} as const
+
+export type ServiceOrderStatus = (typeof ServiceOrderStatus)[keyof typeof ServiceOrderStatus]
+
+
+export const FreelanceProjectStatus = {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED',
+  RECEIVING_PROPOSALS: 'RECEIVING_PROPOSALS',
+  IN_PROGRESS: 'IN_PROGRESS',
+  DELIVERED: 'DELIVERED',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED',
+  DISPUTED: 'DISPUTED'
+} as const
+
+export type FreelanceProjectStatus = (typeof FreelanceProjectStatus)[keyof typeof FreelanceProjectStatus]
+
+
+export const ProjectProposalStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  REJECTED: 'REJECTED',
+  WITHDRAWN: 'WITHDRAWN'
+} as const
+
+export type ProjectProposalStatus = (typeof ProjectProposalStatus)[keyof typeof ProjectProposalStatus]
+
+
+export const FreelancePaymentStatus = {
+  PENDING: 'PENDING',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED',
+  REFUND_REQUESTED: 'REFUND_REQUESTED',
+  REFUNDED: 'REFUNDED'
+} as const
+
+export type FreelancePaymentStatus = (typeof FreelancePaymentStatus)[keyof typeof FreelancePaymentStatus]
+
+
+export const FreelancePaymentPurpose = {
+  SERVICE_ORDER: 'SERVICE_ORDER',
+  PROJECT_MILESTONE: 'PROJECT_MILESTONE'
+} as const
+
+export type FreelancePaymentPurpose = (typeof FreelancePaymentPurpose)[keyof typeof FreelancePaymentPurpose]
+
+
+export const ProjectMilestoneStatus = {
+  PENDING: 'PENDING',
+  FUNDED: 'FUNDED',
+  DELIVERED: 'DELIVERED',
+  APPROVED: 'APPROVED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type ProjectMilestoneStatus = (typeof ProjectMilestoneStatus)[keyof typeof ProjectMilestoneStatus]
+
+
+export const ProjectVisibility = {
+  PUBLIC: 'PUBLIC',
+  INVITE_ONLY: 'INVITE_ONLY'
+} as const
+
+export type ProjectVisibility = (typeof ProjectVisibility)[keyof typeof ProjectVisibility]
+
+
 export const StoreOrderStatus = {
   PENDING: 'PENDING',
   CONFIRMED: 'CONFIRMED',

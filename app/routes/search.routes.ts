@@ -134,6 +134,7 @@ const loadMatchingAds = async (query: SearchQuery): Promise<PublicAd[]> => {
   const where: Prisma.AdsWhereInput = {
     isActive: true,
     isDeleted: false,
+    images: { isEmpty: false },
     users: {
       isActive: true,
       deletedAt: null,

@@ -67,6 +67,7 @@ router.post(
     const body = req.input?.body as z.infer<typeof offerBodySchema>;
 
     const offer = await prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM marketplace_requests WHERE id = ${id} FOR UPDATE`;
       const request = await tx.marketplaceRequest.findFirst({
         where: { id, isDeleted: false },
       });
@@ -194,13 +195,18 @@ router.patch(
       throw new HttpError(400, "This request is no longer accepting offers");
     }
 
-    const updated = await prisma.requestOffer.update({
-      where: { id: offer.id },
+    const updatedCount = await prisma.requestOffer.updateMany({
+      where: { id: offer.id, sellerId: actor.userId, status: "PENDING" },
       data: {
         ...(body.amount !== undefined ? { amount: body.amount } : {}),
         ...(body.description !== undefined ? { description: body.description } : {}),
         ...(body.estimatedTime !== undefined ? { estimatedTime: body.estimatedTime } : {}),
       },
+    });
+    if (updatedCount.count !== 1) throw new HttpError(400, "This offer can no longer be edited");
+
+    const updated = await prisma.requestOffer.findUniqueOrThrow({
+      where: { id: offer.id },
       include: offerInclude,
     });
     res.status(200).json({

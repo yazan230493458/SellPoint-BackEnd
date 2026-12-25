@@ -7061,6 +7061,338 @@ export const apiMessages = {
   "Request closed": {
     "ar": "تم إغلاق الطلب",
     "es": "Solicitud cerrada"
+  },
+  "You must accept the current Terms and Conditions and acknowledge the Privacy Policy": {
+    "ar": "يجب قبول الشروط والأحكام الحالية والإقرار بسياسة الخصوصية",
+    "es": "Debes aceptar los Términos y Condiciones vigentes y reconocer la Política de privacidad"
+  },
+  "Service not found": {
+    "ar": "الخدمة غير موجودة",
+    "es": "Servicio no encontrado"
+  },
+  "Published service limit reached for the current plan": {
+    "ar": "تم بلوغ حد الخدمات المنشورة للخطة الحالية",
+    "es": "Se alcanzó el límite de servicios publicados del plan actual"
+  },
+  "Username is required before uploading images": {
+    "ar": "اسم المستخدم مطلوب قبل رفع الصور",
+    "es": "Se requiere un nombre de usuario antes de subir imágenes"
+  },
+  "No images uploaded": {
+    "ar": "لم يتم رفع صور",
+    "es": "No se subieron imágenes"
+  },
+  "You cannot purchase your own service": {
+    "ar": "لا يمكنك شراء خدمتك الخاصة",
+    "es": "No puedes comprar tu propio servicio"
+  },
+  "This seller is not accepting orders": {
+    "ar": "هذا البائع لا يقبل الطلبات",
+    "es": "Este vendedor no acepta pedidos"
+  },
+  "Service package not found": {
+    "ar": "باقة الخدمة غير موجودة",
+    "es": "Paquete de servicio no encontrado"
+  },
+  "You already have an open order for this service": {
+    "ar": "لديك بالفعل طلب مفتوح لهذه الخدمة",
+    "es": "Ya tienes un pedido abierto para este servicio"
+  },
+  "Order not found": {
+    "ar": "الطلب غير موجود",
+    "es": "Pedido no encontrado"
+  },
+  "Files cannot be added in the current status": {
+    "ar": "لا يمكن إضافة ملفات في الحالة الحالية",
+    "es": "No se pueden añadir archivos en el estado actual"
+  },
+  "No files uploaded": {
+    "ar": "لم يتم رفع ملفات",
+    "es": "No se subieron archivos"
+  },
+  "Invalid file": {
+    "ar": "ملف غير صالح",
+    "es": "Archivo no válido"
+  },
+  "Order is not awaiting payment": {
+    "ar": "الطلب لا ينتظر الدفع",
+    "es": "El pedido no está esperando el pago"
+  },
+  "Payment not found": {
+    "ar": "الدفعة غير موجودة",
+    "es": "Pago no encontrado"
+  },
+  "Payment provider is not configured": {
+    "ar": "مزود الدفع غير مهيأ",
+    "es": "El proveedor de pago no está configurado"
+  },
+  "Payment verification requires a provider reference": {
+    "ar": "التحقق من الدفع يتطلب مرجع المزود",
+    "es": "La verificación del pago requiere una referencia del proveedor"
+  },
+  "Only the buyer can do this": {
+    "ar": "المشتري فقط يمكنه فعل ذلك",
+    "es": "Solo el comprador puede hacer esto"
+  },
+  "Only the seller can do this": {
+    "ar": "البائع فقط يمكنه فعل ذلك",
+    "es": "Solo el vendedor puede hacer esto"
+  },
+  "Revision limit reached": {
+    "ar": "تم بلوغ حد المراجعات",
+    "es": "Se alcanzó el límite de revisiones"
+  },
+  "Order could not be completed": {
+    "ar": "تعذر إكمال الطلب",
+    "es": "No se pudo completar el pedido"
+  },
+  "Only the buyer can cancel": {
+    "ar": "المشتري فقط يمكنه الإلغاء",
+    "es": "Solo el comprador puede cancelar"
+  },
+  "This order can no longer be cancelled directly": {
+    "ar": "لم يعد بالإمكان إلغاء هذا الطلب مباشرة",
+    "es": "Este pedido ya no se puede cancelar directamente"
+  },
+  "Project payment must be verified before delivery": {
+    "ar": "يجب التحقق من دفع المشروع قبل التسليم",
+    "es": "El pago del proyecto debe verificarse antes de la entrega"
+  },
+  "Proposal cannot be rejected": {
+    "ar": "لا يمكن رفض العرض",
+    "es": "La propuesta no se puede rechazar"
+  },
+  "Project could not be cancelled": {
+    "ar": "تعذر إلغاء المشروع",
+    "es": "No se pudo cancelar el proyecto"
+  },
+  "Cancellation recorded. A provider refund is requested and is not completed until the payment provider confirms it.": {
+    "ar": "تم تسجيل الإلغاء. طُلب استرداد من مزود الدفع ولن يكتمل حتى يؤكد المزود ذلك.",
+    "es": "Cancelación registrada. Se solicitó un reembolso al proveedor y no se completa hasta que el proveedor lo confirme."
+  },
+  "Project cancelled.": {
+    "ar": "تم إلغاء المشروع.",
+    "es": "Proyecto cancelado."
+  },
+  "File not found": {
+    "ar": "الملف غير موجود",
+    "es": "Archivo no encontrado"
+  },
+  "Order cannot be started": {
+    "ar": "لا يمكن بدء الطلب",
+    "es": "No se puede iniciar el pedido"
+  },
+  "Order could not be delivered": {
+    "ar": "تعذر تسليم الطلب",
+    "es": "No se pudo entregar el pedido"
+  },
+  "Revision could not be requested": {
+    "ar": "تعذر طلب التعديل",
+    "es": "No se pudo solicitar la revisión"
+  },
+  "Order could not be cancelled": {
+    "ar": "تعذر إلغاء الطلب",
+    "es": "No se pudo cancelar el pedido"
+  },
+  "Dispute could not be opened": {
+    "ar": "تعذر فتح النزاع",
+    "es": "No se pudo abrir la disputa"
+  },
+  "Project could not be delivered": {
+    "ar": "تعذر تسليم المشروع",
+    "es": "No se pudo entregar el proyecto"
+  },
+  "Only the buyer can review": {
+    "ar": "المشتري فقط يمكنه التقييم",
+    "es": "Solo el comprador puede reseñar"
+  },
+  "Reviews are available after completion": {
+    "ar": "التقييمات متاحة بعد الإكمال",
+    "es": "Las reseñas están disponibles después de completar"
+  },
+  "This order already has a review": {
+    "ar": "هذا الطلب لديه تقييم بالفعل",
+    "es": "Este pedido ya tiene una reseña"
+  },
+  "Review not found": {
+    "ar": "التقييم غير موجود",
+    "es": "Reseña no encontrada"
+  },
+  "Project not found": {
+    "ar": "المشروع غير موجود",
+    "es": "Proyecto no encontrado"
+  },
+  "This project can no longer be edited": {
+    "ar": "لم يعد بالإمكان تعديل هذا المشروع",
+    "es": "Este proyecto ya no se puede editar"
+  },
+  "Attachment limit reached": {
+    "ar": "تم بلوغ حد المرفقات",
+    "es": "Se alcanzó el límite de adjuntos"
+  },
+  "You cannot propose on your own project": {
+    "ar": "لا يمكنك تقديم عرض على مشروعك",
+    "es": "No puedes proponer en tu propio proyecto"
+  },
+  "This project is not accepting proposals": {
+    "ar": "هذا المشروع لا يقبل العروض",
+    "es": "Este proyecto no acepta propuestas"
+  },
+  "The proposal deadline has passed": {
+    "ar": "انتهى موعد تقديم العروض",
+    "es": "El plazo de propuestas ha terminado"
+  },
+  "Monthly proposal limit reached for the current plan": {
+    "ar": "تم بلوغ حد العروض الشهرية للخطة الحالية",
+    "es": "Se alcanzó el límite mensual de propuestas del plan actual"
+  },
+  "You already submitted a proposal for this project": {
+    "ar": "لقد قدمت عرضاً لهذا المشروع بالفعل",
+    "es": "Ya enviaste una propuesta para este proyecto"
+  },
+  "Proposal not found": {
+    "ar": "العرض غير موجود",
+    "es": "Propuesta no encontrada"
+  },
+  "Proposal cannot be withdrawn": {
+    "ar": "لا يمكن سحب العرض",
+    "es": "No se puede retirar la propuesta"
+  },
+  "Project was already awarded": {
+    "ar": "تم إسناد المشروع بالفعل",
+    "es": "El proyecto ya fue adjudicado"
+  },
+  "Milestone not found": {
+    "ar": "المرحلة غير موجودة",
+    "es": "Hito no encontrado"
+  },
+  "Milestone is not awaiting payment": {
+    "ar": "المرحلة لا تنتظر الدفع",
+    "es": "El hito no está esperando el pago"
+  },
+  "Project could not be completed": {
+    "ar": "تعذر إكمال المشروع",
+    "es": "No se pudo completar el proyecto"
+  },
+  "This project already has a review": {
+    "ar": "هذا المشروع لديه تقييم بالفعل",
+    "es": "Este proyecto ya tiene una reseña"
+  },
+  "Deliver the project before attaching files": {
+    "ar": "سلّم المشروع قبل إرفاق الملفات",
+    "es": "Entrega el proyecto antes de adjuntar archivos"
+  },
+  "Portfolio title is required": {
+    "ar": "عنوان العمل مطلوب",
+    "es": "El título del portafolio es obligatorio"
+  },
+  "Portfolio link must be an https URL": {
+    "ar": "رابط العمل يجب أن يكون عنوان https",
+    "es": "El enlace del portafolio debe ser una URL https"
+  },
+  "Portfolio limit reached for the current plan": {
+    "ar": "تم بلوغ حد معرض الأعمال للخطة الحالية",
+    "es": "Se alcanzó el límite de portafolio del plan actual"
+  },
+  "Portfolio item not found": {
+    "ar": "عنصر المعرض غير موجود",
+    "es": "Elemento de portafolio no encontrado"
+  },
+  "Profile not found": {
+    "ar": "الملف غير موجود",
+    "es": "Perfil no encontrado"
+  },
+  "Payment amount mismatch": {
+    "ar": "مبلغ الدفع غير مطابق",
+    "es": "El importe del pago no coincide"
+  },
+  "Payment reference mismatch": {
+    "ar": "مرجع الدفع غير مطابق",
+    "es": "La referencia del pago no coincide"
+  },
+  "Payment was refunded": {
+    "ar": "تم رد الدفعة",
+    "es": "El pago fue reembolsado"
+  },
+  "Payment could not be settled": {
+    "ar": "تعذر تسوية الدفعة",
+    "es": "No se pudo liquidar el pago"
+  },
+  "You cannot open this project conversation": {
+    "ar": "لا يمكنك فتح محادثة هذا المشروع",
+    "es": "No puedes abrir esta conversación del proyecto"
+  },
+  "New service order": {
+    "ar": "طلب خدمة جديد",
+    "es": "Nuevo pedido de servicio"
+  },
+  "A buyer started a service order. Payment is still pending.": {
+    "ar": "بدأ مشترٍ طلب خدمة. الدفع ما زال معلقاً.",
+    "es": "Un comprador inició un pedido de servicio. El pago sigue pendiente."
+  },
+  "Order started": {
+    "ar": "بدأ الطلب",
+    "es": "Pedido iniciado"
+  },
+  "The seller started your service order.": {
+    "ar": "بدأ البائع طلب الخدمة الخاص بك.",
+    "es": "El vendedor inició tu pedido de servicio."
+  },
+  "Work delivered": {
+    "ar": "تم تسليم العمل",
+    "es": "Trabajo entregado"
+  },
+  "The seller delivered the service order.": {
+    "ar": "سلّم البائع طلب الخدمة.",
+    "es": "El vendedor entregó el pedido de servicio."
+  },
+  "Order completed": {
+    "ar": "اكتمل الطلب",
+    "es": "Pedido completado"
+  },
+  "The buyer accepted the delivered work.": {
+    "ar": "قبل المشتري العمل المسلّم.",
+    "es": "El comprador aceptó el trabajo entregado."
+  },
+  "New proposal": {
+    "ar": "عرض جديد",
+    "es": "Nueva propuesta"
+  },
+  "A freelancer submitted a proposal for your project.": {
+    "ar": "قدّم مستقل عرضاً لمشروعك.",
+    "es": "Un profesional envió una propuesta para tu proyecto."
+  },
+  "Project awarded": {
+    "ar": "تم إسناد المشروع",
+    "es": "Proyecto adjudicado"
+  },
+  "You were awarded a freelance project.": {
+    "ar": "تم إسناد مشروع عمل حر إليك.",
+    "es": "Se te adjudicó un proyecto freelance."
+  },
+  "Project delivered": {
+    "ar": "تم تسليم المشروع",
+    "es": "Proyecto entregado"
+  },
+  "The freelancer delivered the project.": {
+    "ar": "سلّم المستقل المشروع.",
+    "es": "El profesional entregó el proyecto."
+  },
+  "Service order paid": {
+    "ar": "تم دفع طلب الخدمة",
+    "es": "Pedido de servicio pagado"
+  },
+  "A service order was paid and is ready to start.": {
+    "ar": "تم دفع طلب خدمة وهو جاهز للبدء.",
+    "es": "Un pedido de servicio fue pagado y está listo para comenzar."
+  },
+  "Project payment recorded": {
+    "ar": "تم تسجيل دفعة المشروع",
+    "es": "Pago del proyecto registrado"
+  },
+  "A project milestone payment was verified.": {
+    "ar": "تم التحقق من دفعة مرحلة المشروع.",
+    "es": "Se verificó un pago de hito del proyecto."
   }
 } as MessageCatalog;
 

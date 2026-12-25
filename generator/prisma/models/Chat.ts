@@ -31,6 +31,8 @@ export type ChatAvgAggregateOutputType = {
   buyerId: number | null
   sellerId: number | null
   adId: number | null
+  serviceOrderId: number | null
+  projectId: number | null
 }
 
 export type ChatSumAggregateOutputType = {
@@ -38,6 +40,8 @@ export type ChatSumAggregateOutputType = {
   buyerId: number | null
   sellerId: number | null
   adId: number | null
+  serviceOrderId: number | null
+  projectId: number | null
 }
 
 export type ChatMinAggregateOutputType = {
@@ -45,6 +49,8 @@ export type ChatMinAggregateOutputType = {
   buyerId: number | null
   sellerId: number | null
   adId: number | null
+  serviceOrderId: number | null
+  projectId: number | null
   lastMessage: string | null
   lastMessageAt: Date | null
   createdAt: Date | null
@@ -56,6 +62,8 @@ export type ChatMaxAggregateOutputType = {
   buyerId: number | null
   sellerId: number | null
   adId: number | null
+  serviceOrderId: number | null
+  projectId: number | null
   lastMessage: string | null
   lastMessageAt: Date | null
   createdAt: Date | null
@@ -67,6 +75,8 @@ export type ChatCountAggregateOutputType = {
   buyerId: number
   sellerId: number
   adId: number
+  serviceOrderId: number
+  projectId: number
   lastMessage: number
   lastMessageAt: number
   createdAt: number
@@ -80,6 +90,8 @@ export type ChatAvgAggregateInputType = {
   buyerId?: true
   sellerId?: true
   adId?: true
+  serviceOrderId?: true
+  projectId?: true
 }
 
 export type ChatSumAggregateInputType = {
@@ -87,6 +99,8 @@ export type ChatSumAggregateInputType = {
   buyerId?: true
   sellerId?: true
   adId?: true
+  serviceOrderId?: true
+  projectId?: true
 }
 
 export type ChatMinAggregateInputType = {
@@ -94,6 +108,8 @@ export type ChatMinAggregateInputType = {
   buyerId?: true
   sellerId?: true
   adId?: true
+  serviceOrderId?: true
+  projectId?: true
   lastMessage?: true
   lastMessageAt?: true
   createdAt?: true
@@ -105,6 +121,8 @@ export type ChatMaxAggregateInputType = {
   buyerId?: true
   sellerId?: true
   adId?: true
+  serviceOrderId?: true
+  projectId?: true
   lastMessage?: true
   lastMessageAt?: true
   createdAt?: true
@@ -116,6 +134,8 @@ export type ChatCountAggregateInputType = {
   buyerId?: true
   sellerId?: true
   adId?: true
+  serviceOrderId?: true
+  projectId?: true
   lastMessage?: true
   lastMessageAt?: true
   createdAt?: true
@@ -214,6 +234,8 @@ export type ChatGroupByOutputType = {
   buyerId: number
   sellerId: number
   adId: number | null
+  serviceOrderId: number | null
+  projectId: number | null
   lastMessage: string | null
   lastMessageAt: Date
   createdAt: Date
@@ -248,6 +270,8 @@ export type ChatWhereInput = {
   buyerId?: Prisma.IntFilter<"Chat"> | number
   sellerId?: Prisma.IntFilter<"Chat"> | number
   adId?: Prisma.IntNullableFilter<"Chat"> | number | null
+  serviceOrderId?: Prisma.IntNullableFilter<"Chat"> | number | null
+  projectId?: Prisma.IntNullableFilter<"Chat"> | number | null
   lastMessage?: Prisma.StringNullableFilter<"Chat"> | string | null
   lastMessageAt?: Prisma.DateTimeFilter<"Chat"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Chat"> | Date | string
@@ -255,6 +279,8 @@ export type ChatWhereInput = {
   buyer?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
   seller?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
   ad?: Prisma.XOR<Prisma.AdsNullableScalarRelationFilter, Prisma.AdsWhereInput> | null
+  serviceOrder?: Prisma.XOR<Prisma.ServiceOrderNullableScalarRelationFilter, Prisma.ServiceOrderWhereInput> | null
+  project?: Prisma.XOR<Prisma.FreelanceProjectNullableScalarRelationFilter, Prisma.FreelanceProjectWhereInput> | null
   messages?: Prisma.ChatMessageListRelationFilter
 }
 
@@ -263,6 +289,8 @@ export type ChatOrderByWithRelationInput = {
   buyerId?: Prisma.SortOrder
   sellerId?: Prisma.SortOrder
   adId?: Prisma.SortOrderInput | Prisma.SortOrder
+  serviceOrderId?: Prisma.SortOrderInput | Prisma.SortOrder
+  projectId?: Prisma.SortOrderInput | Prisma.SortOrder
   lastMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   lastMessageAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -270,6 +298,8 @@ export type ChatOrderByWithRelationInput = {
   buyer?: Prisma.UsersOrderByWithRelationInput
   seller?: Prisma.UsersOrderByWithRelationInput
   ad?: Prisma.AdsOrderByWithRelationInput
+  serviceOrder?: Prisma.ServiceOrderOrderByWithRelationInput
+  project?: Prisma.FreelanceProjectOrderByWithRelationInput
   messages?: Prisma.ChatMessageOrderByRelationAggregateInput
 }
 
@@ -281,6 +311,8 @@ export type ChatWhereUniqueInput = Prisma.AtLeast<{
   buyerId?: Prisma.IntFilter<"Chat"> | number
   sellerId?: Prisma.IntFilter<"Chat"> | number
   adId?: Prisma.IntNullableFilter<"Chat"> | number | null
+  serviceOrderId?: Prisma.IntNullableFilter<"Chat"> | number | null
+  projectId?: Prisma.IntNullableFilter<"Chat"> | number | null
   lastMessage?: Prisma.StringNullableFilter<"Chat"> | string | null
   lastMessageAt?: Prisma.DateTimeFilter<"Chat"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Chat"> | Date | string
@@ -288,6 +320,8 @@ export type ChatWhereUniqueInput = Prisma.AtLeast<{
   buyer?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
   seller?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
   ad?: Prisma.XOR<Prisma.AdsNullableScalarRelationFilter, Prisma.AdsWhereInput> | null
+  serviceOrder?: Prisma.XOR<Prisma.ServiceOrderNullableScalarRelationFilter, Prisma.ServiceOrderWhereInput> | null
+  project?: Prisma.XOR<Prisma.FreelanceProjectNullableScalarRelationFilter, Prisma.FreelanceProjectWhereInput> | null
   messages?: Prisma.ChatMessageListRelationFilter
 }, "id">
 
@@ -296,6 +330,8 @@ export type ChatOrderByWithAggregationInput = {
   buyerId?: Prisma.SortOrder
   sellerId?: Prisma.SortOrder
   adId?: Prisma.SortOrderInput | Prisma.SortOrder
+  serviceOrderId?: Prisma.SortOrderInput | Prisma.SortOrder
+  projectId?: Prisma.SortOrderInput | Prisma.SortOrder
   lastMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   lastMessageAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -315,6 +351,8 @@ export type ChatScalarWhereWithAggregatesInput = {
   buyerId?: Prisma.IntWithAggregatesFilter<"Chat"> | number
   sellerId?: Prisma.IntWithAggregatesFilter<"Chat"> | number
   adId?: Prisma.IntNullableWithAggregatesFilter<"Chat"> | number | null
+  serviceOrderId?: Prisma.IntNullableWithAggregatesFilter<"Chat"> | number | null
+  projectId?: Prisma.IntNullableWithAggregatesFilter<"Chat"> | number | null
   lastMessage?: Prisma.StringNullableWithAggregatesFilter<"Chat"> | string | null
   lastMessageAt?: Prisma.DateTimeWithAggregatesFilter<"Chat"> | Date | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Chat"> | Date | string
@@ -329,6 +367,8 @@ export type ChatCreateInput = {
   buyer: Prisma.UsersCreateNestedOneWithoutChatsAsBuyerInput
   seller: Prisma.UsersCreateNestedOneWithoutChatsAsSellerInput
   ad?: Prisma.AdsCreateNestedOneWithoutChatsInput
+  serviceOrder?: Prisma.ServiceOrderCreateNestedOneWithoutChatsInput
+  project?: Prisma.FreelanceProjectCreateNestedOneWithoutChatsInput
   messages?: Prisma.ChatMessageCreateNestedManyWithoutChatInput
 }
 
@@ -337,6 +377,8 @@ export type ChatUncheckedCreateInput = {
   buyerId: number
   sellerId: number
   adId?: number | null
+  serviceOrderId?: number | null
+  projectId?: number | null
   lastMessage?: string | null
   lastMessageAt?: Date | string
   createdAt?: Date | string
@@ -352,6 +394,8 @@ export type ChatUpdateInput = {
   buyer?: Prisma.UsersUpdateOneRequiredWithoutChatsAsBuyerNestedInput
   seller?: Prisma.UsersUpdateOneRequiredWithoutChatsAsSellerNestedInput
   ad?: Prisma.AdsUpdateOneWithoutChatsNestedInput
+  serviceOrder?: Prisma.ServiceOrderUpdateOneWithoutChatsNestedInput
+  project?: Prisma.FreelanceProjectUpdateOneWithoutChatsNestedInput
   messages?: Prisma.ChatMessageUpdateManyWithoutChatNestedInput
 }
 
@@ -360,6 +404,8 @@ export type ChatUncheckedUpdateInput = {
   buyerId?: Prisma.IntFieldUpdateOperationsInput | number
   sellerId?: Prisma.IntFieldUpdateOperationsInput | number
   adId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  serviceOrderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  projectId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lastMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -372,6 +418,8 @@ export type ChatCreateManyInput = {
   buyerId: number
   sellerId: number
   adId?: number | null
+  serviceOrderId?: number | null
+  projectId?: number | null
   lastMessage?: string | null
   lastMessageAt?: Date | string
   createdAt?: Date | string
@@ -390,6 +438,8 @@ export type ChatUncheckedUpdateManyInput = {
   buyerId?: Prisma.IntFieldUpdateOperationsInput | number
   sellerId?: Prisma.IntFieldUpdateOperationsInput | number
   adId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  serviceOrderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  projectId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lastMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -411,6 +461,8 @@ export type ChatCountOrderByAggregateInput = {
   buyerId?: Prisma.SortOrder
   sellerId?: Prisma.SortOrder
   adId?: Prisma.SortOrder
+  serviceOrderId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
   lastMessage?: Prisma.SortOrder
   lastMessageAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -422,6 +474,8 @@ export type ChatAvgOrderByAggregateInput = {
   buyerId?: Prisma.SortOrder
   sellerId?: Prisma.SortOrder
   adId?: Prisma.SortOrder
+  serviceOrderId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
 }
 
 export type ChatMaxOrderByAggregateInput = {
@@ -429,6 +483,8 @@ export type ChatMaxOrderByAggregateInput = {
   buyerId?: Prisma.SortOrder
   sellerId?: Prisma.SortOrder
   adId?: Prisma.SortOrder
+  serviceOrderId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
   lastMessage?: Prisma.SortOrder
   lastMessageAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -440,6 +496,8 @@ export type ChatMinOrderByAggregateInput = {
   buyerId?: Prisma.SortOrder
   sellerId?: Prisma.SortOrder
   adId?: Prisma.SortOrder
+  serviceOrderId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
   lastMessage?: Prisma.SortOrder
   lastMessageAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -451,6 +509,8 @@ export type ChatSumOrderByAggregateInput = {
   buyerId?: Prisma.SortOrder
   sellerId?: Prisma.SortOrder
   adId?: Prisma.SortOrder
+  serviceOrderId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
 }
 
 export type ChatScalarRelationFilter = {
@@ -598,6 +658,90 @@ export type ChatUpdateOneRequiredWithoutMessagesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ChatUpdateToOneWithWhereWithoutMessagesInput, Prisma.ChatUpdateWithoutMessagesInput>, Prisma.ChatUncheckedUpdateWithoutMessagesInput>
 }
 
+export type ChatCreateNestedManyWithoutServiceOrderInput = {
+  create?: Prisma.XOR<Prisma.ChatCreateWithoutServiceOrderInput, Prisma.ChatUncheckedCreateWithoutServiceOrderInput> | Prisma.ChatCreateWithoutServiceOrderInput[] | Prisma.ChatUncheckedCreateWithoutServiceOrderInput[]
+  connectOrCreate?: Prisma.ChatCreateOrConnectWithoutServiceOrderInput | Prisma.ChatCreateOrConnectWithoutServiceOrderInput[]
+  createMany?: Prisma.ChatCreateManyServiceOrderInputEnvelope
+  connect?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+}
+
+export type ChatUncheckedCreateNestedManyWithoutServiceOrderInput = {
+  create?: Prisma.XOR<Prisma.ChatCreateWithoutServiceOrderInput, Prisma.ChatUncheckedCreateWithoutServiceOrderInput> | Prisma.ChatCreateWithoutServiceOrderInput[] | Prisma.ChatUncheckedCreateWithoutServiceOrderInput[]
+  connectOrCreate?: Prisma.ChatCreateOrConnectWithoutServiceOrderInput | Prisma.ChatCreateOrConnectWithoutServiceOrderInput[]
+  createMany?: Prisma.ChatCreateManyServiceOrderInputEnvelope
+  connect?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+}
+
+export type ChatUpdateManyWithoutServiceOrderNestedInput = {
+  create?: Prisma.XOR<Prisma.ChatCreateWithoutServiceOrderInput, Prisma.ChatUncheckedCreateWithoutServiceOrderInput> | Prisma.ChatCreateWithoutServiceOrderInput[] | Prisma.ChatUncheckedCreateWithoutServiceOrderInput[]
+  connectOrCreate?: Prisma.ChatCreateOrConnectWithoutServiceOrderInput | Prisma.ChatCreateOrConnectWithoutServiceOrderInput[]
+  upsert?: Prisma.ChatUpsertWithWhereUniqueWithoutServiceOrderInput | Prisma.ChatUpsertWithWhereUniqueWithoutServiceOrderInput[]
+  createMany?: Prisma.ChatCreateManyServiceOrderInputEnvelope
+  set?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+  disconnect?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+  delete?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+  connect?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+  update?: Prisma.ChatUpdateWithWhereUniqueWithoutServiceOrderInput | Prisma.ChatUpdateWithWhereUniqueWithoutServiceOrderInput[]
+  updateMany?: Prisma.ChatUpdateManyWithWhereWithoutServiceOrderInput | Prisma.ChatUpdateManyWithWhereWithoutServiceOrderInput[]
+  deleteMany?: Prisma.ChatScalarWhereInput | Prisma.ChatScalarWhereInput[]
+}
+
+export type ChatUncheckedUpdateManyWithoutServiceOrderNestedInput = {
+  create?: Prisma.XOR<Prisma.ChatCreateWithoutServiceOrderInput, Prisma.ChatUncheckedCreateWithoutServiceOrderInput> | Prisma.ChatCreateWithoutServiceOrderInput[] | Prisma.ChatUncheckedCreateWithoutServiceOrderInput[]
+  connectOrCreate?: Prisma.ChatCreateOrConnectWithoutServiceOrderInput | Prisma.ChatCreateOrConnectWithoutServiceOrderInput[]
+  upsert?: Prisma.ChatUpsertWithWhereUniqueWithoutServiceOrderInput | Prisma.ChatUpsertWithWhereUniqueWithoutServiceOrderInput[]
+  createMany?: Prisma.ChatCreateManyServiceOrderInputEnvelope
+  set?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+  disconnect?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+  delete?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+  connect?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+  update?: Prisma.ChatUpdateWithWhereUniqueWithoutServiceOrderInput | Prisma.ChatUpdateWithWhereUniqueWithoutServiceOrderInput[]
+  updateMany?: Prisma.ChatUpdateManyWithWhereWithoutServiceOrderInput | Prisma.ChatUpdateManyWithWhereWithoutServiceOrderInput[]
+  deleteMany?: Prisma.ChatScalarWhereInput | Prisma.ChatScalarWhereInput[]
+}
+
+export type ChatCreateNestedManyWithoutProjectInput = {
+  create?: Prisma.XOR<Prisma.ChatCreateWithoutProjectInput, Prisma.ChatUncheckedCreateWithoutProjectInput> | Prisma.ChatCreateWithoutProjectInput[] | Prisma.ChatUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.ChatCreateOrConnectWithoutProjectInput | Prisma.ChatCreateOrConnectWithoutProjectInput[]
+  createMany?: Prisma.ChatCreateManyProjectInputEnvelope
+  connect?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+}
+
+export type ChatUncheckedCreateNestedManyWithoutProjectInput = {
+  create?: Prisma.XOR<Prisma.ChatCreateWithoutProjectInput, Prisma.ChatUncheckedCreateWithoutProjectInput> | Prisma.ChatCreateWithoutProjectInput[] | Prisma.ChatUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.ChatCreateOrConnectWithoutProjectInput | Prisma.ChatCreateOrConnectWithoutProjectInput[]
+  createMany?: Prisma.ChatCreateManyProjectInputEnvelope
+  connect?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+}
+
+export type ChatUpdateManyWithoutProjectNestedInput = {
+  create?: Prisma.XOR<Prisma.ChatCreateWithoutProjectInput, Prisma.ChatUncheckedCreateWithoutProjectInput> | Prisma.ChatCreateWithoutProjectInput[] | Prisma.ChatUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.ChatCreateOrConnectWithoutProjectInput | Prisma.ChatCreateOrConnectWithoutProjectInput[]
+  upsert?: Prisma.ChatUpsertWithWhereUniqueWithoutProjectInput | Prisma.ChatUpsertWithWhereUniqueWithoutProjectInput[]
+  createMany?: Prisma.ChatCreateManyProjectInputEnvelope
+  set?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+  disconnect?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+  delete?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+  connect?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+  update?: Prisma.ChatUpdateWithWhereUniqueWithoutProjectInput | Prisma.ChatUpdateWithWhereUniqueWithoutProjectInput[]
+  updateMany?: Prisma.ChatUpdateManyWithWhereWithoutProjectInput | Prisma.ChatUpdateManyWithWhereWithoutProjectInput[]
+  deleteMany?: Prisma.ChatScalarWhereInput | Prisma.ChatScalarWhereInput[]
+}
+
+export type ChatUncheckedUpdateManyWithoutProjectNestedInput = {
+  create?: Prisma.XOR<Prisma.ChatCreateWithoutProjectInput, Prisma.ChatUncheckedCreateWithoutProjectInput> | Prisma.ChatCreateWithoutProjectInput[] | Prisma.ChatUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.ChatCreateOrConnectWithoutProjectInput | Prisma.ChatCreateOrConnectWithoutProjectInput[]
+  upsert?: Prisma.ChatUpsertWithWhereUniqueWithoutProjectInput | Prisma.ChatUpsertWithWhereUniqueWithoutProjectInput[]
+  createMany?: Prisma.ChatCreateManyProjectInputEnvelope
+  set?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+  disconnect?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+  delete?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+  connect?: Prisma.ChatWhereUniqueInput | Prisma.ChatWhereUniqueInput[]
+  update?: Prisma.ChatUpdateWithWhereUniqueWithoutProjectInput | Prisma.ChatUpdateWithWhereUniqueWithoutProjectInput[]
+  updateMany?: Prisma.ChatUpdateManyWithWhereWithoutProjectInput | Prisma.ChatUpdateManyWithWhereWithoutProjectInput[]
+  deleteMany?: Prisma.ChatScalarWhereInput | Prisma.ChatScalarWhereInput[]
+}
+
 export type ChatCreateWithoutBuyerInput = {
   lastMessage?: string | null
   lastMessageAt?: Date | string
@@ -605,6 +749,8 @@ export type ChatCreateWithoutBuyerInput = {
   updatedAt?: Date | string
   seller: Prisma.UsersCreateNestedOneWithoutChatsAsSellerInput
   ad?: Prisma.AdsCreateNestedOneWithoutChatsInput
+  serviceOrder?: Prisma.ServiceOrderCreateNestedOneWithoutChatsInput
+  project?: Prisma.FreelanceProjectCreateNestedOneWithoutChatsInput
   messages?: Prisma.ChatMessageCreateNestedManyWithoutChatInput
 }
 
@@ -612,6 +758,8 @@ export type ChatUncheckedCreateWithoutBuyerInput = {
   id?: number
   sellerId: number
   adId?: number | null
+  serviceOrderId?: number | null
+  projectId?: number | null
   lastMessage?: string | null
   lastMessageAt?: Date | string
   createdAt?: Date | string
@@ -636,6 +784,8 @@ export type ChatCreateWithoutSellerInput = {
   updatedAt?: Date | string
   buyer: Prisma.UsersCreateNestedOneWithoutChatsAsBuyerInput
   ad?: Prisma.AdsCreateNestedOneWithoutChatsInput
+  serviceOrder?: Prisma.ServiceOrderCreateNestedOneWithoutChatsInput
+  project?: Prisma.FreelanceProjectCreateNestedOneWithoutChatsInput
   messages?: Prisma.ChatMessageCreateNestedManyWithoutChatInput
 }
 
@@ -643,6 +793,8 @@ export type ChatUncheckedCreateWithoutSellerInput = {
   id?: number
   buyerId: number
   adId?: number | null
+  serviceOrderId?: number | null
+  projectId?: number | null
   lastMessage?: string | null
   lastMessageAt?: Date | string
   createdAt?: Date | string
@@ -684,6 +836,8 @@ export type ChatScalarWhereInput = {
   buyerId?: Prisma.IntFilter<"Chat"> | number
   sellerId?: Prisma.IntFilter<"Chat"> | number
   adId?: Prisma.IntNullableFilter<"Chat"> | number | null
+  serviceOrderId?: Prisma.IntNullableFilter<"Chat"> | number | null
+  projectId?: Prisma.IntNullableFilter<"Chat"> | number | null
   lastMessage?: Prisma.StringNullableFilter<"Chat"> | string | null
   lastMessageAt?: Prisma.DateTimeFilter<"Chat"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Chat"> | Date | string
@@ -713,6 +867,8 @@ export type ChatCreateWithoutAdInput = {
   updatedAt?: Date | string
   buyer: Prisma.UsersCreateNestedOneWithoutChatsAsBuyerInput
   seller: Prisma.UsersCreateNestedOneWithoutChatsAsSellerInput
+  serviceOrder?: Prisma.ServiceOrderCreateNestedOneWithoutChatsInput
+  project?: Prisma.FreelanceProjectCreateNestedOneWithoutChatsInput
   messages?: Prisma.ChatMessageCreateNestedManyWithoutChatInput
 }
 
@@ -720,6 +876,8 @@ export type ChatUncheckedCreateWithoutAdInput = {
   id?: number
   buyerId: number
   sellerId: number
+  serviceOrderId?: number | null
+  projectId?: number | null
   lastMessage?: string | null
   lastMessageAt?: Date | string
   createdAt?: Date | string
@@ -761,6 +919,8 @@ export type ChatCreateWithoutMessagesInput = {
   buyer: Prisma.UsersCreateNestedOneWithoutChatsAsBuyerInput
   seller: Prisma.UsersCreateNestedOneWithoutChatsAsSellerInput
   ad?: Prisma.AdsCreateNestedOneWithoutChatsInput
+  serviceOrder?: Prisma.ServiceOrderCreateNestedOneWithoutChatsInput
+  project?: Prisma.FreelanceProjectCreateNestedOneWithoutChatsInput
 }
 
 export type ChatUncheckedCreateWithoutMessagesInput = {
@@ -768,6 +928,8 @@ export type ChatUncheckedCreateWithoutMessagesInput = {
   buyerId: number
   sellerId: number
   adId?: number | null
+  serviceOrderId?: number | null
+  projectId?: number | null
   lastMessage?: string | null
   lastMessageAt?: Date | string
   createdAt?: Date | string
@@ -798,6 +960,8 @@ export type ChatUpdateWithoutMessagesInput = {
   buyer?: Prisma.UsersUpdateOneRequiredWithoutChatsAsBuyerNestedInput
   seller?: Prisma.UsersUpdateOneRequiredWithoutChatsAsSellerNestedInput
   ad?: Prisma.AdsUpdateOneWithoutChatsNestedInput
+  serviceOrder?: Prisma.ServiceOrderUpdateOneWithoutChatsNestedInput
+  project?: Prisma.FreelanceProjectUpdateOneWithoutChatsNestedInput
 }
 
 export type ChatUncheckedUpdateWithoutMessagesInput = {
@@ -805,16 +969,122 @@ export type ChatUncheckedUpdateWithoutMessagesInput = {
   buyerId?: Prisma.IntFieldUpdateOperationsInput | number
   sellerId?: Prisma.IntFieldUpdateOperationsInput | number
   adId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  serviceOrderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  projectId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lastMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type ChatCreateWithoutServiceOrderInput = {
+  lastMessage?: string | null
+  lastMessageAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  buyer: Prisma.UsersCreateNestedOneWithoutChatsAsBuyerInput
+  seller: Prisma.UsersCreateNestedOneWithoutChatsAsSellerInput
+  ad?: Prisma.AdsCreateNestedOneWithoutChatsInput
+  project?: Prisma.FreelanceProjectCreateNestedOneWithoutChatsInput
+  messages?: Prisma.ChatMessageCreateNestedManyWithoutChatInput
+}
+
+export type ChatUncheckedCreateWithoutServiceOrderInput = {
+  id?: number
+  buyerId: number
+  sellerId: number
+  adId?: number | null
+  projectId?: number | null
+  lastMessage?: string | null
+  lastMessageAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutChatInput
+}
+
+export type ChatCreateOrConnectWithoutServiceOrderInput = {
+  where: Prisma.ChatWhereUniqueInput
+  create: Prisma.XOR<Prisma.ChatCreateWithoutServiceOrderInput, Prisma.ChatUncheckedCreateWithoutServiceOrderInput>
+}
+
+export type ChatCreateManyServiceOrderInputEnvelope = {
+  data: Prisma.ChatCreateManyServiceOrderInput | Prisma.ChatCreateManyServiceOrderInput[]
+  skipDuplicates?: boolean
+}
+
+export type ChatUpsertWithWhereUniqueWithoutServiceOrderInput = {
+  where: Prisma.ChatWhereUniqueInput
+  update: Prisma.XOR<Prisma.ChatUpdateWithoutServiceOrderInput, Prisma.ChatUncheckedUpdateWithoutServiceOrderInput>
+  create: Prisma.XOR<Prisma.ChatCreateWithoutServiceOrderInput, Prisma.ChatUncheckedCreateWithoutServiceOrderInput>
+}
+
+export type ChatUpdateWithWhereUniqueWithoutServiceOrderInput = {
+  where: Prisma.ChatWhereUniqueInput
+  data: Prisma.XOR<Prisma.ChatUpdateWithoutServiceOrderInput, Prisma.ChatUncheckedUpdateWithoutServiceOrderInput>
+}
+
+export type ChatUpdateManyWithWhereWithoutServiceOrderInput = {
+  where: Prisma.ChatScalarWhereInput
+  data: Prisma.XOR<Prisma.ChatUpdateManyMutationInput, Prisma.ChatUncheckedUpdateManyWithoutServiceOrderInput>
+}
+
+export type ChatCreateWithoutProjectInput = {
+  lastMessage?: string | null
+  lastMessageAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  buyer: Prisma.UsersCreateNestedOneWithoutChatsAsBuyerInput
+  seller: Prisma.UsersCreateNestedOneWithoutChatsAsSellerInput
+  ad?: Prisma.AdsCreateNestedOneWithoutChatsInput
+  serviceOrder?: Prisma.ServiceOrderCreateNestedOneWithoutChatsInput
+  messages?: Prisma.ChatMessageCreateNestedManyWithoutChatInput
+}
+
+export type ChatUncheckedCreateWithoutProjectInput = {
+  id?: number
+  buyerId: number
+  sellerId: number
+  adId?: number | null
+  serviceOrderId?: number | null
+  lastMessage?: string | null
+  lastMessageAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutChatInput
+}
+
+export type ChatCreateOrConnectWithoutProjectInput = {
+  where: Prisma.ChatWhereUniqueInput
+  create: Prisma.XOR<Prisma.ChatCreateWithoutProjectInput, Prisma.ChatUncheckedCreateWithoutProjectInput>
+}
+
+export type ChatCreateManyProjectInputEnvelope = {
+  data: Prisma.ChatCreateManyProjectInput | Prisma.ChatCreateManyProjectInput[]
+  skipDuplicates?: boolean
+}
+
+export type ChatUpsertWithWhereUniqueWithoutProjectInput = {
+  where: Prisma.ChatWhereUniqueInput
+  update: Prisma.XOR<Prisma.ChatUpdateWithoutProjectInput, Prisma.ChatUncheckedUpdateWithoutProjectInput>
+  create: Prisma.XOR<Prisma.ChatCreateWithoutProjectInput, Prisma.ChatUncheckedCreateWithoutProjectInput>
+}
+
+export type ChatUpdateWithWhereUniqueWithoutProjectInput = {
+  where: Prisma.ChatWhereUniqueInput
+  data: Prisma.XOR<Prisma.ChatUpdateWithoutProjectInput, Prisma.ChatUncheckedUpdateWithoutProjectInput>
+}
+
+export type ChatUpdateManyWithWhereWithoutProjectInput = {
+  where: Prisma.ChatScalarWhereInput
+  data: Prisma.XOR<Prisma.ChatUpdateManyMutationInput, Prisma.ChatUncheckedUpdateManyWithoutProjectInput>
+}
+
 export type ChatCreateManyBuyerInput = {
   id?: number
   sellerId: number
   adId?: number | null
+  serviceOrderId?: number | null
+  projectId?: number | null
   lastMessage?: string | null
   lastMessageAt?: Date | string
   createdAt?: Date | string
@@ -825,6 +1095,8 @@ export type ChatCreateManySellerInput = {
   id?: number
   buyerId: number
   adId?: number | null
+  serviceOrderId?: number | null
+  projectId?: number | null
   lastMessage?: string | null
   lastMessageAt?: Date | string
   createdAt?: Date | string
@@ -838,6 +1110,8 @@ export type ChatUpdateWithoutBuyerInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   seller?: Prisma.UsersUpdateOneRequiredWithoutChatsAsSellerNestedInput
   ad?: Prisma.AdsUpdateOneWithoutChatsNestedInput
+  serviceOrder?: Prisma.ServiceOrderUpdateOneWithoutChatsNestedInput
+  project?: Prisma.FreelanceProjectUpdateOneWithoutChatsNestedInput
   messages?: Prisma.ChatMessageUpdateManyWithoutChatNestedInput
 }
 
@@ -845,6 +1119,8 @@ export type ChatUncheckedUpdateWithoutBuyerInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   sellerId?: Prisma.IntFieldUpdateOperationsInput | number
   adId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  serviceOrderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  projectId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lastMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -856,6 +1132,8 @@ export type ChatUncheckedUpdateManyWithoutBuyerInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   sellerId?: Prisma.IntFieldUpdateOperationsInput | number
   adId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  serviceOrderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  projectId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lastMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -869,6 +1147,8 @@ export type ChatUpdateWithoutSellerInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   buyer?: Prisma.UsersUpdateOneRequiredWithoutChatsAsBuyerNestedInput
   ad?: Prisma.AdsUpdateOneWithoutChatsNestedInput
+  serviceOrder?: Prisma.ServiceOrderUpdateOneWithoutChatsNestedInput
+  project?: Prisma.FreelanceProjectUpdateOneWithoutChatsNestedInput
   messages?: Prisma.ChatMessageUpdateManyWithoutChatNestedInput
 }
 
@@ -876,6 +1156,8 @@ export type ChatUncheckedUpdateWithoutSellerInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   buyerId?: Prisma.IntFieldUpdateOperationsInput | number
   adId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  serviceOrderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  projectId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lastMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -887,6 +1169,8 @@ export type ChatUncheckedUpdateManyWithoutSellerInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   buyerId?: Prisma.IntFieldUpdateOperationsInput | number
   adId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  serviceOrderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  projectId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lastMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -897,6 +1181,8 @@ export type ChatCreateManyAdInput = {
   id?: number
   buyerId: number
   sellerId: number
+  serviceOrderId?: number | null
+  projectId?: number | null
   lastMessage?: string | null
   lastMessageAt?: Date | string
   createdAt?: Date | string
@@ -910,6 +1196,8 @@ export type ChatUpdateWithoutAdInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   buyer?: Prisma.UsersUpdateOneRequiredWithoutChatsAsBuyerNestedInput
   seller?: Prisma.UsersUpdateOneRequiredWithoutChatsAsSellerNestedInput
+  serviceOrder?: Prisma.ServiceOrderUpdateOneWithoutChatsNestedInput
+  project?: Prisma.FreelanceProjectUpdateOneWithoutChatsNestedInput
   messages?: Prisma.ChatMessageUpdateManyWithoutChatNestedInput
 }
 
@@ -917,6 +1205,8 @@ export type ChatUncheckedUpdateWithoutAdInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   buyerId?: Prisma.IntFieldUpdateOperationsInput | number
   sellerId?: Prisma.IntFieldUpdateOperationsInput | number
+  serviceOrderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  projectId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lastMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -928,6 +1218,106 @@ export type ChatUncheckedUpdateManyWithoutAdInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   buyerId?: Prisma.IntFieldUpdateOperationsInput | number
   sellerId?: Prisma.IntFieldUpdateOperationsInput | number
+  serviceOrderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  projectId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ChatCreateManyServiceOrderInput = {
+  id?: number
+  buyerId: number
+  sellerId: number
+  adId?: number | null
+  projectId?: number | null
+  lastMessage?: string | null
+  lastMessageAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ChatUpdateWithoutServiceOrderInput = {
+  lastMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  buyer?: Prisma.UsersUpdateOneRequiredWithoutChatsAsBuyerNestedInput
+  seller?: Prisma.UsersUpdateOneRequiredWithoutChatsAsSellerNestedInput
+  ad?: Prisma.AdsUpdateOneWithoutChatsNestedInput
+  project?: Prisma.FreelanceProjectUpdateOneWithoutChatsNestedInput
+  messages?: Prisma.ChatMessageUpdateManyWithoutChatNestedInput
+}
+
+export type ChatUncheckedUpdateWithoutServiceOrderInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  buyerId?: Prisma.IntFieldUpdateOperationsInput | number
+  sellerId?: Prisma.IntFieldUpdateOperationsInput | number
+  adId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  projectId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messages?: Prisma.ChatMessageUncheckedUpdateManyWithoutChatNestedInput
+}
+
+export type ChatUncheckedUpdateManyWithoutServiceOrderInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  buyerId?: Prisma.IntFieldUpdateOperationsInput | number
+  sellerId?: Prisma.IntFieldUpdateOperationsInput | number
+  adId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  projectId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ChatCreateManyProjectInput = {
+  id?: number
+  buyerId: number
+  sellerId: number
+  adId?: number | null
+  serviceOrderId?: number | null
+  lastMessage?: string | null
+  lastMessageAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ChatUpdateWithoutProjectInput = {
+  lastMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  buyer?: Prisma.UsersUpdateOneRequiredWithoutChatsAsBuyerNestedInput
+  seller?: Prisma.UsersUpdateOneRequiredWithoutChatsAsSellerNestedInput
+  ad?: Prisma.AdsUpdateOneWithoutChatsNestedInput
+  serviceOrder?: Prisma.ServiceOrderUpdateOneWithoutChatsNestedInput
+  messages?: Prisma.ChatMessageUpdateManyWithoutChatNestedInput
+}
+
+export type ChatUncheckedUpdateWithoutProjectInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  buyerId?: Prisma.IntFieldUpdateOperationsInput | number
+  sellerId?: Prisma.IntFieldUpdateOperationsInput | number
+  adId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  serviceOrderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messages?: Prisma.ChatMessageUncheckedUpdateManyWithoutChatNestedInput
+}
+
+export type ChatUncheckedUpdateManyWithoutProjectInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  buyerId?: Prisma.IntFieldUpdateOperationsInput | number
+  sellerId?: Prisma.IntFieldUpdateOperationsInput | number
+  adId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  serviceOrderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lastMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -970,6 +1360,8 @@ export type ChatSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   buyerId?: boolean
   sellerId?: boolean
   adId?: boolean
+  serviceOrderId?: boolean
+  projectId?: boolean
   lastMessage?: boolean
   lastMessageAt?: boolean
   createdAt?: boolean
@@ -977,6 +1369,8 @@ export type ChatSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   buyer?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   seller?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   ad?: boolean | Prisma.Chat$adArgs<ExtArgs>
+  serviceOrder?: boolean | Prisma.Chat$serviceOrderArgs<ExtArgs>
+  project?: boolean | Prisma.Chat$projectArgs<ExtArgs>
   messages?: boolean | Prisma.Chat$messagesArgs<ExtArgs>
   _count?: boolean | Prisma.ChatCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["chat"]>
@@ -986,6 +1380,8 @@ export type ChatSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   buyerId?: boolean
   sellerId?: boolean
   adId?: boolean
+  serviceOrderId?: boolean
+  projectId?: boolean
   lastMessage?: boolean
   lastMessageAt?: boolean
   createdAt?: boolean
@@ -993,6 +1389,8 @@ export type ChatSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   buyer?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   seller?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   ad?: boolean | Prisma.Chat$adArgs<ExtArgs>
+  serviceOrder?: boolean | Prisma.Chat$serviceOrderArgs<ExtArgs>
+  project?: boolean | Prisma.Chat$projectArgs<ExtArgs>
 }, ExtArgs["result"]["chat"]>
 
 export type ChatSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1000,6 +1398,8 @@ export type ChatSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   buyerId?: boolean
   sellerId?: boolean
   adId?: boolean
+  serviceOrderId?: boolean
+  projectId?: boolean
   lastMessage?: boolean
   lastMessageAt?: boolean
   createdAt?: boolean
@@ -1007,6 +1407,8 @@ export type ChatSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   buyer?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   seller?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   ad?: boolean | Prisma.Chat$adArgs<ExtArgs>
+  serviceOrder?: boolean | Prisma.Chat$serviceOrderArgs<ExtArgs>
+  project?: boolean | Prisma.Chat$projectArgs<ExtArgs>
 }, ExtArgs["result"]["chat"]>
 
 export type ChatSelectScalar = {
@@ -1014,17 +1416,21 @@ export type ChatSelectScalar = {
   buyerId?: boolean
   sellerId?: boolean
   adId?: boolean
+  serviceOrderId?: boolean
+  projectId?: boolean
   lastMessage?: boolean
   lastMessageAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ChatOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "buyerId" | "sellerId" | "adId" | "lastMessage" | "lastMessageAt" | "createdAt" | "updatedAt", ExtArgs["result"]["chat"]>
+export type ChatOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "buyerId" | "sellerId" | "adId" | "serviceOrderId" | "projectId" | "lastMessage" | "lastMessageAt" | "createdAt" | "updatedAt", ExtArgs["result"]["chat"]>
 export type ChatInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   buyer?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   seller?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   ad?: boolean | Prisma.Chat$adArgs<ExtArgs>
+  serviceOrder?: boolean | Prisma.Chat$serviceOrderArgs<ExtArgs>
+  project?: boolean | Prisma.Chat$projectArgs<ExtArgs>
   messages?: boolean | Prisma.Chat$messagesArgs<ExtArgs>
   _count?: boolean | Prisma.ChatCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1032,11 +1438,15 @@ export type ChatIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   buyer?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   seller?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   ad?: boolean | Prisma.Chat$adArgs<ExtArgs>
+  serviceOrder?: boolean | Prisma.Chat$serviceOrderArgs<ExtArgs>
+  project?: boolean | Prisma.Chat$projectArgs<ExtArgs>
 }
 export type ChatIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   buyer?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   seller?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   ad?: boolean | Prisma.Chat$adArgs<ExtArgs>
+  serviceOrder?: boolean | Prisma.Chat$serviceOrderArgs<ExtArgs>
+  project?: boolean | Prisma.Chat$projectArgs<ExtArgs>
 }
 
 export type $ChatPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1045,6 +1455,8 @@ export type $ChatPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     buyer: Prisma.$UsersPayload<ExtArgs>
     seller: Prisma.$UsersPayload<ExtArgs>
     ad: Prisma.$AdsPayload<ExtArgs> | null
+    serviceOrder: Prisma.$ServiceOrderPayload<ExtArgs> | null
+    project: Prisma.$FreelanceProjectPayload<ExtArgs> | null
     messages: Prisma.$ChatMessagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1052,6 +1464,8 @@ export type $ChatPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     buyerId: number
     sellerId: number
     adId: number | null
+    serviceOrderId: number | null
+    projectId: number | null
     lastMessage: string | null
     lastMessageAt: Date
     createdAt: Date
@@ -1453,6 +1867,8 @@ export interface Prisma__ChatClient<T, Null = never, ExtArgs extends runtime.Typ
   buyer<T extends Prisma.UsersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UsersDefaultArgs<ExtArgs>>): Prisma.Prisma__UsersClient<runtime.Types.Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   seller<T extends Prisma.UsersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UsersDefaultArgs<ExtArgs>>): Prisma.Prisma__UsersClient<runtime.Types.Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   ad<T extends Prisma.Chat$adArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Chat$adArgs<ExtArgs>>): Prisma.Prisma__AdsClient<runtime.Types.Result.GetResult<Prisma.$AdsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  serviceOrder<T extends Prisma.Chat$serviceOrderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Chat$serviceOrderArgs<ExtArgs>>): Prisma.Prisma__ServiceOrderClient<runtime.Types.Result.GetResult<Prisma.$ServiceOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  project<T extends Prisma.Chat$projectArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Chat$projectArgs<ExtArgs>>): Prisma.Prisma__FreelanceProjectClient<runtime.Types.Result.GetResult<Prisma.$FreelanceProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   messages<T extends Prisma.Chat$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Chat$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1487,6 +1903,8 @@ export interface ChatFieldRefs {
   readonly buyerId: Prisma.FieldRef<"Chat", 'Int'>
   readonly sellerId: Prisma.FieldRef<"Chat", 'Int'>
   readonly adId: Prisma.FieldRef<"Chat", 'Int'>
+  readonly serviceOrderId: Prisma.FieldRef<"Chat", 'Int'>
+  readonly projectId: Prisma.FieldRef<"Chat", 'Int'>
   readonly lastMessage: Prisma.FieldRef<"Chat", 'String'>
   readonly lastMessageAt: Prisma.FieldRef<"Chat", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Chat", 'DateTime'>
@@ -1908,6 +2326,44 @@ export type Chat$adArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
    */
   include?: Prisma.AdsInclude<ExtArgs> | null
   where?: Prisma.AdsWhereInput
+}
+
+/**
+ * Chat.serviceOrder
+ */
+export type Chat$serviceOrderArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ServiceOrder
+   */
+  select?: Prisma.ServiceOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ServiceOrder
+   */
+  omit?: Prisma.ServiceOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServiceOrderInclude<ExtArgs> | null
+  where?: Prisma.ServiceOrderWhereInput
+}
+
+/**
+ * Chat.project
+ */
+export type Chat$projectArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FreelanceProject
+   */
+  select?: Prisma.FreelanceProjectSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FreelanceProject
+   */
+  omit?: Prisma.FreelanceProjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FreelanceProjectInclude<ExtArgs> | null
+  where?: Prisma.FreelanceProjectWhereInput
 }
 
 /**

@@ -18,6 +18,10 @@ import {
   moyasarWebhookSecretConfigured,
   type PaymentMethodId,
 } from "../../lib/payments/index.js";
+import {
+  settleFreelancePaymentFailure,
+  settleFreelancePaymentSuccess,
+} from "../../lib/freelance-payments.js";
 
 const router = Router();
 
@@ -394,6 +398,42 @@ router.post("/payments/webhooks/moyasar/invoice", asyncHandler(async (req, res) 
   if (!gateway.fetchInvoice) throw new HttpError(503, "Invoice verification is unavailable");
   const invoice = await gateway.fetchInvoice(invoicePayload.id);
 
+  const freelancePaymentId = parseSellPointPaymentId(invoice.metadata?.sellpoint_freelance_payment_id)
+    ?? (typeof invoice.description === "string" && invoice.description.includes("sp_freelance:")
+      ? parseSellPointPaymentId(invoice.description.replace(/^.*sp_freelance:(\d+).*$/i, "$1"))
+      : null);
+  if (freelancePaymentId) {
+    const eventId = `moyasar-freelance-invoice:${invoice.id}:${invoice.status}`;
+    const recorded = await recordWebhookEvent({
+      id: eventId,
+      provider: "moyasar",
+      eventType: `freelance_invoice_${invoice.status}`,
+    });
+    if (recorded.duplicate) {
+      res.status(200).json({ message: "Invoice callback already processed" });
+      return;
+    }
+    const paidAttempt = invoice.payments.find((item) => item.status === "paid");
+    if (invoice.status === "paid" && paidAttempt) {
+      await settleFreelancePaymentSuccess({
+        paymentId: freelancePaymentId,
+        providerReference: paidAttempt.id,
+        amountMinor: invoice.amountMinor,
+        currency: invoice.currency,
+      });
+      res.status(200).json({ message: "Freelance invoice payment verified" });
+      return;
+    }
+    if (invoice.status === "failed") {
+      await settleFreelancePaymentFailure({
+        paymentId: freelancePaymentId,
+        providerReference: paidAttempt?.id ?? invoice.id,
+      });
+    }
+    res.status(200).json({ message: "Freelance invoice callback accepted" });
+    return;
+  }
+
   const sellPointPaymentId = parseSellPointPaymentId(invoice.metadata?.sellpoint_payment_id)
     ?? parseSellPointPaymentId(invoice.description);
   if (!sellPointPaymentId) {
@@ -488,6 +528,31 @@ router.post("/payments/webhooks/moyasar", asyncHandler(async (req, res) => {
 
   const gateway = getPaymentGateway("moyasar");
   const remote = await gateway.fetchPayment(providerPaymentId);
+
+  const freelancePaymentId = parseSellPointPaymentId(remote.metadata?.sellpoint_freelance_payment_id)
+    ?? parseSellPointPaymentId(body.data?.metadata?.sellpoint_freelance_payment_id);
+  if (freelancePaymentId) {
+    if (body.type === "payment_paid" || remote.status === "paid") {
+      await settleFreelancePaymentSuccess({
+        paymentId: freelancePaymentId,
+        providerReference: remote.id,
+        amountMinor: remote.amountMinor,
+        currency: remote.currency,
+      });
+      res.status(200).json({ message: "Freelance payment verified from webhook" });
+      return;
+    }
+    if (body.type === "payment_faild" || remote.status === "failed") {
+      await settleFreelancePaymentFailure({
+        paymentId: freelancePaymentId,
+        providerReference: remote.id,
+      });
+      res.status(200).json({ message: "Freelance payment failed from webhook" });
+      return;
+    }
+    res.status(200).json({ message: "Freelance webhook accepted" });
+    return;
+  }
 
   let payment = await prisma.payment.findFirst({
     where: { providerReference: remote.id },

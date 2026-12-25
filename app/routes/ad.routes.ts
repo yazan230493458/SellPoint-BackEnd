@@ -8,7 +8,7 @@ import categoryOptions from "../../data/categoryOptions.js";
 import { asyncHandler, HttpError } from "../../lib/http.js";
 import { assertCurrentAccountConsent } from "../../lib/legal.js";
 import { sha256 } from "../../lib/crypto.js";
-import { adLimit, usersWithFeaturedPlacement } from "../../lib/premium.js";
+import { adLimit, getActiveSubscription, usersWithFeaturedPlacement } from "../../lib/premium.js";
 import { isAdBoostActive } from "../../lib/entitlements.js";
 import { createNotification } from "../../lib/notify.js";
 import { isOwnedAdImage, unlinkOwnedImage, unlinkOwnedImages } from "../../lib/uploads.js";
@@ -131,6 +131,22 @@ const requireUser = (req: { userId?: number; username?: string }) => {
   return { userId: req.userId, username: req.username };
 };
 
+const publicAdFilter = {
+  isDeleted: false,
+  isActive: true,
+  images: { isEmpty: false },
+} as const;
+
+const canManageAd = (
+  ad: { userId: number },
+  viewer?: { userId?: number; role?: string },
+) =>
+  Boolean(
+    viewer?.userId === ad.userId ||
+      viewer?.role === "ADMIN" ||
+      viewer?.role === "OWNER",
+  );
+
 router.post("/create-ad", authMiddleware, adLimit, validate({ body: createAdSchema }), asyncHandler(async (req, res) => {
   const actor = requireUser(req);
   await assertCurrentAccountConsent(actor.userId);
@@ -228,9 +244,8 @@ router.get("/ads/lookup", optionalAuth, asyncHandler(async (req, res) => {
   }
   const ad = await prisma.ads.findFirst({
     where: {
-      isDeleted: false,
-      isActive: true,
-      OR: [{ adName: { equals: name, mode: "insensitive" } }, { username: { equals: name, mode: "insensitive" } }],
+      ...publicAdFilter,
+      adName: { equals: name, mode: "insensitive" },
     },
     orderBy: { createdAt: "desc" },
   });
@@ -258,13 +273,21 @@ router.get("/ads/:id", optionalAuth, asyncHandler(async (req, res) => {
     where: {
       id,
       OR: [
-        { isDeleted: false, isActive: true },
-        ...(req.userId ? [{ userId: req.userId }] : []),
+        publicAdFilter,
+        ...(req.userId ? [{ userId: req.userId, isDeleted: false }] : []),
         ...(req.role === "ADMIN" || req.role === "OWNER" ? [{ id }] : []),
       ],
     },
   });
-  if (!ad || (ad.isDeleted && req.userId !== ad.userId && req.role !== "ADMIN" && req.role !== "OWNER")) {
+  if (
+    !ad ||
+    (ad.isDeleted && req.userId !== ad.userId && req.role !== "ADMIN" && req.role !== "OWNER") ||
+    (!canManageAd(ad, {
+      ...(req.userId !== undefined ? { userId: req.userId } : {}),
+      ...(req.role !== undefined ? { role: req.role } : {}),
+    }) &&
+      (!ad.isActive || ad.images.length === 0))
+  ) {
     throw new HttpError(404, "Ad not found");
   }
   const [reaction, rating] = await Promise.all([
@@ -281,6 +304,36 @@ router.get("/ads/:id", optionalAuth, asyncHandler(async (req, res) => {
       rating,
     },
   });
+}));
+
+const adStatusSchema = z.object({ isActive: z.boolean() });
+
+router.patch("/ads/:id/status", authMiddleware, validate({ body: adStatusSchema }), asyncHandler(async (req, res) => {
+  const actor = requireUser(req);
+  const id = Number(req.params.id);
+  if (!Number.isSafeInteger(id) || id <= 0) throw new HttpError(400, "Invalid ad ID");
+  const body = req.input?.body as z.infer<typeof adStatusSchema>;
+  const existing = await prisma.ads.findFirst({
+    where: { id, userId: actor.userId, isDeleted: false },
+  });
+  if (!existing) throw new HttpError(404, "Ad not found");
+  if (body.isActive && !existing.isActive) {
+    const subscription = await getActiveSubscription(actor.userId);
+    const limit = subscription?.plan.adLimit ?? 15;
+    if (limit >= 0) {
+      const activeCount = await prisma.ads.count({
+        where: { userId: actor.userId, isDeleted: false, isActive: true },
+      });
+      if (activeCount >= limit) {
+        throw new HttpError(403, "You have reached the maximum number of ads.");
+      }
+    }
+  }
+  const ad = await prisma.ads.update({
+    where: { id: existing.id },
+    data: { isActive: body.isActive },
+  });
+  res.status(200).json({ message: "Ad status updated", ad: await presentAd(ad, true) });
 }));
 
 const mainImageSchema = z.object({ mainImageIndex: z.number().int().min(0) });

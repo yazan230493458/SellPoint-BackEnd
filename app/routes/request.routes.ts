@@ -385,10 +385,36 @@ router.delete(
     });
     if (!existing) throw new HttpError(404, "Request not found");
 
-    await prisma.marketplaceRequest.update({
-      where: { id: existing.id },
-      data: { isDeleted: true, status: existing.status === "OPEN" ? "CANCELLED" : existing.status },
+    const pendingOffers = await prisma.requestOffer.findMany({
+      where: { requestId: existing.id, status: "PENDING" },
+      select: { id: true, sellerId: true },
     });
+
+    await prisma.$transaction(async (tx) => {
+      const updated = await tx.marketplaceRequest.updateMany({
+        where: { id: existing.id, userId: actor.userId, isDeleted: false },
+        data: { isDeleted: true, status: existing.status === "OPEN" ? "CANCELLED" : existing.status },
+      });
+      if (updated.count !== 1) throw new HttpError(404, "Request not found");
+      await tx.requestOffer.updateMany({
+        where: { requestId: existing.id, status: "PENDING" },
+        data: { status: "REJECTED" },
+      });
+    });
+
+    await Promise.all(
+      pendingOffers.map((offer) =>
+        createNotification({
+          userId: offer.sellerId,
+          title: "Request closed",
+          message: `The request "${existing.title}" was cancelled.`,
+          type: "WARNING",
+          channel: "offersChannel",
+          href: `/requests/${existing.id}`,
+          dedupeKey: `request-deleted:${existing.id}:${offer.id}`,
+        }),
+      ),
+    );
 
     for (const attachment of existing.attachments) {
       await unlinkOwnedRequestImage(attachment.url, actor.username, existing.id);
@@ -438,11 +464,14 @@ router.patch(
         createNotification({
           userId: offer.sellerId,
           title: "Request closed",
-          message: `The request "${existing.title}" was closed.`,
+          message:
+            body.status === "CANCELLED"
+              ? `The request "${existing.title}" was cancelled.`
+              : `The request "${existing.title}" was closed.`,
           type: "WARNING",
           channel: "offersChannel",
           href: `/requests/${existing.id}`,
-          dedupeKey: `request-closed:${existing.id}:${offer.id}`,
+          dedupeKey: `request-${body.status === "CANCELLED" ? "cancelled" : "closed"}:${existing.id}:${offer.id}`,
         }),
       ),
     );

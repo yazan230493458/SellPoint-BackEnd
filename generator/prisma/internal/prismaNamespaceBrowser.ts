@@ -90,7 +90,30 @@ export const ModelName = {
   PlatformSetting: 'PlatformSetting',
   ContactMessage: 'ContactMessage',
   LegalDocument: 'LegalDocument',
-  ConsentRecord: 'ConsentRecord'
+  ConsentRecord: 'ConsentRecord',
+  FreelanceCategory: 'FreelanceCategory',
+  FreelancerProfile: 'FreelancerProfile',
+  FreelancerSkill: 'FreelancerSkill',
+  FreelancerExperience: 'FreelancerExperience',
+  FreelancerPortfolioItem: 'FreelancerPortfolioItem',
+  FreelanceService: 'FreelanceService',
+  FreelanceServiceImage: 'FreelanceServiceImage',
+  ServicePackage: 'ServicePackage',
+  ServiceFavorite: 'ServiceFavorite',
+  ServiceOrder: 'ServiceOrder',
+  ServiceOrderFile: 'ServiceOrderFile',
+  ServiceOrderDelivery: 'ServiceOrderDelivery',
+  ServiceOrderRevision: 'ServiceOrderRevision',
+  FreelanceProject: 'FreelanceProject',
+  ProjectSkill: 'ProjectSkill',
+  ProjectAttachment: 'ProjectAttachment',
+  ProjectFavorite: 'ProjectFavorite',
+  ProjectProposal: 'ProjectProposal',
+  ProjectMilestone: 'ProjectMilestone',
+  ProjectDelivery: 'ProjectDelivery',
+  ProjectRevision: 'ProjectRevision',
+  FreelanceReview: 'FreelanceReview',
+  FreelancePayment: 'FreelancePayment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -394,6 +417,8 @@ export const ChatScalarFieldEnum = {
   buyerId: 'buyerId',
   sellerId: 'sellerId',
   adId: 'adId',
+  serviceOrderId: 'serviceOrderId',
+  projectId: 'projectId',
   lastMessage: 'lastMessage',
   lastMessageAt: 'lastMessageAt',
   createdAt: 'createdAt',
@@ -731,6 +756,335 @@ export const ConsentRecordScalarFieldEnum = {
 } as const
 
 export type ConsentRecordScalarFieldEnum = (typeof ConsentRecordScalarFieldEnum)[keyof typeof ConsentRecordScalarFieldEnum]
+
+
+export const FreelanceCategoryScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  nameEn: 'nameEn',
+  nameAr: 'nameAr',
+  parentId: 'parentId',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type FreelanceCategoryScalarFieldEnum = (typeof FreelanceCategoryScalarFieldEnum)[keyof typeof FreelanceCategoryScalarFieldEnum]
+
+
+export const FreelancerProfileScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  bio: 'bio',
+  availability: 'availability',
+  isPublic: 'isPublic',
+  completedOrders: 'completedOrders',
+  completedProjects: 'completedProjects',
+  averageRating: 'averageRating',
+  reviewCount: 'reviewCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FreelancerProfileScalarFieldEnum = (typeof FreelancerProfileScalarFieldEnum)[keyof typeof FreelancerProfileScalarFieldEnum]
+
+
+export const FreelancerSkillScalarFieldEnum = {
+  id: 'id',
+  profileId: 'profileId',
+  name: 'name'
+} as const
+
+export type FreelancerSkillScalarFieldEnum = (typeof FreelancerSkillScalarFieldEnum)[keyof typeof FreelancerSkillScalarFieldEnum]
+
+
+export const FreelancerExperienceScalarFieldEnum = {
+  id: 'id',
+  profileId: 'profileId',
+  title: 'title',
+  company: 'company',
+  description: 'description',
+  startedYear: 'startedYear',
+  endedYear: 'endedYear'
+} as const
+
+export type FreelancerExperienceScalarFieldEnum = (typeof FreelancerExperienceScalarFieldEnum)[keyof typeof FreelancerExperienceScalarFieldEnum]
+
+
+export const FreelancerPortfolioItemScalarFieldEnum = {
+  id: 'id',
+  profileId: 'profileId',
+  title: 'title',
+  description: 'description',
+  imageUrl: 'imageUrl',
+  projectUrl: 'projectUrl',
+  createdAt: 'createdAt'
+} as const
+
+export type FreelancerPortfolioItemScalarFieldEnum = (typeof FreelancerPortfolioItemScalarFieldEnum)[keyof typeof FreelancerPortfolioItemScalarFieldEnum]
+
+
+export const FreelanceServiceScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  categoryId: 'categoryId',
+  title: 'title',
+  description: 'description',
+  deliverables: 'deliverables',
+  requirements: 'requirements',
+  price: 'price',
+  currency: 'currency',
+  deliveryDays: 'deliveryDays',
+  revisions: 'revisions',
+  status: 'status',
+  isFeatured: 'isFeatured',
+  views: 'views',
+  isDeleted: 'isDeleted',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FreelanceServiceScalarFieldEnum = (typeof FreelanceServiceScalarFieldEnum)[keyof typeof FreelanceServiceScalarFieldEnum]
+
+
+export const FreelanceServiceImageScalarFieldEnum = {
+  id: 'id',
+  serviceId: 'serviceId',
+  url: 'url',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type FreelanceServiceImageScalarFieldEnum = (typeof FreelanceServiceImageScalarFieldEnum)[keyof typeof FreelanceServiceImageScalarFieldEnum]
+
+
+export const ServicePackageScalarFieldEnum = {
+  id: 'id',
+  serviceId: 'serviceId',
+  name: 'name',
+  description: 'description',
+  price: 'price',
+  deliveryDays: 'deliveryDays',
+  revisions: 'revisions',
+  isBase: 'isBase'
+} as const
+
+export type ServicePackageScalarFieldEnum = (typeof ServicePackageScalarFieldEnum)[keyof typeof ServicePackageScalarFieldEnum]
+
+
+export const ServiceFavoriteScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  serviceId: 'serviceId',
+  createdAt: 'createdAt'
+} as const
+
+export type ServiceFavoriteScalarFieldEnum = (typeof ServiceFavoriteScalarFieldEnum)[keyof typeof ServiceFavoriteScalarFieldEnum]
+
+
+export const ServiceOrderScalarFieldEnum = {
+  id: 'id',
+  serviceId: 'serviceId',
+  packageId: 'packageId',
+  buyerId: 'buyerId',
+  sellerId: 'sellerId',
+  title: 'title',
+  amount: 'amount',
+  commission: 'commission',
+  sellerEarnings: 'sellerEarnings',
+  currency: 'currency',
+  deliveryDays: 'deliveryDays',
+  revisionsAllowed: 'revisionsAllowed',
+  revisionsUsed: 'revisionsUsed',
+  requirements: 'requirements',
+  status: 'status',
+  dueAt: 'dueAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ServiceOrderScalarFieldEnum = (typeof ServiceOrderScalarFieldEnum)[keyof typeof ServiceOrderScalarFieldEnum]
+
+
+export const ServiceOrderFileScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  url: 'url',
+  kind: 'kind',
+  createdAt: 'createdAt'
+} as const
+
+export type ServiceOrderFileScalarFieldEnum = (typeof ServiceOrderFileScalarFieldEnum)[keyof typeof ServiceOrderFileScalarFieldEnum]
+
+
+export const ServiceOrderDeliveryScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  sellerId: 'sellerId',
+  message: 'message',
+  fileUrl: 'fileUrl',
+  createdAt: 'createdAt'
+} as const
+
+export type ServiceOrderDeliveryScalarFieldEnum = (typeof ServiceOrderDeliveryScalarFieldEnum)[keyof typeof ServiceOrderDeliveryScalarFieldEnum]
+
+
+export const ServiceOrderRevisionScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  buyerId: 'buyerId',
+  message: 'message',
+  createdAt: 'createdAt'
+} as const
+
+export type ServiceOrderRevisionScalarFieldEnum = (typeof ServiceOrderRevisionScalarFieldEnum)[keyof typeof ServiceOrderRevisionScalarFieldEnum]
+
+
+export const FreelanceProjectScalarFieldEnum = {
+  id: 'id',
+  clientId: 'clientId',
+  freelancerId: 'freelancerId',
+  categoryId: 'categoryId',
+  title: 'title',
+  description: 'description',
+  budgetMin: 'budgetMin',
+  budgetMax: 'budgetMax',
+  currency: 'currency',
+  durationDays: 'durationDays',
+  visibility: 'visibility',
+  proposalDeadline: 'proposalDeadline',
+  status: 'status',
+  awardedProposalId: 'awardedProposalId',
+  views: 'views',
+  isDeleted: 'isDeleted',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FreelanceProjectScalarFieldEnum = (typeof FreelanceProjectScalarFieldEnum)[keyof typeof FreelanceProjectScalarFieldEnum]
+
+
+export const ProjectSkillScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  name: 'name'
+} as const
+
+export type ProjectSkillScalarFieldEnum = (typeof ProjectSkillScalarFieldEnum)[keyof typeof ProjectSkillScalarFieldEnum]
+
+
+export const ProjectAttachmentScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  url: 'url',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type ProjectAttachmentScalarFieldEnum = (typeof ProjectAttachmentScalarFieldEnum)[keyof typeof ProjectAttachmentScalarFieldEnum]
+
+
+export const ProjectFavoriteScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  projectId: 'projectId',
+  createdAt: 'createdAt'
+} as const
+
+export type ProjectFavoriteScalarFieldEnum = (typeof ProjectFavoriteScalarFieldEnum)[keyof typeof ProjectFavoriteScalarFieldEnum]
+
+
+export const ProjectProposalScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  freelancerId: 'freelancerId',
+  coverLetter: 'coverLetter',
+  amount: 'amount',
+  deliveryDays: 'deliveryDays',
+  portfolioNote: 'portfolioNote',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProjectProposalScalarFieldEnum = (typeof ProjectProposalScalarFieldEnum)[keyof typeof ProjectProposalScalarFieldEnum]
+
+
+export const ProjectMilestoneScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  title: 'title',
+  amount: 'amount',
+  status: 'status',
+  dueAt: 'dueAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProjectMilestoneScalarFieldEnum = (typeof ProjectMilestoneScalarFieldEnum)[keyof typeof ProjectMilestoneScalarFieldEnum]
+
+
+export const ProjectDeliveryScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  freelancerId: 'freelancerId',
+  message: 'message',
+  fileUrl: 'fileUrl',
+  createdAt: 'createdAt'
+} as const
+
+export type ProjectDeliveryScalarFieldEnum = (typeof ProjectDeliveryScalarFieldEnum)[keyof typeof ProjectDeliveryScalarFieldEnum]
+
+
+export const ProjectRevisionScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  clientId: 'clientId',
+  message: 'message',
+  createdAt: 'createdAt'
+} as const
+
+export type ProjectRevisionScalarFieldEnum = (typeof ProjectRevisionScalarFieldEnum)[keyof typeof ProjectRevisionScalarFieldEnum]
+
+
+export const FreelanceReviewScalarFieldEnum = {
+  id: 'id',
+  reviewerId: 'reviewerId',
+  revieweeId: 'revieweeId',
+  serviceOrderId: 'serviceOrderId',
+  projectId: 'projectId',
+  rating: 'rating',
+  text: 'text',
+  reply: 'reply',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FreelanceReviewScalarFieldEnum = (typeof FreelanceReviewScalarFieldEnum)[keyof typeof FreelanceReviewScalarFieldEnum]
+
+
+export const FreelancePaymentScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  purpose: 'purpose',
+  serviceOrderId: 'serviceOrderId',
+  milestoneId: 'milestoneId',
+  amount: 'amount',
+  commission: 'commission',
+  sellerAmount: 'sellerAmount',
+  currency: 'currency',
+  status: 'status',
+  provider: 'provider',
+  providerReference: 'providerReference',
+  providerIntentId: 'providerIntentId',
+  paymentMethod: 'paymentMethod',
+  metadata: 'metadata',
+  paidAt: 'paidAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FreelancePaymentScalarFieldEnum = (typeof FreelancePaymentScalarFieldEnum)[keyof typeof FreelancePaymentScalarFieldEnum]
 
 
 export const SortOrder = {

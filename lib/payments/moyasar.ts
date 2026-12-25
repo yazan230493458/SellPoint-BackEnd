@@ -141,8 +141,12 @@ export class MoyasarGateway implements PaymentGateway {
         back_url: backUrl,
         callback_url: callbackUrl.toString(),
         metadata: {
-          sellpoint_payment_id: String(input.paymentId),
-          sellpoint_subscription_id: String(input.subscriptionId),
+          ...(input.freelancePaymentId
+            ? { sellpoint_freelance_payment_id: String(input.freelancePaymentId) }
+            : { sellpoint_payment_id: String(input.paymentId) }),
+          ...(input.subscriptionId
+            ? { sellpoint_subscription_id: String(input.subscriptionId) }
+            : {}),
           sellpoint_user_id: String(input.userId),
           sellpoint_payment_method: input.paymentMethod,
         },

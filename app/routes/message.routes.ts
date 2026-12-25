@@ -27,6 +27,8 @@ const memberChat = async (chatId: number, userId: number) => {
 const conversationSchema = z.object({
   sellerId: z.number().int().positive(),
   adId: z.number().int().positive().optional(),
+  serviceOrderId: z.number().int().positive().optional(),
+  projectId: z.number().int().positive().optional(),
 });
 
 router.post("/conversations", authMiddleware, validate({ body: conversationSchema }), asyncHandler(async (req, res) => {
@@ -51,8 +53,55 @@ router.post("/conversations", authMiddleware, validate({ body: conversationSchem
     });
     if (!ad) throw new HttpError(404, "Ad not found");
   }
+  if (body.serviceOrderId) {
+    const order = await prisma.serviceOrder.findFirst({
+      where: {
+        id: body.serviceOrderId,
+        OR: [
+          { buyerId: userId, sellerId: seller.id },
+          { buyerId: seller.id, sellerId: userId },
+        ],
+      },
+      select: { id: true },
+    });
+    if (!order) throw new HttpError(404, "Order not found");
+  }
+  if (body.projectId) {
+    const project = await prisma.freelanceProject.findFirst({
+      where: { id: body.projectId, isDeleted: false },
+      select: { id: true, clientId: true, freelancerId: true },
+    });
+    if (!project) throw new HttpError(404, "Project not found");
+    const proposal = await prisma.projectProposal.findFirst({
+      where: {
+        projectId: project.id,
+        freelancerId: { in: [userId, seller.id] },
+        status: { in: ["PENDING", "ACCEPTED"] },
+      },
+      select: { freelancerId: true },
+    });
+    const participants = new Set([project.clientId, project.freelancerId, proposal?.freelancerId].filter((value): value is number => typeof value === "number"));
+    if (!participants.has(userId) || !participants.has(seller.id)) {
+      throw new HttpError(403, "You cannot open this project conversation");
+    }
+  }
   const existing = await prisma.chat.findFirst({
-    where: { buyerId: userId, sellerId: seller.id, adId: body.adId ?? null },
+    where: body.serviceOrderId || body.projectId
+      ? {
+          OR: [
+            { buyerId: userId, sellerId: seller.id },
+            { buyerId: seller.id, sellerId: userId },
+          ],
+          ...(body.serviceOrderId ? { serviceOrderId: body.serviceOrderId } : {}),
+          ...(body.projectId ? { projectId: body.projectId } : {}),
+        }
+      : {
+          buyerId: userId,
+          sellerId: seller.id,
+          adId: body.adId ?? null,
+          serviceOrderId: body.serviceOrderId ?? null,
+          projectId: body.projectId ?? null,
+        },
   });
   if (existing) {
     res.status(200).json({ conversation: existing });
@@ -63,6 +112,8 @@ router.post("/conversations", authMiddleware, validate({ body: conversationSchem
       buyerId: userId,
       sellerId: seller.id,
       ...(body.adId !== undefined ? { adId: body.adId } : {}),
+      ...(body.serviceOrderId !== undefined ? { serviceOrderId: body.serviceOrderId } : {}),
+      ...(body.projectId !== undefined ? { projectId: body.projectId } : {}),
     },
   });
   res.status(201).json({ conversation });

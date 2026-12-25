@@ -414,6 +414,18 @@ export type UsersWhereInput = {
   requestOffers?: Prisma.RequestOfferListRelationFilter
   adBoosts?: Prisma.AdBoostListRelationFilter
   storeOrders?: Prisma.StoreOrderListRelationFilter
+  freelancerProfile?: Prisma.XOR<Prisma.FreelancerProfileNullableScalarRelationFilter, Prisma.FreelancerProfileWhereInput> | null
+  freelanceServices?: Prisma.FreelanceServiceListRelationFilter
+  serviceOrdersBought?: Prisma.ServiceOrderListRelationFilter
+  serviceOrdersSold?: Prisma.ServiceOrderListRelationFilter
+  freelanceProjects?: Prisma.FreelanceProjectListRelationFilter
+  awardedProjects?: Prisma.FreelanceProjectListRelationFilter
+  projectProposals?: Prisma.ProjectProposalListRelationFilter
+  serviceFavorites?: Prisma.ServiceFavoriteListRelationFilter
+  projectFavorites?: Prisma.ProjectFavoriteListRelationFilter
+  freelanceReviewsGiven?: Prisma.FreelanceReviewListRelationFilter
+  freelanceReviewsReceived?: Prisma.FreelanceReviewListRelationFilter
+  freelancePayments?: Prisma.FreelancePaymentListRelationFilter
   chatsAsBuyer?: Prisma.ChatListRelationFilter
   chatsAsSeller?: Prisma.ChatListRelationFilter
   sentMessages?: Prisma.ChatMessageListRelationFilter
@@ -477,6 +489,18 @@ export type UsersOrderByWithRelationInput = {
   requestOffers?: Prisma.RequestOfferOrderByRelationAggregateInput
   adBoosts?: Prisma.AdBoostOrderByRelationAggregateInput
   storeOrders?: Prisma.StoreOrderOrderByRelationAggregateInput
+  freelancerProfile?: Prisma.FreelancerProfileOrderByWithRelationInput
+  freelanceServices?: Prisma.FreelanceServiceOrderByRelationAggregateInput
+  serviceOrdersBought?: Prisma.ServiceOrderOrderByRelationAggregateInput
+  serviceOrdersSold?: Prisma.ServiceOrderOrderByRelationAggregateInput
+  freelanceProjects?: Prisma.FreelanceProjectOrderByRelationAggregateInput
+  awardedProjects?: Prisma.FreelanceProjectOrderByRelationAggregateInput
+  projectProposals?: Prisma.ProjectProposalOrderByRelationAggregateInput
+  serviceFavorites?: Prisma.ServiceFavoriteOrderByRelationAggregateInput
+  projectFavorites?: Prisma.ProjectFavoriteOrderByRelationAggregateInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewOrderByRelationAggregateInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewOrderByRelationAggregateInput
+  freelancePayments?: Prisma.FreelancePaymentOrderByRelationAggregateInput
   chatsAsBuyer?: Prisma.ChatOrderByRelationAggregateInput
   chatsAsSeller?: Prisma.ChatOrderByRelationAggregateInput
   sentMessages?: Prisma.ChatMessageOrderByRelationAggregateInput
@@ -543,6 +567,18 @@ export type UsersWhereUniqueInput = Prisma.AtLeast<{
   requestOffers?: Prisma.RequestOfferListRelationFilter
   adBoosts?: Prisma.AdBoostListRelationFilter
   storeOrders?: Prisma.StoreOrderListRelationFilter
+  freelancerProfile?: Prisma.XOR<Prisma.FreelancerProfileNullableScalarRelationFilter, Prisma.FreelancerProfileWhereInput> | null
+  freelanceServices?: Prisma.FreelanceServiceListRelationFilter
+  serviceOrdersBought?: Prisma.ServiceOrderListRelationFilter
+  serviceOrdersSold?: Prisma.ServiceOrderListRelationFilter
+  freelanceProjects?: Prisma.FreelanceProjectListRelationFilter
+  awardedProjects?: Prisma.FreelanceProjectListRelationFilter
+  projectProposals?: Prisma.ProjectProposalListRelationFilter
+  serviceFavorites?: Prisma.ServiceFavoriteListRelationFilter
+  projectFavorites?: Prisma.ProjectFavoriteListRelationFilter
+  freelanceReviewsGiven?: Prisma.FreelanceReviewListRelationFilter
+  freelanceReviewsReceived?: Prisma.FreelanceReviewListRelationFilter
+  freelancePayments?: Prisma.FreelancePaymentListRelationFilter
   chatsAsBuyer?: Prisma.ChatListRelationFilter
   chatsAsSeller?: Prisma.ChatListRelationFilter
   sentMessages?: Prisma.ChatMessageListRelationFilter
@@ -673,6 +709,18 @@ export type UsersCreateInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -736,6 +784,18 @@ export type UsersUncheckedCreateInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -798,6 +858,18 @@ export type UsersUpdateInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -861,6 +933,18 @@ export type UsersUncheckedUpdateInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -1593,6 +1677,176 @@ export type UsersUpdateOneWithoutConsentRecordsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutConsentRecordsInput, Prisma.UsersUpdateWithoutConsentRecordsInput>, Prisma.UsersUncheckedUpdateWithoutConsentRecordsInput>
 }
 
+export type UsersCreateNestedOneWithoutFreelancerProfileInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutFreelancerProfileInput, Prisma.UsersUncheckedCreateWithoutFreelancerProfileInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutFreelancerProfileInput
+  connect?: Prisma.UsersWhereUniqueInput
+}
+
+export type UsersUpdateOneRequiredWithoutFreelancerProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutFreelancerProfileInput, Prisma.UsersUncheckedCreateWithoutFreelancerProfileInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutFreelancerProfileInput
+  upsert?: Prisma.UsersUpsertWithoutFreelancerProfileInput
+  connect?: Prisma.UsersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutFreelancerProfileInput, Prisma.UsersUpdateWithoutFreelancerProfileInput>, Prisma.UsersUncheckedUpdateWithoutFreelancerProfileInput>
+}
+
+export type UsersCreateNestedOneWithoutFreelanceServicesInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutFreelanceServicesInput, Prisma.UsersUncheckedCreateWithoutFreelanceServicesInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutFreelanceServicesInput
+  connect?: Prisma.UsersWhereUniqueInput
+}
+
+export type UsersUpdateOneRequiredWithoutFreelanceServicesNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutFreelanceServicesInput, Prisma.UsersUncheckedCreateWithoutFreelanceServicesInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutFreelanceServicesInput
+  upsert?: Prisma.UsersUpsertWithoutFreelanceServicesInput
+  connect?: Prisma.UsersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutFreelanceServicesInput, Prisma.UsersUpdateWithoutFreelanceServicesInput>, Prisma.UsersUncheckedUpdateWithoutFreelanceServicesInput>
+}
+
+export type UsersCreateNestedOneWithoutServiceFavoritesInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutServiceFavoritesInput, Prisma.UsersUncheckedCreateWithoutServiceFavoritesInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutServiceFavoritesInput
+  connect?: Prisma.UsersWhereUniqueInput
+}
+
+export type UsersUpdateOneRequiredWithoutServiceFavoritesNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutServiceFavoritesInput, Prisma.UsersUncheckedCreateWithoutServiceFavoritesInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutServiceFavoritesInput
+  upsert?: Prisma.UsersUpsertWithoutServiceFavoritesInput
+  connect?: Prisma.UsersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutServiceFavoritesInput, Prisma.UsersUpdateWithoutServiceFavoritesInput>, Prisma.UsersUncheckedUpdateWithoutServiceFavoritesInput>
+}
+
+export type UsersCreateNestedOneWithoutServiceOrdersBoughtInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutServiceOrdersBoughtInput, Prisma.UsersUncheckedCreateWithoutServiceOrdersBoughtInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutServiceOrdersBoughtInput
+  connect?: Prisma.UsersWhereUniqueInput
+}
+
+export type UsersCreateNestedOneWithoutServiceOrdersSoldInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutServiceOrdersSoldInput, Prisma.UsersUncheckedCreateWithoutServiceOrdersSoldInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutServiceOrdersSoldInput
+  connect?: Prisma.UsersWhereUniqueInput
+}
+
+export type UsersUpdateOneRequiredWithoutServiceOrdersBoughtNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutServiceOrdersBoughtInput, Prisma.UsersUncheckedCreateWithoutServiceOrdersBoughtInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutServiceOrdersBoughtInput
+  upsert?: Prisma.UsersUpsertWithoutServiceOrdersBoughtInput
+  connect?: Prisma.UsersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutServiceOrdersBoughtInput, Prisma.UsersUpdateWithoutServiceOrdersBoughtInput>, Prisma.UsersUncheckedUpdateWithoutServiceOrdersBoughtInput>
+}
+
+export type UsersUpdateOneRequiredWithoutServiceOrdersSoldNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutServiceOrdersSoldInput, Prisma.UsersUncheckedCreateWithoutServiceOrdersSoldInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutServiceOrdersSoldInput
+  upsert?: Prisma.UsersUpsertWithoutServiceOrdersSoldInput
+  connect?: Prisma.UsersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutServiceOrdersSoldInput, Prisma.UsersUpdateWithoutServiceOrdersSoldInput>, Prisma.UsersUncheckedUpdateWithoutServiceOrdersSoldInput>
+}
+
+export type UsersCreateNestedOneWithoutFreelanceProjectsInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutFreelanceProjectsInput, Prisma.UsersUncheckedCreateWithoutFreelanceProjectsInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutFreelanceProjectsInput
+  connect?: Prisma.UsersWhereUniqueInput
+}
+
+export type UsersCreateNestedOneWithoutAwardedProjectsInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutAwardedProjectsInput, Prisma.UsersUncheckedCreateWithoutAwardedProjectsInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutAwardedProjectsInput
+  connect?: Prisma.UsersWhereUniqueInput
+}
+
+export type UsersUpdateOneRequiredWithoutFreelanceProjectsNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutFreelanceProjectsInput, Prisma.UsersUncheckedCreateWithoutFreelanceProjectsInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutFreelanceProjectsInput
+  upsert?: Prisma.UsersUpsertWithoutFreelanceProjectsInput
+  connect?: Prisma.UsersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutFreelanceProjectsInput, Prisma.UsersUpdateWithoutFreelanceProjectsInput>, Prisma.UsersUncheckedUpdateWithoutFreelanceProjectsInput>
+}
+
+export type UsersUpdateOneWithoutAwardedProjectsNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutAwardedProjectsInput, Prisma.UsersUncheckedCreateWithoutAwardedProjectsInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutAwardedProjectsInput
+  upsert?: Prisma.UsersUpsertWithoutAwardedProjectsInput
+  disconnect?: Prisma.UsersWhereInput | boolean
+  delete?: Prisma.UsersWhereInput | boolean
+  connect?: Prisma.UsersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutAwardedProjectsInput, Prisma.UsersUpdateWithoutAwardedProjectsInput>, Prisma.UsersUncheckedUpdateWithoutAwardedProjectsInput>
+}
+
+export type UsersCreateNestedOneWithoutProjectFavoritesInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutProjectFavoritesInput, Prisma.UsersUncheckedCreateWithoutProjectFavoritesInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutProjectFavoritesInput
+  connect?: Prisma.UsersWhereUniqueInput
+}
+
+export type UsersUpdateOneRequiredWithoutProjectFavoritesNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutProjectFavoritesInput, Prisma.UsersUncheckedCreateWithoutProjectFavoritesInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutProjectFavoritesInput
+  upsert?: Prisma.UsersUpsertWithoutProjectFavoritesInput
+  connect?: Prisma.UsersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutProjectFavoritesInput, Prisma.UsersUpdateWithoutProjectFavoritesInput>, Prisma.UsersUncheckedUpdateWithoutProjectFavoritesInput>
+}
+
+export type UsersCreateNestedOneWithoutProjectProposalsInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutProjectProposalsInput, Prisma.UsersUncheckedCreateWithoutProjectProposalsInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutProjectProposalsInput
+  connect?: Prisma.UsersWhereUniqueInput
+}
+
+export type UsersUpdateOneRequiredWithoutProjectProposalsNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutProjectProposalsInput, Prisma.UsersUncheckedCreateWithoutProjectProposalsInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutProjectProposalsInput
+  upsert?: Prisma.UsersUpsertWithoutProjectProposalsInput
+  connect?: Prisma.UsersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutProjectProposalsInput, Prisma.UsersUpdateWithoutProjectProposalsInput>, Prisma.UsersUncheckedUpdateWithoutProjectProposalsInput>
+}
+
+export type UsersCreateNestedOneWithoutFreelanceReviewsGivenInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutFreelanceReviewsGivenInput, Prisma.UsersUncheckedCreateWithoutFreelanceReviewsGivenInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutFreelanceReviewsGivenInput
+  connect?: Prisma.UsersWhereUniqueInput
+}
+
+export type UsersCreateNestedOneWithoutFreelanceReviewsReceivedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutFreelanceReviewsReceivedInput, Prisma.UsersUncheckedCreateWithoutFreelanceReviewsReceivedInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutFreelanceReviewsReceivedInput
+  connect?: Prisma.UsersWhereUniqueInput
+}
+
+export type UsersUpdateOneRequiredWithoutFreelanceReviewsGivenNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutFreelanceReviewsGivenInput, Prisma.UsersUncheckedCreateWithoutFreelanceReviewsGivenInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutFreelanceReviewsGivenInput
+  upsert?: Prisma.UsersUpsertWithoutFreelanceReviewsGivenInput
+  connect?: Prisma.UsersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutFreelanceReviewsGivenInput, Prisma.UsersUpdateWithoutFreelanceReviewsGivenInput>, Prisma.UsersUncheckedUpdateWithoutFreelanceReviewsGivenInput>
+}
+
+export type UsersUpdateOneRequiredWithoutFreelanceReviewsReceivedNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutFreelanceReviewsReceivedInput, Prisma.UsersUncheckedCreateWithoutFreelanceReviewsReceivedInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutFreelanceReviewsReceivedInput
+  upsert?: Prisma.UsersUpsertWithoutFreelanceReviewsReceivedInput
+  connect?: Prisma.UsersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutFreelanceReviewsReceivedInput, Prisma.UsersUpdateWithoutFreelanceReviewsReceivedInput>, Prisma.UsersUncheckedUpdateWithoutFreelanceReviewsReceivedInput>
+}
+
+export type UsersCreateNestedOneWithoutFreelancePaymentsInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutFreelancePaymentsInput, Prisma.UsersUncheckedCreateWithoutFreelancePaymentsInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutFreelancePaymentsInput
+  connect?: Prisma.UsersWhereUniqueInput
+}
+
+export type UsersUpdateOneRequiredWithoutFreelancePaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UsersCreateWithoutFreelancePaymentsInput, Prisma.UsersUncheckedCreateWithoutFreelancePaymentsInput>
+  connectOrCreate?: Prisma.UsersCreateOrConnectWithoutFreelancePaymentsInput
+  upsert?: Prisma.UsersUpsertWithoutFreelancePaymentsInput
+  connect?: Prisma.UsersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsersUpdateToOneWithWhereWithoutFreelancePaymentsInput, Prisma.UsersUpdateWithoutFreelancePaymentsInput>, Prisma.UsersUncheckedUpdateWithoutFreelancePaymentsInput>
+}
+
 export type UsersCreateWithoutAdminInput = {
   username?: string | null
   email: string
@@ -1634,6 +1888,18 @@ export type UsersCreateWithoutAdminInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -1696,6 +1962,18 @@ export type UsersUncheckedCreateWithoutAdminInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -1773,6 +2051,18 @@ export type UsersUpdateWithoutAdminInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -1835,6 +2125,18 @@ export type UsersUncheckedUpdateWithoutAdminInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -1896,6 +2198,18 @@ export type UsersCreateWithoutPreferenceInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -1958,6 +2272,18 @@ export type UsersUncheckedCreateWithoutPreferenceInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2035,6 +2361,18 @@ export type UsersUpdateWithoutPreferenceInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -2097,6 +2435,18 @@ export type UsersUncheckedUpdateWithoutPreferenceInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2158,6 +2508,18 @@ export type UsersCreateWithoutRefreshTokensInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -2220,6 +2582,18 @@ export type UsersUncheckedCreateWithoutRefreshTokensInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2297,6 +2671,18 @@ export type UsersUpdateWithoutRefreshTokensInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -2359,6 +2745,18 @@ export type UsersUncheckedUpdateWithoutRefreshTokensInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2420,6 +2818,18 @@ export type UsersCreateWithoutDeviceAccountsInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -2482,6 +2892,18 @@ export type UsersUncheckedCreateWithoutDeviceAccountsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2559,6 +2981,18 @@ export type UsersUpdateWithoutDeviceAccountsInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -2621,6 +3055,18 @@ export type UsersUncheckedUpdateWithoutDeviceAccountsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2682,6 +3128,18 @@ export type UsersCreateWithoutRevokedAccessTokensInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -2744,6 +3202,18 @@ export type UsersUncheckedCreateWithoutRevokedAccessTokensInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2821,6 +3291,18 @@ export type UsersUpdateWithoutRevokedAccessTokensInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -2883,6 +3365,18 @@ export type UsersUncheckedUpdateWithoutRevokedAccessTokensInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2944,6 +3438,18 @@ export type UsersCreateWithoutPasswordResetTokensInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -3006,6 +3512,18 @@ export type UsersUncheckedCreateWithoutPasswordResetTokensInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -3083,6 +3601,18 @@ export type UsersUpdateWithoutPasswordResetTokensInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -3145,6 +3675,18 @@ export type UsersUncheckedUpdateWithoutPasswordResetTokensInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -3206,6 +3748,18 @@ export type UsersCreateWithoutLoginChallengesInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -3268,6 +3822,18 @@ export type UsersUncheckedCreateWithoutLoginChallengesInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -3345,6 +3911,18 @@ export type UsersUpdateWithoutLoginChallengesInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -3407,6 +3985,18 @@ export type UsersUncheckedUpdateWithoutLoginChallengesInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -3468,6 +4058,18 @@ export type UsersCreateWithoutVerificationChallengesInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -3530,6 +4132,18 @@ export type UsersUncheckedCreateWithoutVerificationChallengesInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -3607,6 +4221,18 @@ export type UsersUpdateWithoutVerificationChallengesInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -3669,6 +4295,18 @@ export type UsersUncheckedUpdateWithoutVerificationChallengesInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -3729,6 +4367,18 @@ export type UsersCreateWithoutStoresInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -3791,6 +4441,18 @@ export type UsersUncheckedCreateWithoutStoresInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -3868,6 +4530,18 @@ export type UsersUpdateWithoutStoresInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -3930,6 +4604,18 @@ export type UsersUncheckedUpdateWithoutStoresInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -3991,6 +4677,18 @@ export type UsersCreateWithoutAdsInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -4053,6 +4751,18 @@ export type UsersUncheckedCreateWithoutAdsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -4130,6 +4840,18 @@ export type UsersUpdateWithoutAdsInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -4192,6 +4914,18 @@ export type UsersUncheckedUpdateWithoutAdsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -4253,6 +4987,18 @@ export type UsersCreateWithoutAdReactionsInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -4315,6 +5061,18 @@ export type UsersUncheckedCreateWithoutAdReactionsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -4392,6 +5150,18 @@ export type UsersUpdateWithoutAdReactionsInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -4454,6 +5224,18 @@ export type UsersUncheckedUpdateWithoutAdReactionsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -4515,6 +5297,18 @@ export type UsersCreateWithoutCommentsInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -4577,6 +5371,18 @@ export type UsersUncheckedCreateWithoutCommentsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -4654,6 +5460,18 @@ export type UsersUpdateWithoutCommentsInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -4716,6 +5534,18 @@ export type UsersUncheckedUpdateWithoutCommentsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -4777,6 +5607,18 @@ export type UsersCreateWithoutFavoritesInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -4839,6 +5681,18 @@ export type UsersUncheckedCreateWithoutFavoritesInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -4916,6 +5770,18 @@ export type UsersUpdateWithoutFavoritesInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -4978,6 +5844,18 @@ export type UsersUncheckedUpdateWithoutFavoritesInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -5040,6 +5918,18 @@ export type UsersCreateWithoutChatsAsBuyerInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   admin?: Prisma.AdminCreateNestedOneWithoutUserInput
@@ -5102,6 +5992,18 @@ export type UsersUncheckedCreateWithoutChatsAsBuyerInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
@@ -5168,6 +6070,18 @@ export type UsersCreateWithoutChatsAsSellerInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   admin?: Prisma.AdminCreateNestedOneWithoutUserInput
@@ -5230,6 +6144,18 @@ export type UsersUncheckedCreateWithoutChatsAsSellerInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
@@ -5307,6 +6233,18 @@ export type UsersUpdateWithoutChatsAsBuyerInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
@@ -5369,6 +6307,18 @@ export type UsersUncheckedUpdateWithoutChatsAsBuyerInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
@@ -5441,6 +6391,18 @@ export type UsersUpdateWithoutChatsAsSellerInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
@@ -5503,6 +6465,18 @@ export type UsersUncheckedUpdateWithoutChatsAsSellerInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
@@ -5564,6 +6538,18 @@ export type UsersCreateWithoutSentMessagesInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   admin?: Prisma.AdminCreateNestedOneWithoutUserInput
@@ -5626,6 +6612,18 @@ export type UsersUncheckedCreateWithoutSentMessagesInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
@@ -5703,6 +6701,18 @@ export type UsersUpdateWithoutSentMessagesInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
@@ -5765,6 +6775,18 @@ export type UsersUncheckedUpdateWithoutSentMessagesInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
@@ -5825,6 +6847,18 @@ export type UsersCreateWithoutReviewsGivenInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -5887,6 +6921,18 @@ export type UsersUncheckedCreateWithoutReviewsGivenInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -5953,6 +6999,18 @@ export type UsersCreateWithoutReviewsReceivedInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -6015,6 +7073,18 @@ export type UsersUncheckedCreateWithoutReviewsReceivedInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -6092,6 +7162,18 @@ export type UsersUpdateWithoutReviewsGivenInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -6154,6 +7236,18 @@ export type UsersUncheckedUpdateWithoutReviewsGivenInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -6226,6 +7320,18 @@ export type UsersUpdateWithoutReviewsReceivedInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -6288,6 +7394,18 @@ export type UsersUncheckedUpdateWithoutReviewsReceivedInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -6349,6 +7467,18 @@ export type UsersCreateWithoutOffersMadeInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -6411,6 +7541,18 @@ export type UsersUncheckedCreateWithoutOffersMadeInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -6477,6 +7619,18 @@ export type UsersCreateWithoutOffersReceivedInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -6539,6 +7693,18 @@ export type UsersUncheckedCreateWithoutOffersReceivedInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -6616,6 +7782,18 @@ export type UsersUpdateWithoutOffersMadeInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -6678,6 +7856,18 @@ export type UsersUncheckedUpdateWithoutOffersMadeInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -6750,6 +7940,18 @@ export type UsersUpdateWithoutOffersReceivedInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -6812,6 +8014,18 @@ export type UsersUncheckedUpdateWithoutOffersReceivedInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -6873,6 +8087,18 @@ export type UsersCreateWithoutMarketplaceRequestsInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -6935,6 +8161,18 @@ export type UsersUncheckedCreateWithoutMarketplaceRequestsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -7012,6 +8250,18 @@ export type UsersUpdateWithoutMarketplaceRequestsInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -7074,6 +8324,18 @@ export type UsersUncheckedUpdateWithoutMarketplaceRequestsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -7135,6 +8397,18 @@ export type UsersCreateWithoutRequestOffersInput = {
   marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -7197,6 +8471,18 @@ export type UsersUncheckedCreateWithoutRequestOffersInput = {
   marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -7274,6 +8560,18 @@ export type UsersUpdateWithoutRequestOffersInput = {
   marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -7336,6 +8634,18 @@ export type UsersUncheckedUpdateWithoutRequestOffersInput = {
   marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -7397,6 +8707,18 @@ export type UsersCreateWithoutAdBoostsInput = {
   marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -7459,6 +8781,18 @@ export type UsersUncheckedCreateWithoutAdBoostsInput = {
   marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -7536,6 +8870,18 @@ export type UsersUpdateWithoutAdBoostsInput = {
   marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -7598,6 +8944,18 @@ export type UsersUncheckedUpdateWithoutAdBoostsInput = {
   marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -7659,6 +9017,18 @@ export type UsersCreateWithoutStoreOrdersInput = {
   marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -7721,6 +9091,18 @@ export type UsersUncheckedCreateWithoutStoreOrdersInput = {
   marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -7798,6 +9180,18 @@ export type UsersUpdateWithoutStoreOrdersInput = {
   marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -7860,6 +9254,18 @@ export type UsersUncheckedUpdateWithoutStoreOrdersInput = {
   marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -7922,6 +9328,18 @@ export type UsersCreateWithoutSubscriptionsInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -7984,6 +9402,18 @@ export type UsersUncheckedCreateWithoutSubscriptionsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -8061,6 +9491,18 @@ export type UsersUpdateWithoutSubscriptionsInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -8123,6 +9565,18 @@ export type UsersUncheckedUpdateWithoutSubscriptionsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -8183,6 +9637,18 @@ export type UsersCreateWithoutActivitiesInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -8245,6 +9711,18 @@ export type UsersUncheckedCreateWithoutActivitiesInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -8322,6 +9800,18 @@ export type UsersUpdateWithoutActivitiesInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -8384,6 +9874,18 @@ export type UsersUncheckedUpdateWithoutActivitiesInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -8446,6 +9948,18 @@ export type UsersCreateWithoutNotificationsInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -8508,6 +10022,18 @@ export type UsersUncheckedCreateWithoutNotificationsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -8585,6 +10111,18 @@ export type UsersUpdateWithoutNotificationsInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -8647,6 +10185,18 @@ export type UsersUncheckedUpdateWithoutNotificationsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -8708,6 +10258,18 @@ export type UsersCreateWithoutReportsFiledInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -8770,6 +10332,18 @@ export type UsersUncheckedCreateWithoutReportsFiledInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -8836,6 +10410,18 @@ export type UsersCreateWithoutReportsResolvedInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -8898,6 +10484,18 @@ export type UsersUncheckedCreateWithoutReportsResolvedInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -8975,6 +10573,18 @@ export type UsersUpdateWithoutReportsFiledInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -9037,6 +10647,18 @@ export type UsersUncheckedUpdateWithoutReportsFiledInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -9109,6 +10731,18 @@ export type UsersUpdateWithoutReportsResolvedInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -9171,6 +10805,18 @@ export type UsersUncheckedUpdateWithoutReportsResolvedInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -9232,6 +10878,18 @@ export type UsersCreateWithoutAuditLogsInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -9294,6 +10952,18 @@ export type UsersUncheckedCreateWithoutAuditLogsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -9371,6 +11041,18 @@ export type UsersUpdateWithoutAuditLogsInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -9433,6 +11115,18 @@ export type UsersUncheckedUpdateWithoutAuditLogsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -9494,6 +11188,18 @@ export type UsersCreateWithoutPlatformSettingsInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -9556,6 +11262,18 @@ export type UsersUncheckedCreateWithoutPlatformSettingsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -9633,6 +11351,18 @@ export type UsersUpdateWithoutPlatformSettingsInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -9695,6 +11425,18 @@ export type UsersUncheckedUpdateWithoutPlatformSettingsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -9756,6 +11498,18 @@ export type UsersCreateWithoutContactMessagesInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -9818,6 +11572,18 @@ export type UsersUncheckedCreateWithoutContactMessagesInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -9895,6 +11661,18 @@ export type UsersUpdateWithoutContactMessagesInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -9957,6 +11735,18 @@ export type UsersUncheckedUpdateWithoutContactMessagesInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -10018,6 +11808,18 @@ export type UsersCreateWithoutConsentRecordsInput = {
   requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
@@ -10080,6 +11882,18 @@ export type UsersUncheckedCreateWithoutConsentRecordsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
   adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
   storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
   chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
   chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
   sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -10157,6 +11971,18 @@ export type UsersUpdateWithoutConsentRecordsInput = {
   requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
@@ -10219,6 +12045,18 @@ export type UsersUncheckedUpdateWithoutConsentRecordsInput = {
   requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
   adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
   storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
   chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
   chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
   sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -10231,6 +12069,3726 @@ export type UsersUncheckedUpdateWithoutConsentRecordsInput = {
   reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UsersCreateWithoutFreelancerProfileInput = {
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountCreateNestedManyWithoutUserInput
+}
+
+export type UsersUncheckedCreateWithoutFreelancerProfileInput = {
+  id?: number
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UsersCreateOrConnectWithoutFreelancerProfileInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutFreelancerProfileInput, Prisma.UsersUncheckedCreateWithoutFreelancerProfileInput>
+}
+
+export type UsersUpsertWithoutFreelancerProfileInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutFreelancerProfileInput, Prisma.UsersUncheckedUpdateWithoutFreelancerProfileInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutFreelancerProfileInput, Prisma.UsersUncheckedCreateWithoutFreelancerProfileInput>
+  where?: Prisma.UsersWhereInput
+}
+
+export type UsersUpdateToOneWithWhereWithoutFreelancerProfileInput = {
+  where?: Prisma.UsersWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutFreelancerProfileInput, Prisma.UsersUncheckedUpdateWithoutFreelancerProfileInput>
+}
+
+export type UsersUpdateWithoutFreelancerProfileInput = {
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutFreelancerProfileInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UsersCreateWithoutFreelanceServicesInput = {
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountCreateNestedManyWithoutUserInput
+}
+
+export type UsersUncheckedCreateWithoutFreelanceServicesInput = {
+  id?: number
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UsersCreateOrConnectWithoutFreelanceServicesInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutFreelanceServicesInput, Prisma.UsersUncheckedCreateWithoutFreelanceServicesInput>
+}
+
+export type UsersUpsertWithoutFreelanceServicesInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutFreelanceServicesInput, Prisma.UsersUncheckedUpdateWithoutFreelanceServicesInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutFreelanceServicesInput, Prisma.UsersUncheckedCreateWithoutFreelanceServicesInput>
+  where?: Prisma.UsersWhereInput
+}
+
+export type UsersUpdateToOneWithWhereWithoutFreelanceServicesInput = {
+  where?: Prisma.UsersWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutFreelanceServicesInput, Prisma.UsersUncheckedUpdateWithoutFreelanceServicesInput>
+}
+
+export type UsersUpdateWithoutFreelanceServicesInput = {
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutFreelanceServicesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UsersCreateWithoutServiceFavoritesInput = {
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountCreateNestedManyWithoutUserInput
+}
+
+export type UsersUncheckedCreateWithoutServiceFavoritesInput = {
+  id?: number
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UsersCreateOrConnectWithoutServiceFavoritesInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutServiceFavoritesInput, Prisma.UsersUncheckedCreateWithoutServiceFavoritesInput>
+}
+
+export type UsersUpsertWithoutServiceFavoritesInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutServiceFavoritesInput, Prisma.UsersUncheckedUpdateWithoutServiceFavoritesInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutServiceFavoritesInput, Prisma.UsersUncheckedCreateWithoutServiceFavoritesInput>
+  where?: Prisma.UsersWhereInput
+}
+
+export type UsersUpdateToOneWithWhereWithoutServiceFavoritesInput = {
+  where?: Prisma.UsersWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutServiceFavoritesInput, Prisma.UsersUncheckedUpdateWithoutServiceFavoritesInput>
+}
+
+export type UsersUpdateWithoutServiceFavoritesInput = {
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutServiceFavoritesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UsersCreateWithoutServiceOrdersBoughtInput = {
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountCreateNestedManyWithoutUserInput
+}
+
+export type UsersUncheckedCreateWithoutServiceOrdersBoughtInput = {
+  id?: number
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UsersCreateOrConnectWithoutServiceOrdersBoughtInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutServiceOrdersBoughtInput, Prisma.UsersUncheckedCreateWithoutServiceOrdersBoughtInput>
+}
+
+export type UsersCreateWithoutServiceOrdersSoldInput = {
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountCreateNestedManyWithoutUserInput
+}
+
+export type UsersUncheckedCreateWithoutServiceOrdersSoldInput = {
+  id?: number
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UsersCreateOrConnectWithoutServiceOrdersSoldInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutServiceOrdersSoldInput, Prisma.UsersUncheckedCreateWithoutServiceOrdersSoldInput>
+}
+
+export type UsersUpsertWithoutServiceOrdersBoughtInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutServiceOrdersBoughtInput, Prisma.UsersUncheckedUpdateWithoutServiceOrdersBoughtInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutServiceOrdersBoughtInput, Prisma.UsersUncheckedCreateWithoutServiceOrdersBoughtInput>
+  where?: Prisma.UsersWhereInput
+}
+
+export type UsersUpdateToOneWithWhereWithoutServiceOrdersBoughtInput = {
+  where?: Prisma.UsersWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutServiceOrdersBoughtInput, Prisma.UsersUncheckedUpdateWithoutServiceOrdersBoughtInput>
+}
+
+export type UsersUpdateWithoutServiceOrdersBoughtInput = {
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutServiceOrdersBoughtInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUpsertWithoutServiceOrdersSoldInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutServiceOrdersSoldInput, Prisma.UsersUncheckedUpdateWithoutServiceOrdersSoldInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutServiceOrdersSoldInput, Prisma.UsersUncheckedCreateWithoutServiceOrdersSoldInput>
+  where?: Prisma.UsersWhereInput
+}
+
+export type UsersUpdateToOneWithWhereWithoutServiceOrdersSoldInput = {
+  where?: Prisma.UsersWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutServiceOrdersSoldInput, Prisma.UsersUncheckedUpdateWithoutServiceOrdersSoldInput>
+}
+
+export type UsersUpdateWithoutServiceOrdersSoldInput = {
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutServiceOrdersSoldInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UsersCreateWithoutFreelanceProjectsInput = {
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountCreateNestedManyWithoutUserInput
+}
+
+export type UsersUncheckedCreateWithoutFreelanceProjectsInput = {
+  id?: number
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UsersCreateOrConnectWithoutFreelanceProjectsInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutFreelanceProjectsInput, Prisma.UsersUncheckedCreateWithoutFreelanceProjectsInput>
+}
+
+export type UsersCreateWithoutAwardedProjectsInput = {
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountCreateNestedManyWithoutUserInput
+}
+
+export type UsersUncheckedCreateWithoutAwardedProjectsInput = {
+  id?: number
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UsersCreateOrConnectWithoutAwardedProjectsInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutAwardedProjectsInput, Prisma.UsersUncheckedCreateWithoutAwardedProjectsInput>
+}
+
+export type UsersUpsertWithoutFreelanceProjectsInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutFreelanceProjectsInput, Prisma.UsersUncheckedUpdateWithoutFreelanceProjectsInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutFreelanceProjectsInput, Prisma.UsersUncheckedCreateWithoutFreelanceProjectsInput>
+  where?: Prisma.UsersWhereInput
+}
+
+export type UsersUpdateToOneWithWhereWithoutFreelanceProjectsInput = {
+  where?: Prisma.UsersWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutFreelanceProjectsInput, Prisma.UsersUncheckedUpdateWithoutFreelanceProjectsInput>
+}
+
+export type UsersUpdateWithoutFreelanceProjectsInput = {
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutFreelanceProjectsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUpsertWithoutAwardedProjectsInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutAwardedProjectsInput, Prisma.UsersUncheckedUpdateWithoutAwardedProjectsInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutAwardedProjectsInput, Prisma.UsersUncheckedCreateWithoutAwardedProjectsInput>
+  where?: Prisma.UsersWhereInput
+}
+
+export type UsersUpdateToOneWithWhereWithoutAwardedProjectsInput = {
+  where?: Prisma.UsersWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutAwardedProjectsInput, Prisma.UsersUncheckedUpdateWithoutAwardedProjectsInput>
+}
+
+export type UsersUpdateWithoutAwardedProjectsInput = {
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutAwardedProjectsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UsersCreateWithoutProjectFavoritesInput = {
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountCreateNestedManyWithoutUserInput
+}
+
+export type UsersUncheckedCreateWithoutProjectFavoritesInput = {
+  id?: number
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UsersCreateOrConnectWithoutProjectFavoritesInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutProjectFavoritesInput, Prisma.UsersUncheckedCreateWithoutProjectFavoritesInput>
+}
+
+export type UsersUpsertWithoutProjectFavoritesInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutProjectFavoritesInput, Prisma.UsersUncheckedUpdateWithoutProjectFavoritesInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutProjectFavoritesInput, Prisma.UsersUncheckedCreateWithoutProjectFavoritesInput>
+  where?: Prisma.UsersWhereInput
+}
+
+export type UsersUpdateToOneWithWhereWithoutProjectFavoritesInput = {
+  where?: Prisma.UsersWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutProjectFavoritesInput, Prisma.UsersUncheckedUpdateWithoutProjectFavoritesInput>
+}
+
+export type UsersUpdateWithoutProjectFavoritesInput = {
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutProjectFavoritesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UsersCreateWithoutProjectProposalsInput = {
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountCreateNestedManyWithoutUserInput
+}
+
+export type UsersUncheckedCreateWithoutProjectProposalsInput = {
+  id?: number
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UsersCreateOrConnectWithoutProjectProposalsInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutProjectProposalsInput, Prisma.UsersUncheckedCreateWithoutProjectProposalsInput>
+}
+
+export type UsersUpsertWithoutProjectProposalsInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutProjectProposalsInput, Prisma.UsersUncheckedUpdateWithoutProjectProposalsInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutProjectProposalsInput, Prisma.UsersUncheckedCreateWithoutProjectProposalsInput>
+  where?: Prisma.UsersWhereInput
+}
+
+export type UsersUpdateToOneWithWhereWithoutProjectProposalsInput = {
+  where?: Prisma.UsersWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutProjectProposalsInput, Prisma.UsersUncheckedUpdateWithoutProjectProposalsInput>
+}
+
+export type UsersUpdateWithoutProjectProposalsInput = {
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutProjectProposalsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UsersCreateWithoutFreelanceReviewsGivenInput = {
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountCreateNestedManyWithoutUserInput
+}
+
+export type UsersUncheckedCreateWithoutFreelanceReviewsGivenInput = {
+  id?: number
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UsersCreateOrConnectWithoutFreelanceReviewsGivenInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutFreelanceReviewsGivenInput, Prisma.UsersUncheckedCreateWithoutFreelanceReviewsGivenInput>
+}
+
+export type UsersCreateWithoutFreelanceReviewsReceivedInput = {
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelancePayments?: Prisma.FreelancePaymentCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountCreateNestedManyWithoutUserInput
+}
+
+export type UsersUncheckedCreateWithoutFreelanceReviewsReceivedInput = {
+  id?: number
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedCreateNestedManyWithoutUserInput
+  chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UsersCreateOrConnectWithoutFreelanceReviewsReceivedInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutFreelanceReviewsReceivedInput, Prisma.UsersUncheckedCreateWithoutFreelanceReviewsReceivedInput>
+}
+
+export type UsersUpsertWithoutFreelanceReviewsGivenInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutFreelanceReviewsGivenInput, Prisma.UsersUncheckedUpdateWithoutFreelanceReviewsGivenInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutFreelanceReviewsGivenInput, Prisma.UsersUncheckedCreateWithoutFreelanceReviewsGivenInput>
+  where?: Prisma.UsersWhereInput
+}
+
+export type UsersUpdateToOneWithWhereWithoutFreelanceReviewsGivenInput = {
+  where?: Prisma.UsersWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutFreelanceReviewsGivenInput, Prisma.UsersUncheckedUpdateWithoutFreelanceReviewsGivenInput>
+}
+
+export type UsersUpdateWithoutFreelanceReviewsGivenInput = {
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutFreelanceReviewsGivenInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUpsertWithoutFreelanceReviewsReceivedInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutFreelanceReviewsReceivedInput, Prisma.UsersUncheckedUpdateWithoutFreelanceReviewsReceivedInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutFreelanceReviewsReceivedInput, Prisma.UsersUncheckedCreateWithoutFreelanceReviewsReceivedInput>
+  where?: Prisma.UsersWhereInput
+}
+
+export type UsersUpdateToOneWithWhereWithoutFreelanceReviewsReceivedInput = {
+  where?: Prisma.UsersWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutFreelanceReviewsReceivedInput, Prisma.UsersUncheckedUpdateWithoutFreelanceReviewsReceivedInput>
+}
+
+export type UsersUpdateWithoutFreelanceReviewsReceivedInput = {
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutFreelanceReviewsReceivedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelancePayments?: Prisma.FreelancePaymentUncheckedUpdateManyWithoutUserNestedInput
+  chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UsersCreateWithoutFreelancePaymentsInput = {
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewCreateNestedManyWithoutRevieweeInput
+  chatsAsBuyer?: Prisma.ChatCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountCreateNestedManyWithoutUserInput
+}
+
+export type UsersUncheckedCreateWithoutFreelancePaymentsInput = {
+  id?: number
+  username?: string | null
+  email: string
+  passwordHash?: string | null
+  firstName: string
+  lastName: string
+  mobileNumber?: string | null
+  region?: string | null
+  city?: string | null
+  is2FAEnabled?: boolean
+  verifiedEmail?: boolean
+  verifiedMobilePhone?: boolean
+  bio?: string
+  role?: $Enums.UserRole
+  acceptTerms?: boolean
+  evaluation?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  isActive?: boolean
+  tokenVersion?: number
+  totpSecret?: string | null
+  deletedAt?: Date | string | null
+  googleId?: string | null
+  githubId?: string | null
+  appleId?: string | null
+  microsoftId?: string | null
+  ads?: Prisma.AdsUncheckedCreateNestedManyWithoutUsersInput
+  adReactions?: Prisma.AdReactionsUncheckedCreateNestedManyWithoutUsersInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUsersInput
+  favorites?: Prisma.FavoritesUncheckedCreateNestedManyWithoutUsersInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewedUserInput
+  offersMade?: Prisma.OfferUncheckedCreateNestedManyWithoutBuyerInput
+  offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutSellerInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedCreateNestedManyWithoutUserInput
+  requestOffers?: Prisma.RequestOfferUncheckedCreateNestedManyWithoutSellerInput
+  adBoosts?: Prisma.AdBoostUncheckedCreateNestedManyWithoutUserInput
+  storeOrders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutBuyerInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedCreateNestedOneWithoutUserInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedCreateNestedManyWithoutSellerInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutBuyerInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutSellerInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutClientInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedCreateNestedManyWithoutFreelancerInput
+  projectProposals?: Prisma.ProjectProposalUncheckedCreateNestedManyWithoutFreelancerInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedCreateNestedManyWithoutUserInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedCreateNestedManyWithoutUserInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutReviewerInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  chatsAsBuyer?: Prisma.ChatUncheckedCreateNestedManyWithoutBuyerInput
+  chatsAsSeller?: Prisma.ChatUncheckedCreateNestedManyWithoutSellerInput
+  sentMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput
+  preference?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  platformSettings?: Prisma.PlatformSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  reportsFiled?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsResolved?: Prisma.ReportUncheckedCreateNestedManyWithoutResolvedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+  consentRecords?: Prisma.ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationChallenges?: Prisma.VerificationChallengeUncheckedCreateNestedManyWithoutUserInput
+  loginChallenges?: Prisma.LoginChallengeUncheckedCreateNestedManyWithoutUserInput
+  deviceAccounts?: Prisma.DeviceAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UsersCreateOrConnectWithoutFreelancePaymentsInput = {
+  where: Prisma.UsersWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsersCreateWithoutFreelancePaymentsInput, Prisma.UsersUncheckedCreateWithoutFreelancePaymentsInput>
+}
+
+export type UsersUpsertWithoutFreelancePaymentsInput = {
+  update: Prisma.XOR<Prisma.UsersUpdateWithoutFreelancePaymentsInput, Prisma.UsersUncheckedUpdateWithoutFreelancePaymentsInput>
+  create: Prisma.XOR<Prisma.UsersCreateWithoutFreelancePaymentsInput, Prisma.UsersUncheckedCreateWithoutFreelancePaymentsInput>
+  where?: Prisma.UsersWhereInput
+}
+
+export type UsersUpdateToOneWithWhereWithoutFreelancePaymentsInput = {
+  where?: Prisma.UsersWhereInput
+  data: Prisma.XOR<Prisma.UsersUpdateWithoutFreelancePaymentsInput, Prisma.UsersUncheckedUpdateWithoutFreelancePaymentsInput>
+}
+
+export type UsersUpdateWithoutFreelancePaymentsInput = {
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUpdateManyWithoutRevieweeNestedInput
+  chatsAsBuyer?: Prisma.ChatUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  revokedAccessTokens?: Prisma.RevokedAccessTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationChallenges?: Prisma.VerificationChallengeUpdateManyWithoutUserNestedInput
+  loginChallenges?: Prisma.LoginChallengeUpdateManyWithoutUserNestedInput
+  deviceAccounts?: Prisma.DeviceAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UsersUncheckedUpdateWithoutFreelancePaymentsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is2FAEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verifiedMobilePhone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  acceptTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  evaluation?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ads?: Prisma.AdsUncheckedUpdateManyWithoutUsersNestedInput
+  adReactions?: Prisma.AdReactionsUncheckedUpdateManyWithoutUsersNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUsersNestedInput
+  favorites?: Prisma.FavoritesUncheckedUpdateManyWithoutUsersNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutReviewedUserNestedInput
+  offersMade?: Prisma.OfferUncheckedUpdateManyWithoutBuyerNestedInput
+  offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutSellerNestedInput
+  marketplaceRequests?: Prisma.MarketplaceRequestUncheckedUpdateManyWithoutUserNestedInput
+  requestOffers?: Prisma.RequestOfferUncheckedUpdateManyWithoutSellerNestedInput
+  adBoosts?: Prisma.AdBoostUncheckedUpdateManyWithoutUserNestedInput
+  storeOrders?: Prisma.StoreOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  freelancerProfile?: Prisma.FreelancerProfileUncheckedUpdateOneWithoutUserNestedInput
+  freelanceServices?: Prisma.FreelanceServiceUncheckedUpdateManyWithoutSellerNestedInput
+  serviceOrdersBought?: Prisma.ServiceOrderUncheckedUpdateManyWithoutBuyerNestedInput
+  serviceOrdersSold?: Prisma.ServiceOrderUncheckedUpdateManyWithoutSellerNestedInput
+  freelanceProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutClientNestedInput
+  awardedProjects?: Prisma.FreelanceProjectUncheckedUpdateManyWithoutFreelancerNestedInput
+  projectProposals?: Prisma.ProjectProposalUncheckedUpdateManyWithoutFreelancerNestedInput
+  serviceFavorites?: Prisma.ServiceFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  projectFavorites?: Prisma.ProjectFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  freelanceReviewsGiven?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  freelanceReviewsReceived?: Prisma.FreelanceReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  chatsAsBuyer?: Prisma.ChatUncheckedUpdateManyWithoutBuyerNestedInput
+  chatsAsSeller?: Prisma.ChatUncheckedUpdateManyWithoutSellerNestedInput
+  sentMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput
+  preference?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  subscriptions?: Prisma.UserSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  platformSettings?: Prisma.PlatformSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reportsFiled?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsResolved?: Prisma.ReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+  consentRecords?: Prisma.ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   revokedAccessTokens?: Prisma.RevokedAccessTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -10259,6 +15817,17 @@ export type UsersCountOutputType = {
   requestOffers: number
   adBoosts: number
   storeOrders: number
+  freelanceServices: number
+  serviceOrdersBought: number
+  serviceOrdersSold: number
+  freelanceProjects: number
+  awardedProjects: number
+  projectProposals: number
+  serviceFavorites: number
+  projectFavorites: number
+  freelanceReviewsGiven: number
+  freelanceReviewsReceived: number
+  freelancePayments: number
   chatsAsBuyer: number
   chatsAsSeller: number
   sentMessages: number
@@ -10293,6 +15862,17 @@ export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   requestOffers?: boolean | UsersCountOutputTypeCountRequestOffersArgs
   adBoosts?: boolean | UsersCountOutputTypeCountAdBoostsArgs
   storeOrders?: boolean | UsersCountOutputTypeCountStoreOrdersArgs
+  freelanceServices?: boolean | UsersCountOutputTypeCountFreelanceServicesArgs
+  serviceOrdersBought?: boolean | UsersCountOutputTypeCountServiceOrdersBoughtArgs
+  serviceOrdersSold?: boolean | UsersCountOutputTypeCountServiceOrdersSoldArgs
+  freelanceProjects?: boolean | UsersCountOutputTypeCountFreelanceProjectsArgs
+  awardedProjects?: boolean | UsersCountOutputTypeCountAwardedProjectsArgs
+  projectProposals?: boolean | UsersCountOutputTypeCountProjectProposalsArgs
+  serviceFavorites?: boolean | UsersCountOutputTypeCountServiceFavoritesArgs
+  projectFavorites?: boolean | UsersCountOutputTypeCountProjectFavoritesArgs
+  freelanceReviewsGiven?: boolean | UsersCountOutputTypeCountFreelanceReviewsGivenArgs
+  freelanceReviewsReceived?: boolean | UsersCountOutputTypeCountFreelanceReviewsReceivedArgs
+  freelancePayments?: boolean | UsersCountOutputTypeCountFreelancePaymentsArgs
   chatsAsBuyer?: boolean | UsersCountOutputTypeCountChatsAsBuyerArgs
   chatsAsSeller?: boolean | UsersCountOutputTypeCountChatsAsSellerArgs
   sentMessages?: boolean | UsersCountOutputTypeCountSentMessagesArgs
@@ -10418,6 +15998,83 @@ export type UsersCountOutputTypeCountAdBoostsArgs<ExtArgs extends runtime.Types.
  */
 export type UsersCountOutputTypeCountStoreOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.StoreOrderWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountFreelanceServicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FreelanceServiceWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountServiceOrdersBoughtArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ServiceOrderWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountServiceOrdersSoldArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ServiceOrderWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountFreelanceProjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FreelanceProjectWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountAwardedProjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FreelanceProjectWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountProjectProposalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectProposalWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountServiceFavoritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ServiceFavoriteWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountProjectFavoritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectFavoriteWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountFreelanceReviewsGivenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FreelanceReviewWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountFreelanceReviewsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FreelanceReviewWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountFreelancePaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FreelancePaymentWhereInput
 }
 
 /**
@@ -10582,6 +16239,18 @@ export type UsersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   requestOffers?: boolean | Prisma.Users$requestOffersArgs<ExtArgs>
   adBoosts?: boolean | Prisma.Users$adBoostsArgs<ExtArgs>
   storeOrders?: boolean | Prisma.Users$storeOrdersArgs<ExtArgs>
+  freelancerProfile?: boolean | Prisma.Users$freelancerProfileArgs<ExtArgs>
+  freelanceServices?: boolean | Prisma.Users$freelanceServicesArgs<ExtArgs>
+  serviceOrdersBought?: boolean | Prisma.Users$serviceOrdersBoughtArgs<ExtArgs>
+  serviceOrdersSold?: boolean | Prisma.Users$serviceOrdersSoldArgs<ExtArgs>
+  freelanceProjects?: boolean | Prisma.Users$freelanceProjectsArgs<ExtArgs>
+  awardedProjects?: boolean | Prisma.Users$awardedProjectsArgs<ExtArgs>
+  projectProposals?: boolean | Prisma.Users$projectProposalsArgs<ExtArgs>
+  serviceFavorites?: boolean | Prisma.Users$serviceFavoritesArgs<ExtArgs>
+  projectFavorites?: boolean | Prisma.Users$projectFavoritesArgs<ExtArgs>
+  freelanceReviewsGiven?: boolean | Prisma.Users$freelanceReviewsGivenArgs<ExtArgs>
+  freelanceReviewsReceived?: boolean | Prisma.Users$freelanceReviewsReceivedArgs<ExtArgs>
+  freelancePayments?: boolean | Prisma.Users$freelancePaymentsArgs<ExtArgs>
   chatsAsBuyer?: boolean | Prisma.Users$chatsAsBuyerArgs<ExtArgs>
   chatsAsSeller?: boolean | Prisma.Users$chatsAsSellerArgs<ExtArgs>
   sentMessages?: boolean | Prisma.Users$sentMessagesArgs<ExtArgs>
@@ -10710,6 +16379,18 @@ export type UsersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   requestOffers?: boolean | Prisma.Users$requestOffersArgs<ExtArgs>
   adBoosts?: boolean | Prisma.Users$adBoostsArgs<ExtArgs>
   storeOrders?: boolean | Prisma.Users$storeOrdersArgs<ExtArgs>
+  freelancerProfile?: boolean | Prisma.Users$freelancerProfileArgs<ExtArgs>
+  freelanceServices?: boolean | Prisma.Users$freelanceServicesArgs<ExtArgs>
+  serviceOrdersBought?: boolean | Prisma.Users$serviceOrdersBoughtArgs<ExtArgs>
+  serviceOrdersSold?: boolean | Prisma.Users$serviceOrdersSoldArgs<ExtArgs>
+  freelanceProjects?: boolean | Prisma.Users$freelanceProjectsArgs<ExtArgs>
+  awardedProjects?: boolean | Prisma.Users$awardedProjectsArgs<ExtArgs>
+  projectProposals?: boolean | Prisma.Users$projectProposalsArgs<ExtArgs>
+  serviceFavorites?: boolean | Prisma.Users$serviceFavoritesArgs<ExtArgs>
+  projectFavorites?: boolean | Prisma.Users$projectFavoritesArgs<ExtArgs>
+  freelanceReviewsGiven?: boolean | Prisma.Users$freelanceReviewsGivenArgs<ExtArgs>
+  freelanceReviewsReceived?: boolean | Prisma.Users$freelanceReviewsReceivedArgs<ExtArgs>
+  freelancePayments?: boolean | Prisma.Users$freelancePaymentsArgs<ExtArgs>
   chatsAsBuyer?: boolean | Prisma.Users$chatsAsBuyerArgs<ExtArgs>
   chatsAsSeller?: boolean | Prisma.Users$chatsAsSellerArgs<ExtArgs>
   sentMessages?: boolean | Prisma.Users$sentMessagesArgs<ExtArgs>
@@ -10751,6 +16432,18 @@ export type $UsersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     requestOffers: Prisma.$RequestOfferPayload<ExtArgs>[]
     adBoosts: Prisma.$AdBoostPayload<ExtArgs>[]
     storeOrders: Prisma.$StoreOrderPayload<ExtArgs>[]
+    freelancerProfile: Prisma.$FreelancerProfilePayload<ExtArgs> | null
+    freelanceServices: Prisma.$FreelanceServicePayload<ExtArgs>[]
+    serviceOrdersBought: Prisma.$ServiceOrderPayload<ExtArgs>[]
+    serviceOrdersSold: Prisma.$ServiceOrderPayload<ExtArgs>[]
+    freelanceProjects: Prisma.$FreelanceProjectPayload<ExtArgs>[]
+    awardedProjects: Prisma.$FreelanceProjectPayload<ExtArgs>[]
+    projectProposals: Prisma.$ProjectProposalPayload<ExtArgs>[]
+    serviceFavorites: Prisma.$ServiceFavoritePayload<ExtArgs>[]
+    projectFavorites: Prisma.$ProjectFavoritePayload<ExtArgs>[]
+    freelanceReviewsGiven: Prisma.$FreelanceReviewPayload<ExtArgs>[]
+    freelanceReviewsReceived: Prisma.$FreelanceReviewPayload<ExtArgs>[]
+    freelancePayments: Prisma.$FreelancePaymentPayload<ExtArgs>[]
     chatsAsBuyer: Prisma.$ChatPayload<ExtArgs>[]
     chatsAsSeller: Prisma.$ChatPayload<ExtArgs>[]
     sentMessages: Prisma.$ChatMessagePayload<ExtArgs>[]
@@ -11207,6 +16900,18 @@ export interface Prisma__UsersClient<T, Null = never, ExtArgs extends runtime.Ty
   requestOffers<T extends Prisma.Users$requestOffersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$requestOffersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequestOfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   adBoosts<T extends Prisma.Users$adBoostsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$adBoostsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdBoostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   storeOrders<T extends Prisma.Users$storeOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$storeOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StoreOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  freelancerProfile<T extends Prisma.Users$freelancerProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$freelancerProfileArgs<ExtArgs>>): Prisma.Prisma__FreelancerProfileClient<runtime.Types.Result.GetResult<Prisma.$FreelancerProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  freelanceServices<T extends Prisma.Users$freelanceServicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$freelanceServicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FreelanceServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  serviceOrdersBought<T extends Prisma.Users$serviceOrdersBoughtArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$serviceOrdersBoughtArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServiceOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  serviceOrdersSold<T extends Prisma.Users$serviceOrdersSoldArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$serviceOrdersSoldArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServiceOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  freelanceProjects<T extends Prisma.Users$freelanceProjectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$freelanceProjectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FreelanceProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  awardedProjects<T extends Prisma.Users$awardedProjectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$awardedProjectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FreelanceProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  projectProposals<T extends Prisma.Users$projectProposalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$projectProposalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectProposalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  serviceFavorites<T extends Prisma.Users$serviceFavoritesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$serviceFavoritesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServiceFavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  projectFavorites<T extends Prisma.Users$projectFavoritesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$projectFavoritesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectFavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  freelanceReviewsGiven<T extends Prisma.Users$freelanceReviewsGivenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$freelanceReviewsGivenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FreelanceReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  freelanceReviewsReceived<T extends Prisma.Users$freelanceReviewsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$freelanceReviewsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FreelanceReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  freelancePayments<T extends Prisma.Users$freelancePaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$freelancePaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FreelancePaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   chatsAsBuyer<T extends Prisma.Users$chatsAsBuyerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$chatsAsBuyerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   chatsAsSeller<T extends Prisma.Users$chatsAsSellerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$chatsAsSellerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sentMessages<T extends Prisma.Users$sentMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Users$sentMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -12008,6 +17713,289 @@ export type Users$storeOrdersArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.StoreOrderScalarFieldEnum | Prisma.StoreOrderScalarFieldEnum[]
+}
+
+/**
+ * Users.freelancerProfile
+ */
+export type Users$freelancerProfileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FreelancerProfile
+   */
+  select?: Prisma.FreelancerProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FreelancerProfile
+   */
+  omit?: Prisma.FreelancerProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FreelancerProfileInclude<ExtArgs> | null
+  where?: Prisma.FreelancerProfileWhereInput
+}
+
+/**
+ * Users.freelanceServices
+ */
+export type Users$freelanceServicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FreelanceService
+   */
+  select?: Prisma.FreelanceServiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FreelanceService
+   */
+  omit?: Prisma.FreelanceServiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FreelanceServiceInclude<ExtArgs> | null
+  where?: Prisma.FreelanceServiceWhereInput
+  orderBy?: Prisma.FreelanceServiceOrderByWithRelationInput | Prisma.FreelanceServiceOrderByWithRelationInput[]
+  cursor?: Prisma.FreelanceServiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FreelanceServiceScalarFieldEnum | Prisma.FreelanceServiceScalarFieldEnum[]
+}
+
+/**
+ * Users.serviceOrdersBought
+ */
+export type Users$serviceOrdersBoughtArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ServiceOrder
+   */
+  select?: Prisma.ServiceOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ServiceOrder
+   */
+  omit?: Prisma.ServiceOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServiceOrderInclude<ExtArgs> | null
+  where?: Prisma.ServiceOrderWhereInput
+  orderBy?: Prisma.ServiceOrderOrderByWithRelationInput | Prisma.ServiceOrderOrderByWithRelationInput[]
+  cursor?: Prisma.ServiceOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ServiceOrderScalarFieldEnum | Prisma.ServiceOrderScalarFieldEnum[]
+}
+
+/**
+ * Users.serviceOrdersSold
+ */
+export type Users$serviceOrdersSoldArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ServiceOrder
+   */
+  select?: Prisma.ServiceOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ServiceOrder
+   */
+  omit?: Prisma.ServiceOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServiceOrderInclude<ExtArgs> | null
+  where?: Prisma.ServiceOrderWhereInput
+  orderBy?: Prisma.ServiceOrderOrderByWithRelationInput | Prisma.ServiceOrderOrderByWithRelationInput[]
+  cursor?: Prisma.ServiceOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ServiceOrderScalarFieldEnum | Prisma.ServiceOrderScalarFieldEnum[]
+}
+
+/**
+ * Users.freelanceProjects
+ */
+export type Users$freelanceProjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FreelanceProject
+   */
+  select?: Prisma.FreelanceProjectSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FreelanceProject
+   */
+  omit?: Prisma.FreelanceProjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FreelanceProjectInclude<ExtArgs> | null
+  where?: Prisma.FreelanceProjectWhereInput
+  orderBy?: Prisma.FreelanceProjectOrderByWithRelationInput | Prisma.FreelanceProjectOrderByWithRelationInput[]
+  cursor?: Prisma.FreelanceProjectWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FreelanceProjectScalarFieldEnum | Prisma.FreelanceProjectScalarFieldEnum[]
+}
+
+/**
+ * Users.awardedProjects
+ */
+export type Users$awardedProjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FreelanceProject
+   */
+  select?: Prisma.FreelanceProjectSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FreelanceProject
+   */
+  omit?: Prisma.FreelanceProjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FreelanceProjectInclude<ExtArgs> | null
+  where?: Prisma.FreelanceProjectWhereInput
+  orderBy?: Prisma.FreelanceProjectOrderByWithRelationInput | Prisma.FreelanceProjectOrderByWithRelationInput[]
+  cursor?: Prisma.FreelanceProjectWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FreelanceProjectScalarFieldEnum | Prisma.FreelanceProjectScalarFieldEnum[]
+}
+
+/**
+ * Users.projectProposals
+ */
+export type Users$projectProposalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectProposal
+   */
+  select?: Prisma.ProjectProposalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectProposal
+   */
+  omit?: Prisma.ProjectProposalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectProposalInclude<ExtArgs> | null
+  where?: Prisma.ProjectProposalWhereInput
+  orderBy?: Prisma.ProjectProposalOrderByWithRelationInput | Prisma.ProjectProposalOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectProposalWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectProposalScalarFieldEnum | Prisma.ProjectProposalScalarFieldEnum[]
+}
+
+/**
+ * Users.serviceFavorites
+ */
+export type Users$serviceFavoritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ServiceFavorite
+   */
+  select?: Prisma.ServiceFavoriteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ServiceFavorite
+   */
+  omit?: Prisma.ServiceFavoriteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServiceFavoriteInclude<ExtArgs> | null
+  where?: Prisma.ServiceFavoriteWhereInput
+  orderBy?: Prisma.ServiceFavoriteOrderByWithRelationInput | Prisma.ServiceFavoriteOrderByWithRelationInput[]
+  cursor?: Prisma.ServiceFavoriteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ServiceFavoriteScalarFieldEnum | Prisma.ServiceFavoriteScalarFieldEnum[]
+}
+
+/**
+ * Users.projectFavorites
+ */
+export type Users$projectFavoritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectFavorite
+   */
+  select?: Prisma.ProjectFavoriteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectFavorite
+   */
+  omit?: Prisma.ProjectFavoriteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectFavoriteInclude<ExtArgs> | null
+  where?: Prisma.ProjectFavoriteWhereInput
+  orderBy?: Prisma.ProjectFavoriteOrderByWithRelationInput | Prisma.ProjectFavoriteOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectFavoriteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectFavoriteScalarFieldEnum | Prisma.ProjectFavoriteScalarFieldEnum[]
+}
+
+/**
+ * Users.freelanceReviewsGiven
+ */
+export type Users$freelanceReviewsGivenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FreelanceReview
+   */
+  select?: Prisma.FreelanceReviewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FreelanceReview
+   */
+  omit?: Prisma.FreelanceReviewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FreelanceReviewInclude<ExtArgs> | null
+  where?: Prisma.FreelanceReviewWhereInput
+  orderBy?: Prisma.FreelanceReviewOrderByWithRelationInput | Prisma.FreelanceReviewOrderByWithRelationInput[]
+  cursor?: Prisma.FreelanceReviewWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FreelanceReviewScalarFieldEnum | Prisma.FreelanceReviewScalarFieldEnum[]
+}
+
+/**
+ * Users.freelanceReviewsReceived
+ */
+export type Users$freelanceReviewsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FreelanceReview
+   */
+  select?: Prisma.FreelanceReviewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FreelanceReview
+   */
+  omit?: Prisma.FreelanceReviewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FreelanceReviewInclude<ExtArgs> | null
+  where?: Prisma.FreelanceReviewWhereInput
+  orderBy?: Prisma.FreelanceReviewOrderByWithRelationInput | Prisma.FreelanceReviewOrderByWithRelationInput[]
+  cursor?: Prisma.FreelanceReviewWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FreelanceReviewScalarFieldEnum | Prisma.FreelanceReviewScalarFieldEnum[]
+}
+
+/**
+ * Users.freelancePayments
+ */
+export type Users$freelancePaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FreelancePayment
+   */
+  select?: Prisma.FreelancePaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FreelancePayment
+   */
+  omit?: Prisma.FreelancePaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FreelancePaymentInclude<ExtArgs> | null
+  where?: Prisma.FreelancePaymentWhereInput
+  orderBy?: Prisma.FreelancePaymentOrderByWithRelationInput | Prisma.FreelancePaymentOrderByWithRelationInput[]
+  cursor?: Prisma.FreelancePaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FreelancePaymentScalarFieldEnum | Prisma.FreelancePaymentScalarFieldEnum[]
 }
 
 /**
